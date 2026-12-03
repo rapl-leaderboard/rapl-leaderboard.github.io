@@ -919,6 +919,61 @@ footer { color: #65766f; padding: 36px 16px 20px; font-size: 11.5px; }
   .arch-potm-k { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#fbbf24; font-weight:800; }
   .arch-potm-v { font-weight:800; }
   .arch-match-potm { margin-top:4px; font-size:12px; color:#fbbf24; font-weight:600; }
+  /* ===== Phone layout ===== */
+  @media (max-width: 640px) {
+    .cricket-hero { min-height: 0 !important; }
+    .news { padding: 0 16px; margin: 14px 0 4px; }
+    .news-head { margin-bottom: 10px; }
+    .news-card { padding: 14px; border-radius: 14px; }
+    .news-top { align-items: flex-start; gap: 12px; }
+    .news-cal { width: 52px; border-radius: 10px; }
+    .news-cal-d { font-size: 20px; }
+    .news-card-title { font-size: 15px; line-height: 1.3; }
+    .news-text { font-size: 13px; line-height: 1.45; }
+    .news-facts { grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+    .news-fact { padding: 8px 10px; }
+    .news-fact-v { font-size: 13px; }
+    .news-links { gap: 6px; margin-top: 12px; }
+    .news-btn { padding: 12px; font-size: 13px; }
+    .news-contact { font-size: 12px; }
+    .arch-entry { margin: 12px 16px 0; padding: 14px 16px; gap: 8px; border-radius: 14px; }
+    .arch-entry + .arch-entry { margin-top: 10px; }
+    .arch-entry-title { font-size: 16px; }
+    .arch-entry-sub { font-size: 12px; }
+    .arch, .pship { padding: 0 16px 40px; }
+    .arch-head { margin: 4px 0 16px; }
+    .arch-title { font-size: 21px; line-height: 1.25; }
+    .arch-sub { font-size: 13px; }
+    .arch-grid, .arch-list { grid-template-columns: 1fr; gap: 10px; }
+    .arch-card, .arch-match { padding: 14px; border-radius: 12px; }
+    .arch-team { font-size: 14px; }
+    .arch-result, .arch-potm { padding: 10px 12px; font-size: 14px; }
+    .arch-inn-head { padding: 10px 2px; }
+    .arch-inn-team, .arch-inn-score { font-size: 15px; }
+    .arch-table th, .arch-table td { padding: 9px 6px !important; font-size: 13px; }
+    .arch-table th.l, .arch-table td.l { padding-left: 12px !important; }
+    .arch-pname { white-space: normal; }
+    .arch-how { font-size: 11px; white-space: normal; }
+    .arch-note { font-size: 12px; margin: 6px 2px 12px; }
+    .pship-tabs { margin: 0 -16px 12px; padding: 0 16px 6px; scrollbar-width: none; }
+    .pship-tabs::-webkit-scrollbar { display: none; }
+    .pship-tab { padding: 7px 12px; font-size: 12px; }
+    .pship-sel { max-width: none; }
+    .pship-table td, .pship-table th { white-space: normal; }
+    .pship-runs { font-size: 15px; }
+    .cards-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    .stat-card { padding: 12px !important; min-height: 0 !important; border-radius: 12px !important; }
+    .stat-card-title { font-size: 12px !important; line-height: 1.25; }
+    .leader-val { font-size: 20px !important; }
+    .podium { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+    .podium-card { padding: 10px 8px !important; min-height: 0 !important; }
+    .podium-name { font-size: 12px !important; line-height: 1.25; word-break: break-word; }
+    .podium-stat { font-size: 18px !important; }
+    .arch .table-card, .pship .table-card { margin-left: 0 !important; margin-right: 0 !important; }
+    .arch-table th:not(.l), .arch-table td:not(.l) { padding-left: 4px !important; padding-right: 8px !important; width: 1%; white-space: nowrap; }
+    .pship-table th:nth-child(3), .pship-table td:nth-child(3) { display: none; }
+    .pship-table th, .pship-table td { padding-left: 6px !important; padding-right: 6px !important; }
+  }
 </style>
 </head>
 <body>
@@ -1073,7 +1128,7 @@ var SECTIONS = [
     { k: 'bat_rank', t: 'Batting Rankings', f: 'batting_pts', pos: 1, top: 10, note: 'Top 10 batters, rated by CricHeroes MVP batting points.', cols: [M, ['Rating', function(r) { return fmt(r.batting_pts); }, 1]] },
     { k: 'bowl_rank', t: 'Bowling Rankings', f: 'bowling_pts', pos: 1, top: 10, note: 'Top 10 bowlers, rated by CricHeroes MVP bowling points.', cols: [M, ['Rating', function(r) { return fmt(r.bowling_pts); }, 1]] },
     { k: 'ar_rank', t: 'All-Rounder Rankings', f: 'allround_pts', pos: 1, top: 10, note: 'Top 10 all-rounders: batting + bowling MVP points, for players with points in both.', cols: [M, ['Bat', function(r) { return fmt(r.batting_pts); }], ['Bowl', function(r) { return fmt(r.bowling_pts); }], ['Rating', function(r) { return fmt(r.allround_pts); }, 1]] },
-    { k: 'mvp_points', t: 'Most Valuable Player', f: 'mvp_points', top: 10, note: 'Top 10 players by total CricHeroes MVP points (batting + bowling + fielding).', cols: [M, ['Bat', function(r) { return fmt(r.batting_pts); }], ['Bowl', function(r) { return fmt(r.bowling_pts); }], ['Field', function(r) { return fmt(r.fielding_pts); }], ['Pts', 'mvp_points', 1]] }
+    { k: 'mvp_points', t: 'Most Valuable Player', f: 'mvp_points', note: 'Total CricHeroes MVP points (batting + bowling + fielding) for every player.', cols: [M, ['Bat', function(r) { return fmt(r.batting_pts); }], ['Bowl', function(r) { return fmt(r.bowling_pts); }], ['Field', function(r) { return fmt(r.fielding_pts); }], ['Pts', 'mvp_points', 1]] }
   ]]
 ];
 
@@ -1733,7 +1788,7 @@ var NEWS = [
       tr.appendChild(E('td', '', ordinal(p.w)));
       var pc = E('td', 'l');
       pc.appendChild(E('div', 'arch-pname', p.a + ' & ' + p.b));
-      pc.appendChild(E('div', 'arch-how', p.team));
+      pc.appendChild(E('div', 'arch-how', p.team + ' \u00b7 ' + ordinal(p.w) + ' wkt'));
       tr.appendChild(pc);
       var mc = E('td', 'l');
       mc.appendChild(E('div', 'pship-vs', 'v ' + p.opp));
