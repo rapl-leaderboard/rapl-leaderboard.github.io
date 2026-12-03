@@ -864,6 +864,25 @@ footer { color: #65766f; padding: 36px 16px 20px; font-size: 11.5px; }
   .arch-total td { font-weight:800; color:var(--fg); }
   .arch-note { font-size:13px; color:var(--fg-muted); margin:6px 4px 12px; }
   @media (max-width:600px){ .arch-entry{flex-direction:column; align-items:flex-start;} .arch-title{font-size:22px;} .arch-list{grid-template-columns:1fr;} }
+  /* ===== Latest News ===== */
+  .news { margin: 22px 0 18px; }
+  .news-head { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .news-dot { width:8px; height:8px; border-radius:50%; background:#ef4444; box-shadow:0 0 0 4px rgba(239,68,68,0.18); animation: newsPulse 1.8s ease-in-out infinite; }
+  @keyframes newsPulse { 50% { box-shadow:0 0 0 8px rgba(239,68,68,0.05); } }
+  .news-title { margin:0; font-size:13px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:var(--fg); }
+  .news-card { display:flex; gap:18px; align-items:center; padding:18px 20px; border-radius:16px; background:var(--surface); border:1px solid var(--border); margin-bottom:10px; }
+  .news-cal { flex:0 0 auto; width:68px; text-align:center; border-radius:12px; overflow:hidden; border:1px solid var(--border-strong); background:rgba(255,255,255,0.03); }
+  .news-cal-m { background:var(--acc); color:#08110c; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:3px 0; }
+  .news-cal-d { font-size:26px; font-weight:800; line-height:1.1; padding-top:4px; }
+  .news-cal-y { font-size:11px; color:var(--fg-muted); padding-bottom:5px; }
+  .news-body { min-width:0; }
+  .news-meta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+  .news-tag { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--acc); background:rgba(123,212,167,0.12); padding:3px 8px; border-radius:999px; }
+  .news-when { font-size:11px; font-weight:800; letter-spacing:.06em; color:#fbbf24; background:rgba(251,191,36,0.12); padding:3px 8px; border-radius:999px; }
+  .news-when.past { color:var(--fg-muted); background:rgba(255,255,255,0.06); }
+  .news-card-title { font-size:18px; font-weight:800; }
+  .news-text { font-size:14px; color:var(--fg-muted); margin-top:4px; }
+  @media (max-width:600px){ .news-card{ padding:14px; gap:14px; } .news-card-title{ font-size:16px; } }
 </style>
 </head>
 <body>
@@ -1444,6 +1463,52 @@ ARCH['2295333'].forEach(function(m) { if (/^tie$/i.test(m.res) && m.inns[0]) m.r
   }
   window.addEventListener('hashchange', archRoute);
   archRoute();
+})();
+</script>
+<script>
+// ===== Latest News =====
+// To add news: put a new item at the top of NEWS. date is YYYY-MM-DD.
+var NEWS = [
+  { date: '2026-12-19', tag: 'Auction', title: 'RAPL Season 6 Player Auction', text: 'The player auction for RAPL Season 6 will be held on Saturday, 19 December 2026. Teams get ready to build their squads for the new season.', event: true }
+];
+(function() {
+  var home = document.getElementById('home');
+  var tsel = document.getElementById('tsel');
+  if (!home || !tsel) return;
+  var anchor = tsel;
+  while (anchor.parentElement && anchor.parentElement !== home) anchor = anchor.parentElement;
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function E(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var wrap = E('section', 'news');
+  var head = E('div', 'news-head');
+  head.appendChild(E('span', 'news-dot'));
+  head.appendChild(E('h2', 'news-title', 'Latest News'));
+  wrap.appendChild(head);
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  NEWS.forEach(function(n) {
+    var p = n.date.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var days = Math.round((d - today) / 86400000);
+    var card = E('div', 'news-card');
+    var cal = E('div', 'news-cal');
+    cal.appendChild(E('div', 'news-cal-m', MON[d.getMonth()]));
+    cal.appendChild(E('div', 'news-cal-d', String(d.getDate())));
+    cal.appendChild(E('div', 'news-cal-y', String(d.getFullYear())));
+    card.appendChild(cal);
+    var body = E('div', 'news-body');
+    var meta = E('div', 'news-meta');
+    meta.appendChild(E('span', 'news-tag', n.tag));
+    if (n.event) {
+      var when = days > 1 ? 'In ' + days + ' days' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Completed';
+      meta.appendChild(E('span', 'news-when' + (days < 0 ? ' past' : ''), when));
+    }
+    body.appendChild(meta);
+    body.appendChild(E('div', 'news-card-title', n.title));
+    body.appendChild(E('div', 'news-text', n.text));
+    card.appendChild(body);
+    wrap.appendChild(card);
+  });
+  home.insertBefore(wrap, anchor);
 })();
 </script>
 </body>
