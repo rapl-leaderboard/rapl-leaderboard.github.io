@@ -883,6 +883,24 @@ footer { color: #65766f; padding: 36px 16px 20px; font-size: 11.5px; }
   .news-card-title { font-size:18px; font-weight:800; }
   .news-text { font-size:14px; color:var(--fg-muted); margin-top:4px; }
   @media (max-width:600px){ .news-card{ padding:14px; gap:14px; } .news-card-title{ font-size:16px; } }
+  .news-card { flex-direction:column; align-items:stretch; }
+  .news-top { display:flex; gap:18px; align-items:center; }
+  .news-card.hot { border-color: rgba(123,212,167,0.45); background: linear-gradient(135deg, rgba(123,212,167,0.12), var(--surface)); }
+  .news-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-top:16px; }
+  .news-fact { padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid var(--border); }
+  .news-fact-k { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--fg-subtle); font-weight:700; }
+  .news-fact-v { font-size:14px; font-weight:700; margin-top:2px; }
+  .news-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .news-btn { display:inline-block; padding:10px 14px; border-radius:10px; background:var(--acc); color:#08110c; font-weight:800; font-size:13px; text-decoration:none; }
+  .news-btn:hover { filter:brightness(1.08); }
+  .news-howto { margin-top:14px; border-top:1px solid var(--border); padding-top:10px; }
+  .news-howto summary { cursor:pointer; font-size:13px; font-weight:700; color:var(--acc); padding:4px 0; }
+  .news-step { display:flex; gap:12px; margin-top:10px; }
+  .news-step-n { flex:0 0 24px; height:24px; border-radius:50%; background:rgba(123,212,167,0.15); color:var(--acc); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .news-step-t { font-size:14px; font-weight:700; }
+  .news-step-d { font-size:13px; color:var(--fg-muted); margin-top:2px; }
+  .news-contact { margin-top:12px; font-size:13px; color:var(--fg-muted); }
+  @media (max-width:600px){ .news-top{ gap:14px; } .news-btn{ flex:1 1 100%; text-align:center; } }
 </style>
 </head>
 <body>
@@ -1467,9 +1485,28 @@ ARCH['2295333'].forEach(function(m) { if (/^tie$/i.test(m.res) && m.inns[0]) m.r
 </script>
 <script>
 // ===== Latest News =====
-// To add news: put a new item at the top of NEWS. date is YYYY-MM-DD.
+// To add news: put a new item in NEWS. date is YYYY-MM-DD.
+// kind: 'deadline' (countdown to a closing date), 'event' (countdown to an event day), or leave out.
 var NEWS = [
-  { date: '2026-12-19', tag: 'Auction', title: 'RAPL Season 6 Player Auction', text: 'The player auction for RAPL Season 6 will be held on Saturday, 19 December 2026. Teams get ready to build their squads for the new season.', event: true }
+  {
+    date: '2026-12-15', kind: 'deadline', tag: 'Registration Open', hot: true,
+    title: 'RAPL 2027 – Season 6 registrations are open',
+    text: 'Get ready for an exciting transition from Turf to 360 Circle Cricket! Register under the correct category and upload your payment proof with UTR details.',
+    facts: [['Dates', '23–26 Jan 2027'], ['Categories', "Men's Open, Women's Open & Men's 40+"], ['Fee', '₹200 per player'], ['Last date', '15 Dec 2026']],
+    links: [
+      ["Register – Men's Open", 'https://app.auctionpro.app/register/1b18000f-d3cb-4a40-ac5f-d4dc51021956?code=K9BWNM'],
+      ["Register – Women's Open", 'https://app.auctionpro.app/register/2584408c-276f-4bdf-a355-744ca06ecdfa?code=NAP8KD'],
+      ["Register – Men's 40+", 'https://app.auctionpro.app/register/80a5f2d7-7e31-4762-b686-7dd666f95aa9?code=4A2LH3']
+    ],
+    howto: [
+      ['After you submit', 'Your status shows "Submitted!" – the registration is pending approval. You will be notified once the organisers approve it.'],
+      ['Photo rules', 'Clear face photo with folded hands, plain / RAPL jersey or plain white T-shirt, white background. Not allowed: hands on waist, hands down, selfies or props, sunglasses, trophies or awards.'],
+      ['Payment screenshot', 'Upload the full screenshot – do not crop. It must show: amount paid (₹200), status Completed, date & time, the UPI Transaction ID, and Paid to: Regency Anantam Sports Association Dombivli. Screenshots without the UPI Transaction ID will NOT be approved.']
+    ],
+    contact: 'For queries, contact Soumik Shetty | Ganesh Shinde | Vinayak Kadam | RASA Representatives.'
+  },
+  { date: '2026-12-19', kind: 'event', tag: 'Auction', title: 'RAPL Season 6 Player Auction', text: 'The player auction for RAPL Season 6 will be held on Saturday, 19 December 2026. Teams get ready to build their squads for the new season.' },
+  { date: '2027-01-23', kind: 'event', tag: 'Season 6', title: 'RAPL 2027 – Season 6: 23–26 January 2027', text: "Four days of 360 Circle Cricket across Men's Open, Women's Open and Men's 40+. One family. One passion. One RAPL!" }
 ];
 (function() {
   var home = document.getElementById('home');
@@ -1489,23 +1526,62 @@ var NEWS = [
     var p = n.date.split('-');
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
     var days = Math.round((d - today) / 86400000);
-    var card = E('div', 'news-card');
+    var card = E('div', 'news-card' + (n.hot ? ' hot' : ''));
+    var top = E('div', 'news-top');
     var cal = E('div', 'news-cal');
     cal.appendChild(E('div', 'news-cal-m', MON[d.getMonth()]));
     cal.appendChild(E('div', 'news-cal-d', String(d.getDate())));
     cal.appendChild(E('div', 'news-cal-y', String(d.getFullYear())));
-    card.appendChild(cal);
+    top.appendChild(cal);
     var body = E('div', 'news-body');
     var meta = E('div', 'news-meta');
     meta.appendChild(E('span', 'news-tag', n.tag));
-    if (n.event) {
-      var when = days > 1 ? 'In ' + days + ' days' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Completed';
+    if (n.kind) {
+      var when;
+      if (n.kind === 'deadline') when = days > 1 ? 'Closes in ' + days + ' days' : days === 1 ? 'Closes tomorrow' : days === 0 ? 'Closes today' : 'Closed';
+      else when = days > 1 ? 'In ' + days + ' days' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Completed';
       meta.appendChild(E('span', 'news-when' + (days < 0 ? ' past' : ''), when));
     }
     body.appendChild(meta);
     body.appendChild(E('div', 'news-card-title', n.title));
-    body.appendChild(E('div', 'news-text', n.text));
-    card.appendChild(body);
+    if (n.text) body.appendChild(E('div', 'news-text', n.text));
+    top.appendChild(body);
+    card.appendChild(top);
+
+    if (n.facts) {
+      var fg = E('div', 'news-facts');
+      n.facts.forEach(function(f) {
+        var x = E('div', 'news-fact');
+        x.appendChild(E('div', 'news-fact-k', f[0]));
+        x.appendChild(E('div', 'news-fact-v', f[1]));
+        fg.appendChild(x);
+      });
+      card.appendChild(fg);
+    }
+    if (n.links && !(n.kind === 'deadline' && days < 0)) {
+      var lg = E('div', 'news-links');
+      n.links.forEach(function(l) {
+        var a = E('a', 'news-btn', l[0] + ' ↗');
+        a.href = l[1]; a.target = '_blank'; a.rel = 'noopener';
+        lg.appendChild(a);
+      });
+      card.appendChild(lg);
+    }
+    if (n.howto) {
+      var det = E('details', 'news-howto');
+      det.appendChild(E('summary', '', 'Registration instructions'));
+      n.howto.forEach(function(h, i) {
+        var s = E('div', 'news-step');
+        s.appendChild(E('div', 'news-step-n', String(i + 1)));
+        var t = E('div', '');
+        t.appendChild(E('div', 'news-step-t', h[0]));
+        t.appendChild(E('div', 'news-step-d', h[1]));
+        s.appendChild(t);
+        det.appendChild(s);
+      });
+      card.appendChild(det);
+    }
+    if (n.contact) card.appendChild(E('div', 'news-contact', n.contact));
     wrap.appendChild(card);
   });
   home.insertBefore(wrap, anchor);
