@@ -230,7 +230,7 @@ function teamState(c) {
 function render() {
   $('title').textContent = (S.meta && S.meta.title) || 'RAPL 2027 · Season 6 Auction';
   renderTop(); renderTabs(); renderAdmin(); renderView();
-  $('foot').textContent = api && api.test ? 'Test mode – data stays in this browser only.' : 'RA CricHub · Live auction';
+  const ft = $('foot'); ft.innerHTML = ''; ft.appendChild(document.createTextNode(api && api.test ? 'Test mode – data stays in this browser only. ' : 'RA CricHub · Live auction · ')); if (!user) { const al = E('a', '', 'Admin login'); al.href = '#'; al.onclick = ev => { ev.preventDefault(); showLogin(); }; ft.appendChild(al); }
   if (api && api.test && !$('notes').childElementCount) note('test', 'Test mode: the database is not connected yet, so entries are saved only in this browser and nobody else can see them.');
 }
 
@@ -380,7 +380,7 @@ let deskSel = { player: '', team: '', price: '' };
 let setupOpen = false;
 function renderAdmin() {
   const a = $('admin'); a.innerHTML = '';
-  if (!user) return;
+  if (!user) { if (isAdminUrl) { const cta = E('div', 'desk adm-cta'); cta.appendChild(E('h3', '', 'Admin access')); cta.appendChild(E('div', 'sub', 'Sign in with the admin email and password to run the auction desk.')); const bb = E('button', 'btn go', 'Admin sign in'); bb.onclick = showLogin; cta.appendChild(bb); a.appendChild(cta); } return; }
   const st = settings(cat);
   const teams = teamState(cat);
   const pool = playersOf(cat).filter(p => !p.status || p.status === 'pool').sort((x, y) => x.name.localeCompare(y.name));
