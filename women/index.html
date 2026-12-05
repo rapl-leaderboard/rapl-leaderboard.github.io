@@ -1067,9 +1067,16 @@ footer { color: #65766f; padding: 36px 16px 20px; font-size: 11.5px; }
     .live-grid { grid-template-columns:1fr; }
     .live-fs { display:none; }
   }
-
   .live-fs { background:transparent; color:var(--fg-muted); border:1px solid rgba(255,255,255,0.15); }
   .live-fs:hover { color:inherit; border-color:rgba(60,207,145,0.5); }
+  .live-warn { margin:0 0 14px; padding:10px 14px; border-radius:12px; border:1px solid rgba(248,113,113,0.5); background:rgba(248,113,113,0.09); font-size:14px; }
+  .live-warn summary { cursor:pointer; font-weight:800; color:#fca5a5; }
+  .live-warn ul { margin:8px 0 2px; padding-left:18px; line-height:1.6; color:var(--fg-muted); }
+  .live-warn b { color:inherit; }
+  .live-team-c.bad { background:rgba(248,113,113,0.18); color:#fca5a5; }
+  .live-flag { font-size:12px; color:#fca5a5; font-weight:700; margin-top:2px; }
+  .live-bad { color:#fca5a5; }
+  tr.flagged td { background:rgba(248,113,113,0.06); }
 </style></head>
 <body>
 <div class="app">
@@ -2274,10 +2281,10 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
     ST.teams = teams.filter(function(t) { return t.team; }).map(function(t) {
       return { cat: catKey(t.category), team: t.team, owner: t.owner || '', purse: num(t.purse) || 16000, squad: num(t.squad) || LIVEAUC.squad, base: num(t['base price'] || t.base) || LIVEAUC.base };
     });
-    ST.sold = sold.filter(function(s) { return s.player; }).map(function(s, i) {
+    ST.sold = sold.map(function(s, i) { s._i = i; return s; }).filter(function(s) { return s.player; }).map(function(s) { var i = s._i;
       var tm = s.team || '', pr = num(s.price);
       var uns = !tm || /^unsold$/i.test(tm) || pr == null;
-      return { i: i, cat: catKey(s.category), player: s.player, team: uns ? '' : tm, price: uns ? 0 : pr, unsold: uns, role: s.role || '' };
+      return { i: i, cat: catKey(s.category), player: s.player, team: uns ? '' : tm, price: uns ? 0 : pr, unsold: uns, role: s.role || '', rawTeam: tm, rawPrice: pr };
     });
     ST.ok = true; ST.err = ''; ST.at = new Date();
     render();
@@ -2295,6 +2302,27 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
       var o = map[key(s.team)];
       if (!o) { o = { team: s.team, owner: '', purse: 16000, squad: LIVEAUC.squad, base: LIVEAUC.base, players: [], spent: 0, unknown: true }; map[key(s.team)] = o; list.push(o); }
       o.players.push(s); o.spent += s.price;
+    });
+    // Rule checks, in the order sales were entered
+    var run = {}, seen = {};
+    list.forEach(function(o) { run[key(o.team)] = { left: o.purse, n: 0 }; o.issues = 0; });
+    ST.sold.forEach(function(s) {
+      if (s.cat !== cat) return;
+      s.flag = '';
+      var pk = key(s.player);
+      if (s.unsold) { if (s.rawTeam && !/^unsold$/i.test(s.rawTeam) && s.rawPrice == null) s.flag = 'Price missing'; return; }
+      var o = map[key(s.team)], r = run[key(s.team)];
+      if (seen[pk]) s.flag = 'Already sold to ' + seen[pk];
+      else if (o.unknown) s.flag = 'Team not in Teams tab';
+      else if (r.n >= o.squad) s.flag = 'Squad already full';
+      else if (s.price < o.base) s.flag = 'Below base price ' + rs(o.base);
+      else {
+        var mx = r.left - (o.squad - r.n - 1) * o.base;
+        if (s.price > mx) s.flag = 'Over max bid ' + rs(Math.max(0, mx));
+      }
+      seen[pk] = s.team;
+      r.left -= s.price; r.n++;
+      if (s.flag) o.issues++;
     });
     list.forEach(function(o) {
       o.left = o.purse - o.spent;
@@ -2335,8 +2363,19 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
     var cat = ST.cat;
     var teams = teamStats(cat);
     var sold = ST.sold.filter(function(s) { return s.cat === cat && !s.unsold; });
-    var unsold = ST.sold.filter(function(s) { return s.cat === cat && s.unsold; });
+    var unsold = ST.sold.filter(function(s) { return s.cat === cat && s.unsold && !s.flag; });
+    var flagged = ST.sold.filter(function(s) { return s.cat === cat && s.flag; });
     var last = sold[sold.length - 1];
+
+    if (flagged.length) {
+      var wb = E('details', 'live-warn');
+      var sm = E('summary'); sm.textContent = '⚠ ' + flagged.length + (flagged.length === 1 ? ' entry breaks' : ' entries break') + ' the auction rules – check the sheet';
+      wb.appendChild(sm);
+      var wl = E('ul');
+      flagged.forEach(function(s) { var li = E('li'); li.appendChild(E('b', '', 'Row ' + (s.i + 2) + ': ' + s.player)); li.appendChild(document.createTextNode(' · ' + (s.team || s.rawTeam || '') + (s.price ? ' · ' + rs(s.price) : '') + ' – ' + s.flag)); wl.appendChild(li); });
+      wb.appendChild(wl);
+      box.appendChild(wb);
+    }
 
     if (last) {
       var lk = cat + '|' + last.i;
@@ -2367,7 +2406,7 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
       var th = E('div', 'live-team-h');
       var nm = E('div'); nm.appendChild(E('div', 'live-team-n', t.team)); if (t.owner) nm.appendChild(E('div', 'live-team-o', 'Owner: ' + t.owner));
       th.appendChild(nm);
-      th.appendChild(E('div', 'live-team-c', t.players.length + '/' + t.squad));
+      var cb = E('div', 'live-team-c' + (t.issues || t.left < 0 ? ' bad' : ''), (t.issues ? '⚠ ' : '') + t.players.length + '/' + t.squad); th.appendChild(cb);
       c.appendChild(th);
       var lp = E('div', 'live-left'); lp.appendChild(E('div', 'live-left-k', 'Purse left')); lp.appendChild(E('div', 'live-left-v' + (t.left < 0 ? ' neg' : ''), rs(t.left))); c.appendChild(lp);
       var bar = E('div', 'live-bar'); var fill = E('i'); fill.style.width = Math.max(0, Math.min(100, t.left * 100 / t.purse)) + '%'; bar.appendChild(fill); c.appendChild(bar);
@@ -2376,7 +2415,7 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
       meta.appendChild(E('span', '', t.slots ? 'Max bid ' + rs(t.maxbid) : 'Squad full'));
       c.appendChild(meta);
       var ul = E('ol', 'live-sq');
-      t.players.slice().reverse().forEach(function(p) { var li = E('li'); li.appendChild(E('span', '', p.player)); li.appendChild(E('b', '', rs(p.price))); ul.appendChild(li); });
+      t.players.slice().reverse().forEach(function(p) { var li = E('li'); li.appendChild(E('span', p.flag ? 'live-bad' : '', (p.flag ? '⚠ ' : '') + p.player)); if (p.flag) li.title = p.flag; li.appendChild(E('b', '', rs(p.price))); ul.appendChild(li); });
       if (!t.players.length) ul.appendChild(E('li', 'live-empty', 'No players yet'));
       c.appendChild(ul);
       grid.appendChild(c);
@@ -2392,7 +2431,7 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
       sold.slice().reverse().forEach(function(s, i) {
         var tr = E('tr');
         tr.appendChild(E('td', '', String(sold.length - i)));
-        tr.appendChild(E('td', 'l', s.player));
+        var pc = E('td', 'l', s.player); if (s.flag) { pc.appendChild(E('div', 'live-flag', '⚠ ' + s.flag)); tr.className = 'flagged'; } tr.appendChild(pc);
         tr.appendChild(E('td', 'l', s.team));
         tr.appendChild(E('td', 'auc-price', rs(s.price)));
         body.appendChild(tr);
