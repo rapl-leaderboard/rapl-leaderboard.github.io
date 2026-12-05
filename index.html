@@ -1021,7 +1021,56 @@ footer { color: #65766f; padding: 36px 16px 20px; font-size: 11.5px; }
   @media (max-width:640px) { .auc-squads { grid-template-columns:1fr; } .auc-title { font-size:18px; } .auc-rules { font-size:13px; } .auc .news-facts { grid-template-columns:1fr 1fr; } }
   .news-btn.owner { background: #fbbf24; color: #1a1205; }
 </style>
-<style>.gswitch{display:flex;gap:8px;justify-content:center;margin:12px 16px 4px}.gswitch a{padding:8px 22px;border-radius:999px;border:1px solid rgba(60,207,145,.45);color:inherit;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.gswitch a.on{background:#34c98a;color:#0a1611;border-color:#34c98a}</style></head>
+<style>.gswitch{display:flex;gap:8px;justify-content:center;margin:12px 16px 4px}.gswitch a{padding:8px 22px;border-radius:999px;border:1px solid rgba(60,207,145,.45);color:inherit;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.gswitch a.on{background:#34c98a;color:#0a1611;border-color:#34c98a}</style><style>
+  /* ===== Auction Day live board ===== */
+  .live-entry { border-color: rgba(248,113,113,0.4); background: linear-gradient(135deg, rgba(248,113,113,0.14), rgba(251,191,36,0.06)); }
+  .live-entry .arch-kicker, .live-entry .arch-entry-go { color: #f87171; }
+  .live-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#ef4444; margin-right:7px; vertical-align:1px; box-shadow:0 0 0 0 rgba(239,68,68,.6); animation: livePulse 1.6s infinite; }
+  @keyframes livePulse { 0% { box-shadow:0 0 0 0 rgba(239,68,68,.6); } 70% { box-shadow:0 0 0 8px rgba(239,68,68,0); } 100% { box-shadow:0 0 0 0 rgba(239,68,68,0); } }
+  .live .arch-kicker { color:#f87171; }
+  .live-fs { cursor:pointer; font:inherit; margin-left:auto; }
+  .live-wait { padding:34px 20px; text-align:center; border-radius:16px; border:1px dashed rgba(255,255,255,0.18); background:rgba(255,255,255,0.03); margin:8px 0 20px; }
+  .live-wait-t { font-size:20px; font-weight:800; margin-bottom:6px; }
+  .live-wait-s { color:var(--fg-muted); font-size:14px; }
+  .live-last { display:flex; align-items:center; gap:16px; padding:16px 18px; margin:4px 0 16px; border-radius:16px; border:1px solid rgba(251,191,36,0.45); background:linear-gradient(135deg, rgba(251,191,36,0.16), rgba(52,201,138,0.08)); }
+  .live-last.flash { animation: liveFlash 1.8s ease-out; }
+  @keyframes liveFlash { 0% { transform:scale(1.03); box-shadow:0 0 0 6px rgba(251,191,36,.35); } 100% { transform:none; box-shadow:none; } }
+  .live-last-k { font-size:12px; font-weight:900; letter-spacing:.18em; color:#0a1611; background:#fbbf24; padding:6px 10px; border-radius:8px; }
+  .live-last-m { flex:1; min-width:0; }
+  .live-last-p { font-size:22px; font-weight:900; line-height:1.15; }
+  .live-last-t { color:var(--fg-muted); font-size:14px; margin-top:2px; }
+  .live-last-v { font-size:26px; font-weight:900; color:#fbbf24; white-space:nowrap; }
+  .live-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; margin:16px 0 26px; }
+  .live-team { padding:14px; border-radius:14px; background:var(--surface, rgba(255,255,255,0.04)); border:1px solid var(--border, rgba(255,255,255,0.1)); transition:border-color .4s; }
+  .live-team.hot { border-color:rgba(251,191,36,0.6); }
+  .live-team-h { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+  .live-team-n { font-weight:800; font-size:16px; }
+  .live-team-o { color:var(--fg-muted); font-size:12px; margin-top:2px; }
+  .live-team-c { font-size:12px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(52,201,138,0.15); color:#34c98a; white-space:nowrap; }
+  .live-left { margin-top:12px; }
+  .live-left-k { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-muted); font-weight:800; }
+  .live-left-v { font-size:28px; font-weight:900; color:#34c98a; line-height:1.1; }
+  .live-left-v.neg { color:#f87171; }
+  .live-bar { height:6px; border-radius:6px; background:rgba(255,255,255,0.08); margin:8px 0; overflow:hidden; }
+  .live-bar i { display:block; height:100%; background:linear-gradient(90deg,#34c98a,#c4f7de); border-radius:6px; transition:width .6s; }
+  .live-meta { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--fg-muted); font-weight:700; }
+  .live-sq { list-style:none; margin:10px 0 0; padding:10px 0 0; border-top:1px solid rgba(255,255,255,0.08); max-height:220px; overflow:auto; font-size:13px; }
+  .live-sq li { display:flex; justify-content:space-between; gap:8px; padding:3px 0; }
+  .live-sq b { color:#fbbf24; white-space:nowrap; }
+  .live-empty { color:var(--fg-subtle, #889); }
+  .live-unsold { color:var(--fg-muted); font-size:14px; line-height:1.7; }
+  .live-foot { color:var(--fg-subtle, #889); font-size:12px; text-align:center; margin:10px 0 20px; }
+  @media (max-width: 600px) {
+    .live-last { flex-wrap:wrap; gap:10px; }
+    .live-last-p { font-size:19px; }
+    .live-last-v { font-size:22px; }
+    .live-grid { grid-template-columns:1fr; }
+    .live-fs { display:none; }
+  }
+
+  .live-fs { background:transparent; color:var(--fg-muted); border:1px solid rgba(255,255,255,0.15); }
+  .live-fs:hover { color:inherit; border-color:rgba(60,207,145,0.5); }
+</style></head>
 <body>
 <div class="app">
   <!-- HOME VIEW -->
@@ -2165,6 +2214,225 @@ var AUCTION = {"g":{"s5m":[["Group A",["Regency Rhinos","Anantam Eagles","White 
   }
   window.addEventListener('hashchange', aRoute);
   aRoute();
+})();
+</script>
+<script>
+// ===== Auction Day: live board =====
+var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 Auction', date: '19 Dec 2026' };
+(function() {
+  var home = document.getElementById('home');
+  var det = document.getElementById('detail');
+  if (!home || !det) return;
+  function E(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function rs(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+  var CATS = [['men', "Men's Open"], ['women', "Women's Open"], ['legends', 'Legends 40+']];
+  function catKey(v) {
+    v = String(v || '').toLowerCase();
+    if (/40|leg|vet/.test(v)) return 'legends';
+    if (/^w|wom|lad|girl/.test(v)) return 'women';
+    return 'men';
+  }
+  function num(v) { var n = parseFloat(String(v || '').replace(/[^0-9.\-]/g, '')); return isNaN(n) ? null : n; }
+  function csv(t) {
+    var rows = [], row = [], f = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows.filter(function(r) { return r.some(function(x) { return String(x).trim(); }); });
+  }
+  function objs(rows) {
+    if (!rows.length) return [];
+    var h = rows[0].map(function(x) { return String(x).trim().toLowerCase(); });
+    return rows.slice(1).map(function(r) { var o = {}; h.forEach(function(k, i) { o[k] = String(r[i] == null ? '' : r[i]).trim(); }); return o; });
+  }
+  function sheetId() { var m = String(LIVEAUC.sheet || '').match(/\/d\/([a-zA-Z0-9_-]{20,})/); return m ? m[1] : (LIVEAUC.sheet || ''); }
+  function tabUrl(name) { return 'https://docs.google.com/spreadsheets/d/' + sheetId() + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(name) + '&t=' + Date.now(); }
+
+  var box = E('div', 'arch auc live');
+  box.id = 'live';
+  box.hidden = true;
+  det.parentNode.insertBefore(box, det.nextSibling);
+
+  var entry = E('a', 'arch-entry live-entry');
+  entry.href = '#live';
+  entry.innerHTML = '<div><div class="arch-kicker"><span class="live-dot"></span>Auction Day · Live</div><div class="arch-entry-title">Every bid, every purse, as it happens.</div><div class="arch-entry-sub">' + LIVEAUC.title + ' · Men\'s Open, Women\'s Open &amp; Legends 40+</div></div><span class="arch-entry-go">Open live board &rsaquo;</span>';
+  var firstEntry = document.querySelector('.arch-entry');
+  if (firstEntry) firstEntry.parentNode.insertBefore(entry, firstEntry);
+
+  var ST = { cat: /\/women/.test(location.pathname) ? 'women' : 'men', teams: [], sold: [], ok: false, err: '', at: null, lastKey: '', open: {} };
+  var timer = null;
+
+  function load() {
+    if (window.__LIVE_TEST) { apply(window.__LIVE_TEST.teams, window.__LIVE_TEST.sold); return; }
+    if (!sheetId()) { ST.ok = false; ST.err = 'wait'; render(); return; }
+    Promise.all([fetch(tabUrl('Teams')).then(function(r) { return r.text(); }), fetch(tabUrl('Sold')).then(function(r) { return r.text(); })])
+      .then(function(x) { apply(objs(csv(x[0])), objs(csv(x[1]))); })
+      .catch(function() { ST.err = 'net'; render(); });
+  }
+  function apply(teams, sold) {
+    ST.teams = teams.filter(function(t) { return t.team; }).map(function(t) {
+      return { cat: catKey(t.category), team: t.team, owner: t.owner || '', purse: num(t.purse) || 16000, squad: num(t.squad) || LIVEAUC.squad, base: num(t['base price'] || t.base) || LIVEAUC.base };
+    });
+    ST.sold = sold.filter(function(s) { return s.player; }).map(function(s, i) {
+      var tm = s.team || '', pr = num(s.price);
+      var uns = !tm || /^unsold$/i.test(tm) || pr == null;
+      return { i: i, cat: catKey(s.category), player: s.player, team: uns ? '' : tm, price: uns ? 0 : pr, unsold: uns, role: s.role || '' };
+    });
+    ST.ok = true; ST.err = ''; ST.at = new Date();
+    render();
+  }
+
+  function teamStats(cat) {
+    var key = function(s) { return s.toLowerCase().replace(/\s+/g, ' ').trim(); };
+    var map = {};
+    var list = ST.teams.filter(function(t) { return t.cat === cat; }).map(function(t) {
+      var o = { team: t.team, owner: t.owner, purse: t.purse, squad: t.squad, base: t.base, players: [], spent: 0 };
+      map[key(t.team)] = o; return o;
+    });
+    ST.sold.forEach(function(s) {
+      if (s.cat !== cat || s.unsold) return;
+      var o = map[key(s.team)];
+      if (!o) { o = { team: s.team, owner: '', purse: 16000, squad: LIVEAUC.squad, base: LIVEAUC.base, players: [], spent: 0, unknown: true }; map[key(s.team)] = o; list.push(o); }
+      o.players.push(s); o.spent += s.price;
+    });
+    list.forEach(function(o) {
+      o.left = o.purse - o.spent;
+      o.slots = Math.max(0, o.squad - o.players.length);
+      o.maxbid = o.slots > 0 ? Math.max(0, o.left - (o.slots - 1) * o.base) : 0;
+    });
+    return list;
+  }
+
+  function stat(k, v) { var d = E('div', 'news-fact'); d.appendChild(E('div', 'news-fact-k', k)); d.appendChild(E('div', 'news-fact-v', v)); return d; }
+
+  function render() {
+    if (box.hidden) return;
+    var keepScroll = window.scrollY;
+    box.innerHTML = '';
+    var h = E('div', 'arch-head');
+    var b = E('a', 'arch-back', '‹ Back'); b.href = '#'; h.appendChild(b);
+    var k = E('div', 'arch-kicker'); k.innerHTML = '<span class="live-dot"></span>AUCTION DAY · LIVE'; h.appendChild(k);
+    h.appendChild(E('h2', 'arch-title', LIVEAUC.title));
+    h.appendChild(E('p', 'arch-sub', 'Purses update automatically as players are sold. This page refreshes itself every 10 seconds.'));
+    box.appendChild(h);
+
+    var tabs = E('div', 'pship-tabs');
+    CATS.forEach(function(c) { var a = E('a', 'pship-tab' + (ST.cat === c[0] ? ' on' : ''), c[1]); a.href = '#live/' + c[0]; tabs.appendChild(a); });
+    var fs = E('button', 'pship-tab live-fs', '⛶ Big screen'); fs.type = 'button';
+    fs.onclick = function() { var el = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); };
+    tabs.appendChild(fs);
+    box.appendChild(tabs);
+
+    if (!ST.ok) {
+      var w = E('div', 'live-wait');
+      w.appendChild(E('div', 'live-wait-t', ST.err === 'net' ? 'Reconnecting to the auction table…' : 'The live board opens on auction day'));
+      w.appendChild(E('div', 'live-wait-s', ST.err === 'net' ? 'Could not reach the auction sheet. Retrying automatically.' : LIVEAUC.date + ' · Teams, purses and every sold player will appear here live.'));
+      box.appendChild(w);
+      return;
+    }
+
+    var cat = ST.cat;
+    var teams = teamStats(cat);
+    var sold = ST.sold.filter(function(s) { return s.cat === cat && !s.unsold; });
+    var unsold = ST.sold.filter(function(s) { return s.cat === cat && s.unsold; });
+    var last = sold[sold.length - 1];
+
+    if (last) {
+      var lk = cat + '|' + last.i;
+      var lb = E('div', 'live-last' + (ST.lastKey && ST.lastKey !== lk ? ' flash' : ''));
+      ST.lastKey = lk;
+      lb.appendChild(E('div', 'live-last-k', 'SOLD'));
+      var mid = E('div', 'live-last-m');
+      mid.appendChild(E('div', 'live-last-p', last.player));
+      mid.appendChild(E('div', 'live-last-t', 'to ' + last.team));
+      lb.appendChild(mid);
+      lb.appendChild(E('div', 'live-last-v', rs(last.price)));
+      box.appendChild(lb);
+    }
+
+    var spent = sold.reduce(function(a, s) { return a + s.price; }, 0);
+    var top = sold.slice().sort(function(a, b) { return b.price - a.price; })[0];
+    var f = E('div', 'news-facts auc-facts');
+    f.appendChild(stat('Players sold', String(sold.length)));
+    f.appendChild(stat('Total spent', rs(spent)));
+    f.appendChild(stat('Highest buy', top ? rs(top.price) + ' · ' + top.player : '–'));
+    f.appendChild(stat('Unsold', String(unsold.length)));
+    box.appendChild(f);
+
+    var grid = E('div', 'live-grid');
+    if (!teams.length) grid.appendChild(E('div', 'live-wait-s', 'Teams for this category will appear once they are added to the auction sheet.'));
+    teams.slice().sort(function(a, b) { return b.left - a.left; }).forEach(function(t) {
+      var c = E('div', 'live-team' + (last && last.team.toLowerCase() === t.team.toLowerCase() ? ' hot' : ''));
+      var th = E('div', 'live-team-h');
+      var nm = E('div'); nm.appendChild(E('div', 'live-team-n', t.team)); if (t.owner) nm.appendChild(E('div', 'live-team-o', 'Owner: ' + t.owner));
+      th.appendChild(nm);
+      th.appendChild(E('div', 'live-team-c', t.players.length + '/' + t.squad));
+      c.appendChild(th);
+      var lp = E('div', 'live-left'); lp.appendChild(E('div', 'live-left-k', 'Purse left')); lp.appendChild(E('div', 'live-left-v' + (t.left < 0 ? ' neg' : ''), rs(t.left))); c.appendChild(lp);
+      var bar = E('div', 'live-bar'); var fill = E('i'); fill.style.width = Math.max(0, Math.min(100, t.left * 100 / t.purse)) + '%'; bar.appendChild(fill); c.appendChild(bar);
+      var meta = E('div', 'live-meta');
+      meta.appendChild(E('span', '', 'Spent ' + rs(t.spent)));
+      meta.appendChild(E('span', '', t.slots ? 'Max bid ' + rs(t.maxbid) : 'Squad full'));
+      c.appendChild(meta);
+      var ul = E('ol', 'live-sq');
+      t.players.slice().reverse().forEach(function(p) { var li = E('li'); li.appendChild(E('span', '', p.player)); li.appendChild(E('b', '', rs(p.price))); ul.appendChild(li); });
+      if (!t.players.length) ul.appendChild(E('li', 'live-empty', 'No players yet'));
+      c.appendChild(ul);
+      grid.appendChild(c);
+    });
+    box.appendChild(grid);
+
+    if (sold.length) {
+      var sec = E('div', 'auc-sec');
+      sec.appendChild(E('h3', 'auc-h', 'Sold so far · latest first'));
+      var card = E('div', 'table-card'); var sc = E('div', 'table-scroll'); var tb = E('table', 'arch-table auc-table');
+      tb.innerHTML = '<thead><tr><th>#</th><th class="l">Player</th><th class="l">Team</th><th>Price</th></tr></thead>';
+      var body = E('tbody');
+      sold.slice().reverse().forEach(function(s, i) {
+        var tr = E('tr');
+        tr.appendChild(E('td', '', String(sold.length - i)));
+        tr.appendChild(E('td', 'l', s.player));
+        tr.appendChild(E('td', 'l', s.team));
+        tr.appendChild(E('td', 'auc-price', rs(s.price)));
+        body.appendChild(tr);
+      });
+      tb.appendChild(body); sc.appendChild(tb); card.appendChild(sc); sec.appendChild(card);
+      box.appendChild(sec);
+    }
+    if (unsold.length) {
+      var us = E('div', 'auc-sec');
+      us.appendChild(E('h3', 'auc-h', 'Unsold'));
+      us.appendChild(E('div', 'live-unsold', unsold.map(function(s) { return s.player; }).join(' · ')));
+      box.appendChild(us);
+    }
+    var ft = E('div', 'live-foot', 'Last updated ' + (ST.at ? ST.at.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '–'));
+    box.appendChild(ft);
+    window.scrollTo(0, keepScroll);
+  }
+
+  function route() {
+    var hs = location.hash;
+    var on = /^#live(\/|$)/.test(hs);
+    if (!on) { if (!box.hidden) { box.hidden = true; if (timer) { clearInterval(timer); timer = null; } } return; }
+    var c = hs.split('/')[1];
+    if (c && CATS.some(function(x) { return x[0] === c; })) ST.cat = c;
+    home.hidden = true; det.hidden = true;
+    ['archive', 'partnerships', 'auction'].forEach(function(id) { var e = document.getElementById(id); if (e) e.hidden = true; });
+    var wasHidden = box.hidden;
+    box.hidden = false;
+    if (wasHidden) window.scrollTo(0, 0);
+    render();
+    load();
+    if (!timer) timer = setInterval(load, 10000);
+  }
+  window.addEventListener('hashchange', function() { setTimeout(route, 0); });
+  route();
 })();
 </script>
 </body>
