@@ -1077,6 +1077,10 @@ footer { color: #65766f; padding: 36px 16px 20px; font-size: 11.5px; }
   .live-flag { font-size:12px; color:#fca5a5; font-weight:700; margin-top:2px; }
   .live-bad { color:#fca5a5; }
   tr.flagged td { background:rgba(248,113,113,0.06); }
+  .live-demo { margin:0 0 14px; padding:10px 14px; border-radius:12px; border:1px dashed rgba(96,165,250,0.6); background:rgba(96,165,250,0.08); font-size:13px; color:var(--fg-muted); }
+  .live-demo b { color:#93c5fd; letter-spacing:.06em; }
+  .live-demo a { color:#93c5fd; margin-left:6px; }
+  .live-demo-link { display:inline-block; margin-top:14px; font-weight:800; color:#34c98a; text-decoration:none; }
 </style></head>
 <body>
 <div class="app">
@@ -2275,8 +2279,40 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
   var ST = { cat: /\/women/.test(location.pathname) ? 'women' : 'men', teams: [], sold: [], ok: false, err: '', at: null, lastKey: '', open: {} };
   var timer = null;
 
+  // ---- Demo mode (?demo=1): sample auction that plays out live ----
+  var DEMO = /[?&]demo=1/.test(location.search) ? buildDemo() : null;
+  function buildDemo() {
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var A = (typeof AUCTION !== 'undefined' && AUCTION.s) || {};
+    function tn(k, d) { return (A[k] || []).map(function(t) { return t.t; }).slice(0, d); }
+    var cats = [["Men's Open", tn('s5m', 8)], ["Women's Open", tn('s5w', 6)], ['Legends 40+', tn('s5v', 6)]];
+    var names = [];
+    try { names = DATA.bat.filter(function(r) { return r.tournament === 'All'; }).sort(function(a, b) { return b.runs - a.runs; }).map(function(r) { return r.player; }); } catch (e) {}
+    var used = {}, teams = [], sold = [];
+    function nextName(i) { for (var j = 0; j < names.length; j++) { var n = names[(i + j) % names.length]; if (!used[n]) { used[n] = 1; return n; } } return 'Player ' + (i + 1); }
+    cats.forEach(function(c, ci) {
+      if (!c[1].length) c[1] = ['Team A', 'Team B', 'Team C', 'Team D'];
+      c[1].forEach(function(t) { teams.push({ category: c[0], team: t, owner: '', purse: '16000', squad: '15', 'base price': '200' }); });
+    });
+    var per = 14, k = 0;
+    for (var r = 0; r < per; r++) {
+      cats.forEach(function(c, ci) {
+        var t = c[1][Math.floor(rnd() * c[1].length)];
+        var own = /\/women/.test(location.pathname) ? ci === 1 : ci !== 1; var name = own ? nextName(ci * 40 + r) : (ci === 1 ? 'Women Player ' : 'Player ') + (r + 1);
+        if (rnd() < 0.12) { sold.push({ category: c[0], player: name, team: 'UNSOLD', price: '' }); return; }
+        var hi = r < 4 ? 2600 : r < 9 ? 1400 : 700;
+        var price = Math.round((200 + rnd() * hi) / 50) * 50;
+        sold.push({ category: c[0], player: name, team: t, price: String(price) });
+      });
+    }
+    // one deliberate mistake so the rule check can be seen
+    sold.splice(20, 0, { category: "Men's Open", player: sold[0].player, team: cats[0][1][1] || cats[0][1][0], price: '400' });
+    return { teams: teams, sold: sold, shown: Math.floor(sold.length * 0.6) };
+  }
+
   function load() {
     if (window.__LIVE_TEST) { apply(window.__LIVE_TEST.teams, window.__LIVE_TEST.sold); return; }
+    if (DEMO) { DEMO.shown = DEMO.shown >= DEMO.sold.length ? Math.floor(DEMO.sold.length * 0.6) : DEMO.shown + 1; apply(DEMO.teams, DEMO.sold.slice(0, DEMO.shown)); return; }
     if (!sheetId()) { ST.ok = false; ST.err = 'wait'; render(); return; }
     Promise.all([fetch(tabUrl('Teams')).then(function(r) { return r.text(); }), fetch(tabUrl('Sold')).then(function(r) { return r.text(); })])
       .then(function(x) { apply(objs(csv(x[0])), objs(csv(x[1]))); })
@@ -2349,6 +2385,7 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
     h.appendChild(E('h2', 'arch-title', LIVEAUC.title));
     h.appendChild(E('p', 'arch-sub', 'Purses update automatically as players are sold. This page refreshes itself every 10 seconds.'));
     box.appendChild(h);
+    if (DEMO) { var dm = E('div', 'live-demo'); dm.innerHTML = '<b>DEMO · sample data</b> – these are not real auction results. A new sale is added every few seconds to show how the board updates on auction day. <a href="' + location.pathname + '#live">Exit demo</a>'; box.appendChild(dm); }
 
     var tabs = E('div', 'pship-tabs');
     CATS.forEach(function(c) { var a = E('a', 'pship-tab' + (ST.cat === c[0] ? ' on' : ''), c[1]); a.href = '#live/' + c[0]; tabs.appendChild(a); });
@@ -2361,6 +2398,7 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
       var w = E('div', 'live-wait');
       w.appendChild(E('div', 'live-wait-t', ST.err === 'net' ? 'Reconnecting to the auction table…' : 'The live board opens on auction day'));
       w.appendChild(E('div', 'live-wait-s', ST.err === 'net' ? 'Could not reach the auction sheet. Retrying automatically.' : LIVEAUC.date + ' · Teams, purses and every sold player will appear here live.'));
+      if (ST.err !== 'net') { var dl = E('a', 'live-demo-link', 'See a demo of the live board ›'); dl.href = location.pathname + '?demo=1#live'; w.appendChild(dl); }
       box.appendChild(w);
       return;
     }
@@ -2468,7 +2506,7 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
     if (wasHidden) window.scrollTo(0, 0);
     render();
     load();
-    if (!timer) timer = setInterval(load, 10000);
+    if (!timer) timer = setInterval(load, DEMO ? 5000 : 10000);
   }
   window.addEventListener('hashchange', function() { setTimeout(route, 0); });
   route();
