@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RA CricHub – Live Auction</title>
+<meta name="description" content="RAPL live player auction: teams, purses, squads and every sale as it happens.">
+<style>
+  :root { --bg:#070d0b; --surface:#0f1a16; --surface2:#13221c; --border:rgba(255,255,255,0.09); --fg:#eef7f2; --muted:#9fb3aa; --subtle:#6f847b; --acc:#34c98a; --gold:#fbbf24; --red:#f87171; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  body { background: radial-gradient(1200px 500px at 50% -200px, rgba(52,201,138,0.14), transparent), var(--bg); min-height:100vh; }
+  a { color:var(--acc); }
+  .wrap { max-width:1200px; margin:0 auto; padding:18px 16px 60px; }
+  header.top { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; }
+  .badge { width:40px; height:40px; border-radius:12px; background:#0a1611; border:2px solid rgba(60,207,145,0.45); display:grid; place-items:center; font-weight:900; color:#34c98a; font-size:14px; }
+  .brand h1 { margin:0; font-size:20px; letter-spacing:-0.01em; }
+  .brand h1 span { color:var(--acc); }
+  .top-r { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--muted); font:inherit; font-size:13px; font-weight:700; cursor:pointer; text-decoration:none; }
+  .pill:hover { color:var(--fg); border-color:rgba(60,207,145,0.5); }
+  .pill.on { background:var(--acc); color:#0a1611; border-color:var(--acc); }
+  .dot { width:8px; height:8px; border-radius:50%; background:#ef4444; animation:pulse 1.6s infinite; }
+  .dot.off { background:#6b7280; animation:none; }
+  @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(239,68,68,.6);} 70% { box-shadow:0 0 0 8px rgba(239,68,68,0);} 100% { box-shadow:0 0 0 0 rgba(239,68,68,0);} }
+  .kicker { font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:var(--red); display:flex; align-items:center; gap:8px; margin:22px 0 4px; }
+  h2.title { margin:0 0 4px; font-size:28px; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); margin:0 0 16px; font-size:14px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 16px; }
+  .note { padding:10px 14px; border-radius:12px; font-size:13px; margin:0 0 14px; }
+  .note.test { border:1px dashed rgba(96,165,250,0.6); background:rgba(96,165,250,0.08); color:#bfdbfe; }
+  .note.err { border:1px solid rgba(248,113,113,0.5); background:rgba(248,113,113,0.09); color:#fecaca; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; }
+  .block { display:flex; align-items:center; gap:16px; padding:16px 18px; margin:0 0 12px; border-radius:16px; border:1px solid rgba(96,165,250,0.45); background:linear-gradient(135deg, rgba(96,165,250,0.14), rgba(52,201,138,0.05)); }
+  .block .tag { font-size:12px; font-weight:900; letter-spacing:.16em; color:#0a1611; background:#93c5fd; padding:6px 10px; border-radius:8px; white-space:nowrap; }
+  .block .p { font-size:22px; font-weight:900; }
+  .block .r { color:var(--muted); font-size:13px; }
+  .last { display:flex; align-items:center; gap:16px; padding:16px 18px; margin:0 0 14px; border-radius:16px; border:1px solid rgba(251,191,36,0.45); background:linear-gradient(135deg, rgba(251,191,36,0.16), rgba(52,201,138,0.06)); }
+  .last.flash { animation:flash 1.8s ease-out; }
+  @keyframes flash { 0% { transform:scale(1.03); box-shadow:0 0 0 6px rgba(251,191,36,.35);} 100% { transform:none; box-shadow:none; } }
+  .last .tag { font-size:12px; font-weight:900; letter-spacing:.18em; color:#0a1611; background:var(--gold); padding:6px 10px; border-radius:8px; }
+  .last .tag.uns { background:#9ca3af; }
+  .last .m { flex:1; min-width:0; }
+  .last .p { font-size:22px; font-weight:900; }
+  .last .t { color:var(--muted); font-size:14px; }
+  .last .v { font-size:26px; font-weight:900; color:var(--gold); white-space:nowrap; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:0 0 16px; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 14px; }
+  .stat .k { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:800; }
+  .stat .v { font-size:18px; font-weight:800; margin-top:2px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; margin:0 0 24px; }
+  .team { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; transition:border-color .4s; }
+  .team.hot { border-color:rgba(251,191,36,0.65); }
+  .team .h { display:flex; justify-content:space-between; gap:8px; }
+  .team .n { font-weight:800; font-size:16px; }
+  .team .o { color:var(--muted); font-size:12px; margin-top:2px; }
+  .team .c { font-size:12px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(52,201,138,0.15); color:var(--acc); white-space:nowrap; height:fit-content; }
+  .team .lk { margin-top:12px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:800; }
+  .team .lv { font-size:28px; font-weight:900; color:var(--acc); line-height:1.1; }
+  .bar { height:6px; border-radius:6px; background:rgba(255,255,255,0.08); margin:8px 0; overflow:hidden; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,#34c98a,#c4f7de); transition:width .6s; }
+  .meta { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); font-weight:700; }
+  .sq { list-style:none; margin:10px 0 0; padding:10px 0 0; border-top:1px solid var(--border); max-height:230px; overflow:auto; font-size:13px; }
+  .sq li { display:flex; justify-content:space-between; gap:8px; padding:3px 0; }
+  .sq b { color:var(--gold); white-space:nowrap; }
+  .sq .e { color:var(--subtle); }
+  h3.sec { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:800; margin:8px 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:right; }
+  th { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  th.l, td.l { text-align:left; }
+  td.pr { color:var(--gold); font-weight:800; white-space:nowrap; }
+  .tblwrap { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:auto; margin-bottom:22px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px; }
+  .chip { padding:5px 10px; border-radius:999px; background:var(--surface); border:1px solid var(--border); font-size:13px; }
+  .chip i { color:var(--subtle); font-style:normal; margin-left:4px; font-size:12px; }
+  .empty { color:var(--subtle); font-size:14px; padding:6px 0 18px; }
+  .foot { text-align:center; color:var(--subtle); font-size:12px; margin-top:20px; }
+  /* admin */
+  .desk { border:1px solid rgba(52,201,138,0.45); background:linear-gradient(135deg, rgba(52,201,138,0.10), rgba(255,255,255,0.02)); border-radius:16px; padding:16px; margin:0 0 18px; }
+  .desk h3 { margin:0 0 12px; font-size:15px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:10px; }
+  .fld { display:flex; flex-direction:column; gap:4px; min-width:150px; flex:1; }
+  .fld label { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:800; }
+  input, select, textarea { background:#08110e; color:var(--fg); border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:9px 10px; font:inherit; font-size:14px; width:100%; }
+  textarea { min-height:90px; }
+  .btn { padding:10px 16px; border-radius:10px; border:1px solid var(--border); background:var(--surface2); color:var(--fg); font:inherit; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .btn:hover { border-color:rgba(60,207,145,0.5); }
+  .btn.sold { background:var(--gold); color:#0a1611; border-color:var(--gold); }
+  .btn.uns { background:#4b5563; }
+  .btn.go { background:var(--acc); color:#0a1611; border-color:var(--acc); }
+  .btn.sm { padding:5px 10px; font-size:12px; border-radius:8px; }
+  .btn.del { color:#fecaca; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .msg { font-size:13px; font-weight:700; min-height:18px; }
+  .msg.bad { color:#fca5a5; } .msg.ok { color:#86efac; }
+  .inc { display:flex; gap:6px; flex-wrap:wrap; }
+  details.setup { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin:0 0 14px; }
+  details.setup summary { cursor:pointer; font-weight:800; }
+  .list { margin:8px 0 0; padding:0; list-style:none; max-height:260px; overflow:auto; font-size:14px; }
+  .list li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 0; border-bottom:1px solid var(--border); }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 10px; }
+  .tools input { max-width:260px; padding:7px 12px; border-radius:999px; }
+  .cmp { min-width:640px; }
+  .cmp th { text-align:center; white-space:nowrap; }
+  .cmp td { text-align:center; font-size:13px; vertical-align:top; }
+  .cmp td.k { text-align:left; color:var(--muted); font-size:12px; font-weight:800; white-space:nowrap; }
+  .cmp .pn { font-weight:700; }
+  .cmp .pp { color:var(--gold); font-weight:800; font-size:12px; }
+  .cmp .tg { display:inline-block; font-size:10px; padding:1px 6px; border-radius:999px; background:rgba(255,255,255,0.08); color:var(--muted); margin-top:2px; }
+  .bid { margin-left:auto; text-align:right; }
+  .bid .k { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:800; }
+  .bid .v { font-size:28px; font-weight:900; color:#93c5fd; }
+  .bid .t { font-size:13px; color:var(--fg); font-weight:700; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:grid; place-items:center; z-index:10; padding:16px; }
+  .modal .card { width:100%; max-width:360px; }
+  @media (max-width:600px) {
+    h2.title { font-size:22px; }
+    .grid { grid-template-columns:1fr; }
+    .last, .block { flex-wrap:wrap; gap:10px; }
+    .last .p, .block .p { font-size:19px; } .last .v { font-size:22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><div class="badge">RA</div><h1>RA Cric<span>Hub</span></h1></a>
+    <div class="top-r" id="topr"></div>
+  </header>
+  <div class="kicker"><span class="dot" id="livedot"></span><span id="livetxt">AUCTION · LIVE</span></div>
+  <h2 class="title" id="title">RAPL 2027 · Season 6 Auction</h2>
+  <p class="sub">Purses, squads and every sale, updated live as the auctioneer records them.</p>
+  <div id="notes"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="admin"></div>
+  <div id="view"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script type="module">
+// ================= CONFIG =================
+// Paste the Firebase web-app config here once the project exists.
+const FIREBASE_CONFIG = {"apiKey":"AIzaSyC0mkaAXxdN-pVA9u37bZvJBveFmgGGaT8","authDomain":"ra-crichub-auction.firebaseapp.com","databaseURL":"https://ra-crichub-auction-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"ra-crichub-auction","storageBucket":"ra-crichub-auction.firebasestorage.app","messagingSenderId":"329467406569","appId":"1:329467406569:web:fe9ef22abcc7da18542878","measurementId":"G-9WMTR3QQ1V"};
+const ROOT = 'rapl6';
+// ==========================================
+
+const CATS = [['men', "Men's Open"], ['women', "Women's Open"], ['legends', 'Legends 40+']];
+const DEF = { purse: 16000, squad: 15, base: 200 };
+const isAdminUrl = new URLSearchParams(location.search).has('admin');
+
+let S = {};            // whole auction state
+let user = null;       // signed-in admin (Firebase) or {local:true}
+let cat = (location.hash.slice(1) && CATS.some(c => c[0] === location.hash.slice(1))) ? location.hash.slice(1) : 'men';
+let lastSeen = '';
+let teamView = 'cards', poolTag = 'All', poolQ = '', soundOn = false;
+let api = null;
+
+const $ = id => document.getElementById(id);
+function E(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+const rs = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// ---------- backend: Firebase or local test mode ----------
+async function initBackend() {
+  if (FIREBASE_CONFIG) {
+    const V = '10.12.2';
+    const app = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const db = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+    const au = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+    const fa = app.initializeApp(FIREBASE_CONFIG);
+    const d = db.getDatabase(fa), auth = au.getAuth(fa);
+    const root = db.ref(d, ROOT);
+    db.onValue(root, snap => { S = snap.val() || {}; render(); }, err => { note('err', 'Could not load the auction: ' + err.message); });
+    db.onValue(db.ref(d, '.info/connected'), s => { $('livedot').className = 'dot' + (s.val() ? '' : ' off'); $('livetxt').textContent = s.val() ? 'AUCTION · LIVE' : 'RECONNECTING…'; });
+    au.onAuthStateChanged(auth, u => { user = u; render(); });
+    api = {
+      update: obj => db.update(root, obj),
+      signIn: (e, p) => au.signInWithEmailAndPassword(auth, e, p),
+      signOut: () => au.signOut(auth),
+      test: false
+    };
+  } else {
+    const KEY = 'raplAuctionTest';
+    const bc = 'BroadcastChannel' in window ? new BroadcastChannel(KEY) : null;
+    try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { S = {}; }
+    if (bc) bc.onmessage = () => { try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {} render(); };
+    api = {
+      update: async obj => {
+        for (const p in obj) {
+          const parts = p.split('/'); let o = S;
+          for (let i = 0; i < parts.length - 1; i++) { o[parts[i]] = o[parts[i]] || {}; o = o[parts[i]]; }
+          if (obj[p] === null) delete o[parts[parts.length - 1]]; else o[parts[parts.length - 1]] = obj[p];
+        }
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+        if (bc) bc.postMessage(1);
+        render();
+      },
+      signIn: async () => { user = { local: true }; render(); },
+      signOut: async () => { user = null; render(); },
+      test: true
+    };
+    if (isAdminUrl) user = { local: true };
+    render();
+  }
+}
+
+function note(kind, text) { const n = E('div', 'note ' + kind, text); $('notes').appendChild(n); }
+
+// ---------- derived data ----------
+function curOf(c) { const v = S.current && S.current[c]; if (!v) return null; return typeof v === 'string' ? { pid: v } : v; }
+function settings(c) { const s = (S.settings && S.settings[c]) || {}; return { purse: +s.purse || DEF.purse, squad: +s.squad || DEF.squad, base: +s.base || DEF.base }; }
+function teamsOf(c) { return Object.entries(S.teams || {}).filter(([, t]) => t.cat === c).map(([id, t]) => ({ id, ...t })).sort((a, b) => (a.name || '').localeCompare(b.name || '')); }
+function playersOf(c) { return Object.entries(S.players || {}).filter(([, p]) => p.cat === c).map(([id, p]) => ({ id, ...p })); }
+function teamState(c) {
+  const st = settings(c);
+  const ps = playersOf(c);
+  return teamsOf(c).map(t => {
+    const purse = +t.purse || st.purse;
+    const squad = ps.filter(p => p.status === 'sold' && p.team === t.id).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const spent = squad.reduce((a, p) => a + (+p.price || 0), 0);
+    const left = purse - spent, slots = Math.max(0, st.squad - squad.length);
+    const maxbid = slots > 0 ? Math.max(0, left - (slots - 1) * st.base) : 0;
+    return { ...t, purse, squad, spent, left, slots, maxbid };
+  });
+}
+
+// ---------- render ----------
+function render() {
+  $('title').textContent = (S.meta && S.meta.title) || 'RAPL 2027 · Season 6 Auction';
+  renderTop(); renderTabs(); renderAdmin(); renderView();
+  $('foot').textContent = api && api.test ? 'Test mode – data stays in this browser only.' : 'RA CricHub · Live auction';
+  if (api && api.test && !$('notes').childElementCount) note('test', 'Test mode: the database is not connected yet, so entries are saved only in this browser and nobody else can see them.');
+}
+
+function renderTop() {
+  const r = $('topr'); r.innerHTML = '';
+  const st = E('a', 'pill', 'Stats'); st.href = '/'; r.appendChild(st);
+  const ex = E('button', 'pill', '⬇ Export'); ex.onclick = exportCsv; r.appendChild(ex);
+  const so = E('button', 'pill', soundOn ? '🔊 Sound on' : '🔇 Sound off'); so.onclick = () => { soundOn = !soundOn; if (soundOn) beep(); renderTop(); }; r.appendChild(so);
+  if (user) { const b = E('button', 'pill', 'Sign out'); b.onclick = () => api.signOut(); r.appendChild(b); }
+  else if (isAdminUrl) { const b = E('button', 'pill', 'Admin sign in'); b.onclick = showLogin; r.appendChild(b); }
+}
+
+function renderTabs() {
+  const t = $('tabs'); t.innerHTML = '';
+  CATS.forEach(([k, label]) => {
+    const n = playersOf(k).filter(p => p.status === 'sold').length;
+    const a = E('a', 'pill' + (k === cat ? ' on' : ''), label + (n ? ' · ' + n : '')); a.href = '#' + k;
+    t.appendChild(a);
+  });
+}
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (CATS.some(c => c[0] === h)) { cat = h; render(); } });
+
+function showLogin() {
+  const m = E('div', 'modal'); const c = E('div', 'card');
+  c.innerHTML = '<h3 style="margin:0 0 12px">Admin sign in</h3>';
+  const e = E('input'); e.type = 'email'; e.placeholder = 'Admin email'; e.autocomplete = 'username';
+  const p = E('input'); p.type = 'password'; p.placeholder = 'Password'; p.autocomplete = 'current-password'; p.style.marginTop = '8px';
+  const msg = E('div', 'msg bad'); msg.style.marginTop = '8px';
+  const row = E('div', 'row'); row.style.marginTop = '12px';
+  const ok = E('button', 'btn go', 'Sign in'), cancel = E('button', 'btn', 'Cancel');
+  ok.onclick = async () => { msg.textContent = ''; try { await api.signIn(e.value.trim(), p.value); m.remove(); } catch (err) { msg.textContent = 'Sign in failed: check email and password.'; } };
+  cancel.onclick = () => m.remove();
+  row.append(ok, cancel); c.append(e, p, msg, row); m.appendChild(c); document.body.appendChild(m); e.focus();
+}
+
+// ---------- viewer ----------
+function renderView() {
+  const v = $('view'); v.innerHTML = '';
+  const ps = playersOf(cat);
+  const teams = teamState(cat);
+  const tname = id => (teams.find(t => t.id === id) || {}).name || '—';
+  const sold = ps.filter(p => p.status === 'sold').sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  const unsold = ps.filter(p => p.status === 'unsold');
+  const pool = ps.filter(p => !p.status || p.status === 'pool');
+
+  // on the block
+  const co = curOf(cat);
+  const cur = co && S.players && S.players[co.pid];
+  if (cur && (!cur.status || cur.status === 'pool')) {
+    const b = E('div', 'block'); b.appendChild(E('div', 'tag', 'ON THE BLOCK'));
+    const m = E('div'); m.appendChild(E('div', 'p', cur.name)); m.appendChild(E('div', 'r', (cur.role ? cur.role + ' · ' : '') + 'Base price ' + rs(settings(cat).base)));
+    b.appendChild(m);
+    const bd = E('div', 'bid'); bd.appendChild(E('div', 'k', 'Current bid')); bd.appendChild(E('div', 'v', rs(co.bid || settings(cat).base)));
+    if (co.team) bd.appendChild(E('div', 't', tname(co.team)));
+    b.appendChild(bd); v.appendChild(b);
+  }
+  // last action
+  const acted = ps.filter(p => p.status === 'sold' || p.status === 'unsold').sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const last = acted[0];
+  if (last) {
+    const key = last.id + last.status + (last.ts || '');
+    const isNew = lastSeen && lastSeen !== key; const l = E('div', 'last' + (isNew ? ' flash' : '')); lastSeen = key; if (isNew && soundOn) beep(last.status === 'sold');
+    l.appendChild(E('div', 'tag' + (last.status === 'unsold' ? ' uns' : ''), last.status === 'sold' ? 'SOLD' : 'UNSOLD'));
+    const m = E('div', 'm'); m.appendChild(E('div', 'p', last.name)); m.appendChild(E('div', 't', last.status === 'sold' ? 'to ' + tname(last.team) : 'Not picked this round'));
+    l.appendChild(m); if (last.status === 'sold') l.appendChild(E('div', 'v', rs(last.price)));
+    v.appendChild(l);
+  }
+  // stats
+  const spent = sold.reduce((a, p) => a + (+p.price || 0), 0);
+  const top = sold.slice().sort((a, b) => b.price - a.price)[0];
+  const stats = E('div', 'stats');
+  const avgLeft = teams.length ? Math.round(teams.reduce((a, t) => a + t.left, 0) / teams.length) : 0;
+  const ts = teams.slice().sort((a, b) => b.spent - a.spent)[0];
+  [['Sold', sold.length], ['Total spent', rs(spent)], ['Highest buy', top ? rs(top.price) + ' · ' + top.name : '–'], ['Avg purse left', teams.length ? rs(avgLeft) : '–'], ['Top spender', ts && ts.spent ? ts.name : '–'], ['Remaining', pool.length], ['Unsold', unsold.length]].forEach(([k, val]) => { const s = E('div', 'stat'); s.appendChild(E('div', 'k', k)); s.appendChild(E('div', 'v', String(val))); stats.appendChild(s); });
+  v.appendChild(stats);
+
+  // teams
+  const th3 = E('div', 'tools'); th3.appendChild(E('h3', 'sec', 'Teams · purse left'));
+  [['cards', 'Cards'], ['table', 'Compare']].forEach(([k, l]) => { const b = E('button', 'pill' + (teamView === k ? ' on' : ''), l); b.onclick = () => { teamView = k; render(); }; th3.appendChild(b); });
+  v.appendChild(th3);
+  if (teamView === 'table' && teams.length) {
+    const sq = settings(cat).squad;
+    const w = E('div', 'tblwrap'); const tb = E('table', 'cmp');
+    const hr = E('tr'); hr.appendChild(E('th', 'l', ''));
+    teams.forEach(t => { const h = E('th'); h.appendChild(E('div', '', t.name)); h.appendChild(E('div', 'tg', Math.round(Math.max(0, t.left) * 100 / t.purse) + '% left')); hr.appendChild(h); });
+    const thd = E('thead'); thd.appendChild(hr); tb.appendChild(thd);
+    const body = E('tbody');
+    const rowOf = (k, f) => { const tr = E('tr'); tr.appendChild(E('td', 'k', k)); teams.forEach(t => tr.appendChild(f(t))); body.appendChild(tr); };
+    rowOf('Purse left', t => E('td', 'pr', rs(t.left)));
+    rowOf('Max bid now', t => E('td', '', t.slots ? rs(t.maxbid) : '–'));
+    rowOf('Slots left', t => E('td', '', t.slots + '/' + sq));
+    for (let i = 0; i < sq; i++) rowOf('Player ' + (i + 1), t => { const td = E('td'); const p = t.squad[i]; if (p) { td.appendChild(E('div', 'pn', p.name)); if (p.role) td.appendChild(E('div', 'tg', p.role)); td.appendChild(E('div', 'pp', rs(p.price))); } else td.textContent = '·'; return td; });
+    tb.appendChild(body); w.appendChild(tb); v.appendChild(w);
+  }
+  const g = E('div', 'grid'); if (teamView === 'table' && teams.length) g.style.display = 'none';
+  if (!teams.length) g.appendChild(E('div', 'empty', 'Teams will appear here once the admin adds them.'));
+  teams.slice().sort((a, b) => b.left - a.left).forEach(t => {
+    const c = E('div', 'team' + (last && last.status === 'sold' && last.team === t.id ? ' hot' : ''));
+    const h = E('div', 'h'); const nm = E('div'); nm.appendChild(E('div', 'n', t.name)); if (t.owner) nm.appendChild(E('div', 'o', 'Owner: ' + t.owner));
+    h.append(nm, E('div', 'c', t.squad.length + '/' + settings(cat).squad)); c.appendChild(h);
+    c.appendChild(E('div', 'lk', 'Purse left')); c.appendChild(E('div', 'lv', rs(t.left)));
+    const bar = E('div', 'bar'); const f = E('i'); f.style.width = Math.max(0, Math.min(100, t.left * 100 / t.purse)) + '%'; bar.appendChild(f); c.appendChild(bar);
+    const meta = E('div', 'meta'); meta.append(E('span', '', 'Spent ' + rs(t.spent)), E('span', '', t.slots ? 'Max bid ' + rs(t.maxbid) : 'Squad full')); c.appendChild(meta);
+    const ul = E('ol', 'sq');
+    t.squad.slice().reverse().forEach(p => { const li = E('li'); li.append(E('span', '', p.name + (p.role ? ' · ' + p.role : '')), E('b', '', rs(p.price))); ul.appendChild(li); });
+    if (!t.squad.length) ul.appendChild(E('li', 'e', 'No players yet'));
+    c.appendChild(ul); g.appendChild(c);
+  });
+  v.appendChild(g);
+
+  // sold list
+  v.appendChild(E('h3', 'sec', 'Sold · latest first'));
+  if (!sold.length) v.appendChild(E('div', 'empty', 'No players sold yet.'));
+  else {
+    const w = E('div', 'tblwrap'); const tb = E('table');
+    tb.innerHTML = '<thead><tr><th>#</th><th class="l">Player</th><th class="l">Team</th><th>Price</th>' + (user ? '<th></th>' : '') + '</tr></thead>';
+    const body = E('tbody');
+    sold.slice().reverse().forEach((p, i) => {
+      const tr = E('tr');
+      tr.append(E('td', '', String(sold.length - i)), E('td', 'l', p.name + (p.role ? ' · ' + p.role : '')), E('td', 'l', tname(p.team)), E('td', 'pr', rs(p.price)));
+      if (user) { const td = E('td'); const u = E('button', 'btn sm del', 'Undo'); u.onclick = () => undo(p); td.appendChild(u); tr.appendChild(td); }
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); w.appendChild(tb); v.appendChild(w);
+  }
+  // remaining + unsold
+  v.appendChild(E('h3', 'sec', 'Remaining players · ' + pool.length));
+  if (!pool.length) v.appendChild(E('div', 'empty', ps.length ? 'Everyone has been auctioned.' : 'The player list will appear once the admin adds it.'));
+  else {
+    const tags = ['All'].concat([...new Set(pool.map(p => p.role).filter(Boolean))].sort());
+    if (!tags.includes(poolTag)) poolTag = 'All';
+    const tl = E('div', 'tools');
+    tags.forEach(t => { const b = E('button', 'pill' + (poolTag === t ? ' on' : ''), t); b.onclick = () => { poolTag = t; render(); }; tl.appendChild(b); });
+    const q = E('input'); q.placeholder = 'Search players…'; q.value = poolQ; tl.appendChild(q); v.appendChild(tl);
+    const ch = E('div', 'chips'); v.appendChild(ch);
+    const fill = () => { ch.innerHTML = ''; const qq = poolQ.toLowerCase(); pool.filter(p => (poolTag === 'All' || p.role === poolTag) && (!qq || p.name.toLowerCase().includes(qq))).sort((a, b) => a.name.localeCompare(b.name)).forEach(p => { const c = E('span', 'chip', p.name); if (p.role) c.appendChild(E('i', '', p.role)); ch.appendChild(c); }); if (!ch.childElementCount) ch.appendChild(E('div', 'empty', 'No match.')); };
+    q.oninput = () => { poolQ = q.value; fill(); }; fill();
+  }
+  if (unsold.length) {
+    v.appendChild(E('h3', 'sec', 'Unsold · ' + unsold.length));
+    const ch = E('div', 'chips'); unsold.forEach(p => { const c = E('span', 'chip', p.name); if (p.role) c.appendChild(E('i', '', p.role)); ch.appendChild(c); }); v.appendChild(ch);
+  }
+}
+
+// ---------- admin ----------
+let deskSel = { player: '', team: '', price: '' };
+let setupOpen = false;
+function renderAdmin() {
+  const a = $('admin'); a.innerHTML = '';
+  if (!user) return;
+  const st = settings(cat);
+  const teams = teamState(cat);
+  const pool = playersOf(cat).filter(p => !p.status || p.status === 'pool').sort((x, y) => x.name.localeCompare(y.name));
+
+  // Auction desk
+  const d = E('div', 'desk'); d.appendChild(E('h3', '', 'Auction desk · ' + CATS.find(c => c[0] === cat)[1]));
+  const r1 = E('div', 'row');
+  const fp = E('div', 'fld'); fp.appendChild(E('label', '', 'Player'));
+  const sp = E('select'); sp.appendChild(new Option('— choose player —', ''));
+  pool.forEach(p => sp.appendChild(new Option(p.name + (p.role ? ' (' + p.role + ')' : ''), p.id)));
+  const cco = curOf(cat); const curId = cco && cco.pid;
+  sp.value = deskSel.player || (pool.some(p => p.id === curId) ? curId : '');
+  fp.appendChild(sp);
+  const rnd = E('button', 'btn', '🎲 Random'); rnd.onclick = () => { if (!pool.length) return; const p = pool[Math.floor(Math.random() * pool.length)]; deskSel.player = p.id; deskSel.price = ''; api.update({ ['current/' + cat]: { pid: p.id, bid: st.base } }); };
+  sp.onchange = () => { deskSel.player = sp.value; deskSel.price = ''; api.update({ ['current/' + cat]: sp.value ? { pid: sp.value, bid: st.base } : null }); };
+  r1.append(fp, rnd);
+  d.appendChild(r1);
+
+  const r2 = E('div', 'row');
+  const ft = E('div', 'fld'); ft.appendChild(E('label', '', 'Team'));
+  const stm = E('select'); stm.appendChild(new Option('— choose team —', ''));
+  teams.forEach(t => stm.appendChild(new Option(t.name + ' · left ' + rs(t.left) + (t.slots ? ' · max ' + rs(t.maxbid) : ' · FULL'), t.id)));
+  stm.value = deskSel.team || (cco && cco.pid === sp.value && cco.team) || ''; ft.appendChild(stm);
+  const fpr = E('div', 'fld'); fpr.style.maxWidth = '170px'; fpr.appendChild(E('label', '', 'Price (₹)'));
+  const pr = E('input'); pr.type = 'number'; pr.min = st.base; pr.step = 50; pr.placeholder = String(st.base); pr.value = deskSel.price || (cco && cco.pid === sp.value && cco.bid && cco.team ? cco.bid : ''); fpr.appendChild(pr);
+  r2.append(ft, fpr);
+  d.appendChild(r2);
+
+  const inc = E('div', 'inc');
+  [['Base', 0], ['+50', 50], ['+100', 100], ['+200', 200], ['+500', 500]].forEach(([l, n]) => { const b = E('button', 'btn sm', l); b.onclick = () => { pr.value = n === 0 ? st.base : (+pr.value || st.base) + n; deskSel.price = pr.value; check(); }; inc.appendChild(b); });
+  d.appendChild(inc);
+
+  const msg = E('div', 'msg'); msg.style.margin = '10px 0';
+  d.appendChild(msg);
+  const r3 = E('div', 'row');
+  const bs = E('button', 'btn sold', 'SOLD'), bu = E('button', 'btn uns', 'UNSOLD');
+  r3.append(bs, bu); d.appendChild(r3);
+
+  function check() {
+    deskSel.player = sp.value; deskSel.team = stm.value; deskSel.price = pr.value;
+    const t = teams.find(x => x.id === stm.value), price = +pr.value;
+    let err = '';
+    if (!sp.value) err = 'Choose a player.';
+    else if (!t) err = 'Choose a team.';
+    else if (!pr.value) err = 'Enter the price.';
+    else if (!t.slots) err = t.name + ' already has a full squad.';
+    else if (price < st.base) err = 'Price is below the base price ' + rs(st.base) + '.';
+    else if (price > t.maxbid) err = t.name + ' can bid at most ' + rs(t.maxbid) + ' (must keep ' + rs(st.base) + ' for each of ' + (t.slots - 1) + ' remaining slots).';
+    msg.className = 'msg ' + (err ? 'bad' : 'ok');
+    msg.textContent = err || ('Ready: ' + sp.options[sp.selectedIndex].text + ' → ' + t.name + ' for ' + rs(price) + '. Purse after: ' + rs(t.left - price));
+    bs.disabled = !!err; bu.disabled = !sp.value;
+    pushBid();
+  }
+  let bidTimer = null;
+  function pushBid() {
+    if (!sp.value) return;
+    clearTimeout(bidTimer);
+    bidTimer = setTimeout(() => {
+      const cur = curOf(cat) || {};
+      const bid = +pr.value || st.base, team = stm.value || null;
+      if (cur.pid === sp.value && (cur.bid || 0) === bid && (cur.team || null) === team) return;
+      api.update({ ['current/' + cat]: { pid: sp.value, bid, team } });
+    }, 350);
+  }
+  stm.onchange = check; pr.oninput = check; check();
+  bs.onclick = async () => {
+    bs.disabled = true;
+    await api.update({ ['players/' + sp.value + '/status']: 'sold', ['players/' + sp.value + '/team']: stm.value, ['players/' + sp.value + '/price']: +pr.value, ['players/' + sp.value + '/ts']: Date.now(), ['current/' + cat]: null });
+    deskSel = { player: '', team: '', price: '' };
+  };
+  bu.onclick = async () => {
+    await api.update({ ['players/' + sp.value + '/status']: 'unsold', ['players/' + sp.value + '/team']: null, ['players/' + sp.value + '/price']: null, ['players/' + sp.value + '/ts']: Date.now(), ['current/' + cat]: null });
+    deskSel = { player: '', team: '', price: '' };
+  };
+  a.appendChild(d);
+
+  // Setup
+  const su = E('details', 'setup'); su.appendChild(E('summary', '', 'Setup · teams, players, purse rules (' + CATS.find(c => c[0] === cat)[1] + ')'));
+  if (setupOpen) su.open = true;
+  su.ontoggle = () => { setupOpen = su.open; };
+
+  // rules
+  const rr = E('div', 'row'); rr.style.marginTop = '12px';
+  const mk = (lbl, val) => { const f = E('div', 'fld'); f.appendChild(E('label', '', lbl)); const i = E('input'); i.type = 'number'; i.value = val; f.appendChild(i); rr.appendChild(f); return i; };
+  const ip = mk('Purse per team', st.purse), is = mk('Squad size', st.squad), ib = mk('Base price', st.base);
+  const sv = E('button', 'btn go', 'Save rules'); sv.onclick = () => api.update({ ['settings/' + cat]: { purse: +ip.value || DEF.purse, squad: +is.value || DEF.squad, base: +ib.value || DEF.base } });
+  rr.appendChild(sv); su.appendChild(rr);
+  const tr = E('div', 'row'); const tf = E('div', 'fld'); tf.appendChild(E('label', '', 'Auction title')); const ti = E('input'); ti.value = (S.meta && S.meta.title) || 'RAPL 2027 · Season 6 Auction'; tf.appendChild(ti);
+  const ts = E('button', 'btn', 'Save title'); ts.onclick = () => api.update({ 'meta/title': ti.value.trim() || null }); tr.append(tf, ts); su.appendChild(tr);
+
+  // teams
+  su.appendChild(E('h3', 'sec', 'Teams'));
+  const ta = E('div', 'row');
+  const tn = E('div', 'fld'); tn.appendChild(E('label', '', 'Team name')); const tni = E('input'); tn.appendChild(tni);
+  const to = E('div', 'fld'); to.appendChild(E('label', '', 'Owner (optional)')); const toi = E('input'); to.appendChild(toi);
+  const tb = E('button', 'btn go', 'Add team'); tb.onclick = () => { if (!tni.value.trim()) return; api.update({ ['teams/' + uid()]: { cat, name: tni.value.trim(), owner: toi.value.trim() || null } }); };
+  ta.append(tn, to, tb); su.appendChild(ta);
+  const tl = E('ul', 'list');
+  teams.forEach(t => { const li = E('li'); li.appendChild(E('span', '', t.name + (t.owner ? ' · ' + t.owner : '') + ' · ' + t.squad.length + ' players'));
+    const del = E('button', 'btn sm del', 'Remove'); del.disabled = t.squad.length > 0; del.title = t.squad.length ? 'Undo this team\'s sales first' : '';
+    del.onclick = () => { if (confirm('Remove ' + t.name + '?')) api.update({ ['teams/' + t.id]: null }); };
+    li.appendChild(del); tl.appendChild(li); });
+  su.appendChild(tl);
+
+  // players
+  su.appendChild(E('h3', 'sec', 'Players'));
+  su.appendChild(E('div', 'sub', 'Paste one player per line. Add a tag after a comma if you like (Marquee, Open, Batter, Bowler…), e.g. "Rahul Hande, Marquee". Tags become filters in the player pool.'));
+  const pa = E('textarea'); pa.placeholder = 'Player name, Role'; su.appendChild(pa);
+  const pb = E('button', 'btn go', 'Add players'); pb.style.marginTop = '8px';
+  pb.onclick = () => {
+    const have = new Set(playersOf(cat).map(p => p.name.toLowerCase()));
+    const up = {}; let n = 0;
+    pa.value.split('\n').forEach(line => { const [nm, ...role] = line.split(','); const name = (nm || '').trim(); if (!name || have.has(name.toLowerCase())) return; have.add(name.toLowerCase()); up['players/' + uid() + n] = { cat, name, role: role.join(',').trim() || null, status: 'pool' }; n++; });
+    if (n) api.update(up); pa.value = '';
+  };
+  su.appendChild(pb);
+  const unsold = playersOf(cat).filter(p => p.status === 'unsold');
+  if (unsold.length) { const rb = E('button', 'btn', 'Return ' + unsold.length + ' unsold to pool'); rb.style.margin = '8px 0 0 8px'; rb.onclick = () => { const up = {}; unsold.forEach(p => { up['players/' + p.id + '/status'] = 'pool'; up['players/' + p.id + '/ts'] = null; }); api.update(up); }; su.appendChild(rb); }
+  const pl = E('ul', 'list');
+  pool.forEach(p => { const li = E('li'); li.appendChild(E('span', '', p.name + (p.role ? ' · ' + p.role : '')));
+    const del = E('button', 'btn sm del', 'Remove'); del.onclick = () => api.update({ ['players/' + p.id]: null }); li.appendChild(del); pl.appendChild(li); });
+  su.appendChild(pl);
+  a.appendChild(su);
+}
+
+function exportCsv() {
+  const rows = [['Category', 'Player', 'Tag', 'Status', 'Team', 'Owner', 'Price']];
+  CATS.forEach(([k, label]) => {
+    const tm = {}; teamsOf(k).forEach(t => tm[t.id] = t);
+    playersOf(k).sort((a, b) => (a.ts || 9e15) - (b.ts || 9e15)).forEach(p => rows.push([label, p.name, p.role || '', p.status || 'pool', (tm[p.team] || {}).name || '', (tm[p.team] || {}).owner || '', p.status === 'sold' ? p.price : '']));
+  });
+  const csv = rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = 'RAPL_auction_results.csv'; a.click();
+}
+let actx = null;
+function beep(sold = true) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'triangle'; o.frequency.value = sold ? 880 : 330; g.gain.value = 0.15;
+    o.connect(g); g.connect(actx.destination); o.start();
+    if (sold) o.frequency.setValueAtTime(1320, actx.currentTime + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.45); o.stop(actx.currentTime + 0.5);
+  } catch (e) {}
+}
+
+function undo(p) {
+  if (!confirm('Undo the sale of ' + p.name + ' for ' + rs(p.price) + '? The player goes back to the pool and the purse is restored.')) return;
+  api.update({ ['players/' + p.id + '/status']: 'pool', ['players/' + p.id + '/team']: null, ['players/' + p.id + '/price']: null, ['players/' + p.id + '/ts']: null });
+}
+
+initBackend().catch(e => note('err', 'Could not start: ' + e.message));
+</script>
+</body>
+</html>
