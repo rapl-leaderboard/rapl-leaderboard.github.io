@@ -979,6 +979,47 @@ footer { color: #65766f; padding: 36px 16px 20px; font-size: 11.5px; }
   .brand-badge { background: none !important; box-shadow: 0 0 22px rgba(60, 207, 145, 0.35) !important; padding: 0 !important; overflow: hidden; }
   .brand-badge svg { display: block; }
   .brand-accent { color: #7bd4a7; }
+  /* ===== Auction ===== */
+  .auc-entry { border-color: rgba(251,191,36,0.35); background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(255,255,255,0.03)); }
+  .auc-entry .arch-kicker, .auc-entry .arch-entry-go { color: #fbbf24; }
+  .auc-next { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 14px; margin-bottom:16px; border-radius:12px; border:1px solid rgba(251,191,36,0.3); background:rgba(251,191,36,0.07); }
+  .auc-next-t { font-weight:700; }
+  .auc-cats { margin-top:-4px; }
+  .auc-title { font-size:20px; font-weight:800; margin:8px 0 14px; }
+  .auc-sec { margin-bottom:26px; }
+  .auc-h { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-muted); font-weight:800; margin:0 0 12px; }
+  .auc-sub { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--fg-subtle); font-weight:700; margin:16px 0 8px; }
+  .auc-facts { margin-top:0; }
+  .auc-rules { margin:14px 0 0; padding-left:18px; color:var(--fg-muted); font-size:14px; line-height:1.6; }
+  .auc-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .auc-group { padding:12px 14px; border-radius:12px; background:var(--surface); border:1px solid var(--border); }
+  .auc-group-h { font-size:12px; font-weight:800; color:var(--acc); letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; }
+  .auc-group-t { font-size:14px; padding:2px 0; }
+  .auc-price { font-weight:800; color:#fbbf24; white-space:nowrap; text-align:right; }
+  .auc-purses { display:grid; gap:10px; }
+  .auc-purse-top { display:flex; justify-content:space-between; gap:10px; font-size:14px; margin-bottom:5px; }
+  .auc-purse-t { font-weight:700; }
+  .auc-purse-v { color:var(--fg-muted); white-space:nowrap; }
+  .auc-bar { height:8px; border-radius:99px; background:rgba(255,255,255,0.06); overflow:hidden; }
+  .auc-bar-f { height:100%; border-radius:99px; background:linear-gradient(90deg, var(--acc), #fbbf24); }
+  .auc-squads { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; align-items:start; }
+  .auc-team { border-radius:14px; background:var(--surface); border:1px solid var(--border); padding:0; }
+  .auc-team[open] { border-color: var(--acc); }
+  .auc-team summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 16px; }
+  .auc-team summary::-webkit-details-marker { display:none; }
+  .auc-team-n { font-weight:800; font-size:16px; }
+  .auc-team-o { font-size:12px; color:var(--fg-subtle); margin-top:2px; }
+  .auc-team-s { font-weight:800; color:#fbbf24; white-space:nowrap; }
+  .auc-team-top { font-size:12px; color:var(--acc); padding:0 16px 8px; font-weight:600; }
+  .auc-plist { margin:0; padding:0 16px 14px 36px; font-size:14px; }
+  .auc-plist li { padding:5px 0; border-top:1px solid var(--border); }
+  .auc-plist li span:first-child { display:inline-block; width:calc(100% - 80px); }
+  .auc-plist li .auc-price { display:inline-block; width:76px; }
+  .auc-when { font-weight:600; white-space:nowrap; }
+  .auc-search { margin-bottom:12px; }
+  .auc-search input { width:100%; padding:12px 14px; border-radius:10px; background:var(--surface); color:var(--fg); border:1px solid var(--border-strong); font:inherit; }
+  @media (max-width:640px) { .auc-squads { grid-template-columns:1fr; } .auc-title { font-size:18px; } .auc-rules { font-size:13px; } .auc .news-facts { grid-template-columns:1fr 1fr; } }
+  .news-btn.owner { background: #fbbf24; color: #1a1205; }
 </style>
 </head>
 <body>
@@ -1057,7 +1098,7 @@ footer { color: #65766f; padding: 36px 16px 20px; font-size: 11.5px; }
 
   <footer>
     RA CricHub · Source: CricHeroes leaderboard exports — RAPL Seasons 1–5, Friendship Cup 1 & 2, CCL 1<br>
-    Updated 4 Dec 2026
+    Updated 5 Dec 2026
   </footer>
 </div>
 
@@ -1577,6 +1618,17 @@ ARCH['2295333'].forEach(function(m) { if (/^tie$/i.test(m.res) && m.inns[0]) m.r
 // kind: 'deadline' (countdown to a closing date), 'event' (countdown to an event day), or leave out.
 var NEWS = [
   {
+    date: '2026-12-04', tag: 'Owner Registration', hot: true,
+    title: 'RAPL 2027 \u2013 Team Owner registrations are open',
+    text: 'Want to own a team in RAPL 2027 \u2013 Season 6? Register as a team owner for your category below.',
+    links: [
+      ["Register Owner \u2013 Men's Open", 'https://app.auctionpro.app/register-owner/1b18000f-d3cb-4a40-ac5f-d4dc51021956?code=CDW4S7'],
+      ["Register Owner \u2013 Women's Open", 'https://app.auctionpro.app/register-owner/2584408c-276f-4bdf-a355-744ca06ecdfa?code=WLLQH4'],
+      ["Register Owner \u2013 Men's 40+", 'https://app.auctionpro.app/register-owner/80a5f2d7-7e31-4762-b686-7dd666f95aa9?code=JWVNEQ']
+    ],
+    owner: true
+  },
+  {
     date: '2026-12-15', kind: 'deadline', tag: 'Registration Open', hot: true,
     title: 'RAPL 2027 – Season 6 registrations are open',
     text: 'Get ready for an exciting transition from Turf to 360 Circle Cricket! Register under the correct category and upload your payment proof with UTR details.',
@@ -1649,7 +1701,7 @@ var NEWS = [
     if (n.links && !(n.kind === 'deadline' && days < 0)) {
       var lg = E('div', 'news-links');
       n.links.forEach(function(l) {
-        var a = E('a', 'news-btn', l[0] + ' ↗');
+        var a = E('a', 'news-btn' + (n.owner ? ' owner' : ''), l[0] + ' ↗');
         a.href = l[1]; a.target = '_blank'; a.rel = 'noopener';
         lg.appendChild(a);
       });
@@ -1823,6 +1875,295 @@ var NEWS = [
   }
   window.addEventListener('hashchange', pRoute);
   pRoute();
+})();
+</script>
+<script>
+var AUCTION = {"g":{"s5m":[["Group A",["Regency Rhinos","Anantam Eagles","White Peacock","Anantam Mongoose"]],["Group B",["Dynamic Panthers","Lightning Tigers","Anantam Tuskers","RAMS XI"]],["Group C",["Scorpion Warriors","Anantam Cobras","Anantam Grizzlies","Thunder Wolves","Dark Horse","Mighty Bisons"]]],"s5w":[["Group A",["Flipper Dolphins","Sky Hawks","Pink Panthers"]],["Group B",["Scorpion Warriors","Flamingo XI","Flattering Butterflies"]]],"s5v":[["Group A",["Anantam Wolf","Anantam Super Spiders","Lightning Tigers","Knight Panthers"]],["Group B",["Crocodile Crushers","Anantam Lions","Anantam Tuskers","Legendary Bulls"]]]},"sch":[[1,"23rd Jan - Friday","7:30 AM","8:15 AM","Regency Rhinos","Anantam Eagles","Open Mens","Group A","A1 vs A2"],[2,"23rd Jan - Friday","8:15 AM","9:00 AM","White Peacock","Anantam Mongoose","Open Mens","Group A","A3 vs A4"],[3,"23rd Jan - Friday","9:00 AM","9:45 AM","Dynamic Panthers","Lightning Tigers","Open Mens","Group B","B1 vs B2"],[4,"23rd Jan - Friday","9:45 AM","10:30 AM","Anantam Tuskers","RAMS XI","Open Mens","Group B","B3 vs B4"],[5,"23rd Jan - Friday","10:30 AM","11:15 AM","Scorpion Warriors","Anantam Cobras","Open Mens","Group C","C1 vs C2"],[6,"23rd Jan - Friday","11:15 AM","12:00 PM","Anantam Grizzlies","Thunder Wolves","Open Mens","Group C","C3 vs C4"],[7,"23rd Jan - Friday","12:00 PM","12:45 PM","Dark Horse","Mighty Bisons","Open Mens","Group C","C5 vs C6"],[8,"23rd Jan - Friday","12:45 PM","1:30 PM","Regency Rhinos","White Peacock","Open Mens","Group A","A1 vs A3"],[9,"23rd Jan - Friday","1:30 PM","2:15 PM","Anantam Eagles","Anantam Mongoose","Open Mens","Group A","A2 vs A4"],[10,"23rd Jan - Friday","2:15 PM","3:00 PM","Dynamic Panthers","Anantam Tuskers","Open Mens","Group B","B1 vs B3"],[11,"23rd Jan - Friday","3:00 PM","3:45 PM","Lightning Tigers","RAMS XI","Open Mens","Group B","B2 vs B4"],[12,"23rd Jan - Friday","3:45 PM","4:30 PM","Scorpion Warriors","Anantam Grizzlies","Open Mens","Group C","C1 vs C3"],[13,"23rd Jan - Friday","4:30 PM","5:15 PM","Anantam Cobras","Dark Horse","Open Mens","Group C","C2 vs C5"],[14,"23rd Jan - Friday","5:15 PM","6:00 PM","Thunder Wolves","Mighty Bisons","Open Mens","Group C","C4 vs C6"],[15,"23rd Jan - Friday","6:00 PM","6:30 PM","Anantam Wolf","Anantam Super Spiders","40+Mens","Group A","A1 vs A2"],[16,"23rd Jan - Friday","6:30 PM","7:00 PM","Lightning Tigers","Knight Panthers","40+Mens","Group A","A3 vs A4"],[17,"23rd Jan - Friday","7:00 PM","7:30 PM","Crocodile Crushers","Anantam Lions","40+Mens","Group B","B1 vs B2"],[18,"23rd Jan - Friday","7:30 PM","8:00 PM","Anantam Tuskers","Legendary Bulls","40+Mens","Group B","B3 vs B4"],[19,"23rd Jan - Friday","8:00 PM","8:30 PM","Anantam Wolf","Lightning Tigers","40+Mens","Group A","A1 vs A3"],[20,"23rd Jan - Friday","8:30 PM","9:00 PM","Anantam Super Spiders","Knight Panthers","40+Mens","Group A","A2 vs A4"],[21,"23rd Jan - Friday","9:00 PM","9:30 PM","Crocodile Crushers","Anantam Tuskers","40+Mens","Group B","B1 vs B3"],[22,"23rd Jan - Friday","9:30 PM","10:00 PM","Anantam Lions","Legendary Bulls","40+Mens","Group B","B2 vs B4"],[23,"24th Jan - Saturday","7:30 AM","8:15 AM","Flipper Dolphins","Sky Hawks","Open Womens","Group A","A1 vs A2"],[24,"24th Jan - Saturday","8:15 AM","9:00 AM","Scorpion Warriors","Flamingo XI","Open Womens","Group B","B1 vs B2"],[25,"24th Jan - Saturday","9:00 AM","9:45 AM","Sky Hawks","Pink Panthers","Open Womens","Group A","A2 vs A3"],[26,"24th Jan - Saturday","9:45 AM","10:30 AM","Scorpion Warriors","Thunder Wolves","Open Mens","Group C","C1 vs C4"],[27,"24th Jan - Saturday","10:30 AM","11:15 AM","Anantam Cobras","Mighty Bisons","Open Mens","Group C","C2 vs C6"],[28,"24th Jan - Saturday","11:15 AM","12:00 PM","Anantam Grizzlies","Dark Horse","Open Mens","Group C","C3 vs C5"],[29,"24th Jan - Saturday","12:00 PM","12:45 PM","Regency Rhinos","Anantam Mongoose","Open Mens","Group A","A1 vs A4"],[30,"24th Jan - Saturday","12:45 PM","1:30 PM","Anantam Eagles","White Peacock","Open Mens","Group A","A2 vs A3"],[31,"24th Jan - Saturday","1:30 PM","2:15 PM","Dynamic Panthers","RAMS XI","Open Mens","Group B","B1 vs B4"],[32,"24th Jan - Saturday","2:15 PM","3:00 PM","Lightning Tigers","Anantam Tuskers","Open Mens","Group B","B2 vs B3"],[33,"24th Jan - Saturday","3:00 PM","3:30 PM","Anantam Wolf","Knight Panthers","40+Mens","Group A","A1 vs A4"],[34,"24th Jan - Saturday","3:30 PM","4:00 PM","Anantam Super Spiders","Lightning Tigers","40+Mens","Group A","A2 vs A3"],[35,"24th Jan - Saturday","4:00 PM","4:30 PM","Crocodile Crushers","Legendary Bulls","40+Mens","Group B","B1 vs B4"],[36,"24th Jan - Saturday","4:30 PM","5:00 PM","Anantam Lions","Anantam Tuskers","40+Mens","Group B","B2 vs B3"],[37,"24th Jan - Saturday","5:00 PM","5:45 PM","Flamingo XI","Flattering Butterflies","Open Womens","Group B","B2 vs B3"],[38,"24th Jan - Saturday","5:45 PM","6:30 PM","Flipper Dolphins","Pink Panthers","Open Womens","Group A","A1 vs A3"],[39,"24th Jan - Saturday","6:30 PM","7:15 PM","Scorpion Warriors","Flattering Butterflies","Open Womens","Group B","B1 vs B3"],[40,"24th Jan - Saturday","7:15 PM","8:00 PM","A1 Ranked","B4 Ranked","Open Mens","Group AB","A1 vs B4"],[41,"24th Jan - Saturday","8:00 PM","8:45 PM","A2 Ranked","B3 Ranked","Open Mens","Group AB","A2 vs B3"],[42,"24th Jan - Saturday","8:45 PM","9:30 PM","A3 Ranked","B2 Ranked","Open Mens","Group AB","A3 vs B2"],[43,"25th Jan - Sunday","7:30 AM","8:15 AM","A4 Ranked","B1 Ranked","Open Mens","Group AB","A4 vs B1"],[44,"25th Jan - Sunday","8:15 AM","9:00 AM","Scorpion Warriors","Dark Horse","Open Mens","Group C","C1 vs C5"],[45,"25th Jan - Sunday","9:00 AM","9:45 AM","Anantam Cobras","Thunder Wolves","Open Mens","Group C","C2 vs C4"],[46,"25th Jan - Sunday","9:45 AM","10:30 AM","Anantam Grizzlies","Mighty Bisons","Open Mens","Group C","C3 vs C6"],[47,"25th Jan - Sunday","10:30 AM","11:15 AM","A1 Ranked","B3 Ranked","Open Mens","Group AB","A1 vs B3"],[48,"25th Jan - Sunday","11:15 AM","12:00 PM","A2 Ranked","B4 Ranked","Open Mens","Group AB","A2 vs B4"],[49,"25th Jan - Sunday","12:00 PM","12:45 PM","A3 Ranked","B1 Ranked","Open Mens","Group AB","A3 vs B1"],[50,"25th Jan - Sunday","12:45 PM","1:30 PM","A4 Ranked","B2 Ranked","Open Mens","Group AB","A4 vs B2"],[51,"25th Jan - Sunday","1:30 PM","2:15 PM","Scorpion Warriors","Mighty Bisons","Open Mens","Group C","C1 vs C6"],[52,"25th Jan - Sunday","2:15 PM","3:00 PM","Anantam Cobras","Anantam Grizzlies","Open Mens","Group C","C2 vs C3"],[53,"25th Jan - Sunday","3:00 PM","3:45 PM","Thunder Wolves","Dark Horse","Open Mens","Group C","C4 vs C5"],[54,"25th Jan - Sunday","3:45 PM","4:30 PM","A1 Ranked","B3 Ranked","Open Womens","Group A-B","A1 vs B3"],[55,"25th Jan - Sunday","4:30 PM","5:15 PM","A2 Ranked","B2 Ranked","Open Womens","Group A-B","A2 vs B2"],[56,"25th Jan - Sunday","5:15 PM","6:00 PM","A3 Ranked","B1 Ranked","Open Womens","Group A-B","A3 vs B1"],[57,"25th Jan - Sunday","6:00 PM","6:45 PM","AB Ranked 5","C4 Ranked","Open Mens","Pre Quarter- Final","AB Ranked 5 vs C Ranked 4"],[58,"25th Jan - Sunday","6:45 PM","7:30 PM","AB Ranked 4","C1 Ranked","Open Mens","Quarter- Final","AB Ranked 1 vs Winner of Pre Quarters"],[59,"25th Jan - Sunday","7:30 PM","8:15 PM","AB Ranked 3","C2 Ranked","Open Mens","Quarter- Final","AB Ranked 2 vs C3"],[60,"25th Jan - Sunday","8:15 PM","9:00 PM","AB Ranked 2","C3 Ranked","Open Mens","Quarter- Final","AB Ranked 3 vs C2"],[61,"25th Jan - Sunday","9:00 PM","9:45 PM","AB Ranked 1","Winner of Pre Quarters","Open Mens","Quarter- Final","AB Ranked4 vs C1"],[62,"26th Jan - Monday","10:00 AM","11:00 AM","A1","B2","40+Mens","Semi Final","A1 vs B2"],[63,"26th Jan - Monday","11:00 AM","12:00 PM","B1","A2","40+Mens","Semi Final","B1 vs A2"],[64,"26th Jan - Monday","12:00 PM","1:00 PM","Q1","Q3","Open Mens","Semi Final","Q1 vs Q3"],[65,"26th Jan - Monday","1:00 PM","2:00 PM","Q4","Q2","Open Mens","Semi Final","Q4 vs Q2"],[66,"26th Jan - Monday","2:00 PM","3:00 PM","AB Ranked 1","AB Ranked 4","Open Womens","Semi Final","AB Ranked 1 vs AB Ranked 4"],[67,"26th Jan - Monday","3:00 PM","4:00 PM","AB Ranked 2","AB Ranked 3","Open Womens","Semi Final","AB Ranked 2 vs AB Ranked 3"],[68,"26th Jan - Monday","4:00 PM","5:00 PM","SF Loser 1","SF Loser 2","Open Mens","3rd Place","Loser 1 vs Loser 2"],[69,"26th Jan - Monday","5:00 PM","6:00 PM","SF Winner 1","SF Winner 2","40+Mens","Final","Winner 1 vs Winner 2"],[70,"26th Jan - Monday","6:00 PM","7:00 PM","SF Winner 1","SF Winner 2","Open Mens","Final","Winner 1 vs Winner 2"],[71,"26th Jan - Monday","7:00 PM","8:00 PM","SF Winner 1","SF Winner 2","Open Womens","Final","Winner 1 vs Winner 2"],["","26th Jan - Monday","8:00 PM","10:30 PM","Prize Distribution","","","","Prize Distribution"]],"s":{"s1":[{"t":"Anantam Lions","o":"Aditya Kuckian/ Devashree Khade","p":[["Jitu P",4700],["Suraj",4100],["Keshav",300],["Saurabh naik",300],["Gaurav Dharme",250],["Aniket Walanju",1000],["Yogesh Potdar",600],["Pratik Shetty",1800],["Sandeep Bhalekar",250],["Vijay Chaurasia",350],["Yadnyesh Bhuwad",200],["Omkar Gunaji Parab",850],["Abhishek Sunil Chavan",900],["Benedict Fernando",550],["Tridev Sharma",350]],"purse":16500},{"t":"Anantam Foxes","o":"Nikhil Sohani / Aniket Kuckian","p":[["Nikhil Sohani",1500],["Rohan Rane",1800],["Shubham Khade",2600],["Krunal Trivedi",2200],["Kunal Gaonkar",2300],["Mahendra Singh",250],["Arun Yadav",2000],["Lekhraj Sonawani",650],["Tanay Radiya",200],["Surendra Shilotri",200],["Amol Masurkar",600],["Amey Shirodkar",850],["Husain Khan",800],["Chetan Patel",350],["Ashish Ashok Parab",200]],"purse":16500},{"t":"Jaguar Kings","o":"Mrs. Madhuri Yamgar / Suresh Mundel","p":[["Suresh Mundel",1500],["Vishal",4800],["Sudhir Y",3600],["Vipul Shedge",2300],["Vinod Sakpal",250],["Amit vaidya",500],["Vivek Patil",550],["Hitesh Mirchandani",350],["Uddhav Rao",500],["Sarat Nair",300],["Akash suryawanshi",200],["Jay Meisheri",250],["Yogesh kayande",200],["Chandra Mundel",850],["Pankaj Khade",250]],"purse":16500},{"t":"White Peacock","o":"Nilesh Shelar / Manoj Sontakke","p":[["Manoj Sontakke",1500],["Ritesh Sharma",3700],["Vidhya",2400],["Arun Nair",1800],["Danny",3800],["Manish Arun Kulkarni",350],["Vaibhav Redij",400],["Anup Tiwari",300],["Abhi Parab",850],["Mayur Dighe",250],["Shailesh Gupta",350],["Rakesh Shirsat",200],["Roshan Nair",200],["Akshay Muni",200],["Mahendra Panhalekar",200]],"purse":16500},{"t":"Lightning Tigers","o":"Amol Shiketode","p":[["Amol Shiketode",1500],["Ronak Mehta",3700],["Alphin Antony",2200],["Anand Rathinam",1400],["Aditya Jadhav",900],["Vineet P",600],["Deepak Acharya",2000],["Paresh Vichare",500],["Shubhanan Shitut",200],["Ankit Shanbhag",350],["Bhushan Gaikwad",200],["bhushan Borole",200],["Mahesh Pawar",450],["Ketan Gaonkar",200],["Rohit Diwakar",750]],"purse":16500},{"t":"Dark Horse","o":"Lalitsingh Bisht / Hiten shah","p":[["Lalitsingh Bisht",1500],["Niketan",5900],["Raghu",1600],["Raj Somaiya",2400],["Shreyas Bhamare",650],["Rishikesh Patil",700],["Raj Dhiravani",250],["Rushikesh Desai",400],["Mayur More",500],["Rohan Patil",600],["Kushal Raval",600],["Ronak Barbhaya",200],["Anto George",200],["Manish Thakur",200],["Akshay Shinde",800]],"purse":16500},{"t":"Trailblazing Eagles","o":"Vibhu Malhotra","p":[["Vibhu Malhotra",1500],["Punit Shrivastav",2100],["Bhausaheb",3100],["Pawan Shetty",4100],["Rahul Patange",1700],["Mahesh Rane",200],["Rahul Chavan",350],["Pawan Todankar",200],["Suketu Shah",200],["Sandeep Bansode",200],["Jiger Khona",350],["Ashwin Vishwakarma",1300],["Raj Bharambe",250],["Chetan Dhunake",200],["Abhijeet Sable",200]],"purse":16500},{"t":"Paddle Sweep Pandas","o":"Sachin Ubhare","p":[["Sachin Ubhare",1500],["Shrikant Potty",4200],["Pratik",5600],["Mithilest Nimkar",300],["Rishikesh Mestry",850],["Hemant Patil",200],["Nitesh Patil",550],["Akshay Misal",200],["Ninad Sarfare",450],["Nitin Mysurkar",350],["Rohit Devadiga",1400],["Sudesh More",200],["Manoj Gupta",300],["Arjun",200],["Abhishek Karangutkar",200]],"purse":16500},{"t":"Sharks Eleven","o":"Abhijeet Bhattacharya/Rohan Dighe","p":[["Rohan Dighe",1500],["Swapnil Nanche",2800],["Parag Bhanudas Mahajan",1000],["Ajay Yadav",1500],["Nagesh Bedekar",1000],["Jay Vasani",550],["Aniket Mhatre",600],["Sudheer Singh",250],["Dinesh Borhade",200],["Debarghya bhattacharya",1900],["Rahul Choudhary",450],["Krunal ravindra pawar",550],["Keval Ganatra",3300],["Amol Chaudhari",350],["Rahul kailas pardeshi",550]],"purse":16500},{"t":"Vultures In Play","o":"Shivaji Warule","p":[["Chandrashekhar s patil",3500],["Sachin Shukla",3200],["Sagar C Sugandhi",1000],["Vijay Phade",1000],["Sisir Bose",2200],["Ganesh sawant",1700],["Mandar Mahale",1200],["Sumit Belel",400],["Prasad Salunkhe",200],["prashant Talekar",400],["Amit Kunte",350],["Nitin Dhumale",700],["Mohit pradeep tandon",250],["Hemanshu Shah",200],["Basantlal S Kanojia",200]],"purse":16500},{"t":"Albatross XI","o":"Anand Narayan/Gopal Parab","p":[["Mahesh Bhatkhande",3200],["Sreejith Kurup",3600],["Kaustubh Chache (Bunty)",3200],["Rupesh More",1000],["Rajesh Dubey",1100],["Sourasish Roy",400],["Aditya Mokashi",300],["Prathamesh Rane",650],["Kiran Powar",300],["Rakesh Bhoir",550],["Amar Bhave",650],["Datta Pagare",200],["Swagat Raorane",200],["Ajit Kodkani",200],["Anirudh Nair",800]],"purse":16500},{"t":"Deadly Panthers","o":"Ravi Bhuibhar / Satish Patil","p":[["Ravi Bhuibhar",1500],["Manish Masurkar",4400],["Munish W",750],["Piyush Salunke",2600],["Sagar Vaiude",1600],["Mahesh Mhatre",600],["Ganesh Bhoir",250],["Sumedh Raje",300],["Niraj Pawar",300],["Rupesh Sukum",200],["Tejas desai",2200],["Dhanajay",1100],["Vaibhav Narkar",250],["Udayan Sathe",200],["Chetan Gaonkar",250]],"purse":16500}],"s2":[{"t":"Anantam Lions","o":"Aditya Kuckian/ Jitu Pednekar","p":[["Jitu Pednekar",2500],["Sagar Vaiude",3100],["Siddhant Deole",3900],["Prashant Talekar",500],["Harish Vookalega",3300],["Chinmay Chhatre",1000],["Prathamesh Mestry",200],["Anil Lakshman",550],["Tejas Parab",200],["Sandeep Bhalekar",250],["Bharatesh",200],["Jigar bhanushali",200],["Yogesh Thombre",200],["Shivkumar Rajan",200],["Hemant Patil",200]],"purse":16500},{"t":"Anantam Foxes","o":"Nikhil Sohani / Devashree Khade","p":[["Nikhil Sohani",2500],["Niraj Pawar",2900],["Sanket More",200],["Chandra Choudhary",4900],["Mahesh Arun Pawar",2300],["Siddhesh Thakur",400],["Kishor Manjrekar",550],["Rajesh Iyer",200],["Sarthak rane",450],["Amey Chhatre",250],["Bhushan Gaikwad",200],["Manish Singh",550],["Nikhil Umale",700],["Abhishek yadav",200],["Sudesh More",200]],"purse":16500},{"t":"Dark Horse","o":"Lalitsingh B","p":[["Lalitsingh B",2500],["Raj Somaiya",1400],["Chandrashekhar S Patil",900],["Ronak Barbhaya",550],["Naresh Gangurde",7300],["Prathmesh Pawar",700],["Sagar Upasani",200],["Sandesh More",400],["Kushal Raval",350],["Navinsingh",200],["Rishi Patil",1000],["Neel Thakkar",250],["Atharva Bhor",200],["Akshay Nagane",350],["Abhishek vaidya",200]],"purse":16500},{"t":"Trailblazing Eagles","o":"Ruchi V / Pawan S","p":[["Pawan Shetty",2500],["Vipul Shedge",4600],["Pratik Sohani",4200],["Husain Khan",550],["Akshay Misal",200],["Krunal Pawar",250],["Nitin Dhumale",550],["Raj Dhiravani",200],["Krunal Mehta",250],["Saurabh Naik",1600],["Anoop Motghare",400],["Vijay Chaurasia",300],["Abhijeet Davkhar",300],["Tirath Momaya",300],["Shekhar Patil",300]],"purse":16500},{"t":"Paddle Sweep Pandas","o":"Yogita U / Arun Y","p":[["Arun Yadav",2500],["Sourasish Roy",900],["Punit Shrivastav",1100],["Rohit Devadiga",2600],["S E Ubhare",300],["Ajay Yadav",4400],["Ashish Parab",600],["Nimesh Pandey",300],["Abhishek Patel",500],["Abhishek Rawat",600],["Viraj Vardekar",400],["Raj Bharambe",400],["Sahil More",600],["Mangesh Hande",400],["Ayush kolte",200]],"purse":16500},{"t":"Lightning Tigers","o":"Amol Shiketode / Pranali Shiketode","p":[["Amol Shiketode",2500],["Aditya Jadhav",1400],["Amit Vaidya",1100],["Amol Masurkar",700],["Sumedh Raje",1900],["Prashant Singh",1100],["Roshan Kalnath",2200],["Ronak Mehta",1900],["Rohan Dighe",700],["Vidhyadhar dikshit",300],["Nitin V Mysorkar",400],["Vineet Patwardhan",200],["Ashwin Vishwakarma",300],["Bharat Karkera",550],["Abhishek Chavan",900]],"purse":16500},{"t":"Albatross XI","o":"Aanand / Mahesh B","p":[["Mahesh Bhatkande",2500],["Yogesh Potdar",2500],["Jay M",1200],["Sreejit Kurup",5100],["Sachin Suryawanshi",250],["Chetan Gaonkar",200],["Peter Anthony Dsouza",2900],["Anup Tiwari",400],["Shailesh Gupta",250],["Rakesh Karkera",200],["Akshay Dalvi",200],["Bhushan Borole",200],["Ganesh Bhoir",200],["Venkat Iyer",200],["Amol Gharat",200]],"purse":16500},{"t":"Deadly Panthers","o":"Ravi Patil Bhuibhar / Shivaji Warule","p":[["Ravi Patil",2500],["Chinmay Kajale",2300],["Sagar Nehete",3000],["Shrikant Potty",2400],["Rakesh Bhoir",1800],["Aniket",250],["Sundar Ramakrishnan",1700],["Ashwin Billava",1000],["Aniket Narkar",250],["Pranav Lodh",200],["Akshay Gaonkar",300],["Abhishek Sarang",200],["Somnath Tambe",200],["Austin Rodriques",200],["Tanmay Gaonkar",200]],"purse":16500},{"t":"White Peacock","o":"Nilesh Shelar / Manoj Sontakke","p":[["Manoj Sontakke",2500],["Keval Ganatra",6500],["Rohan Patil",1600],["Pranav Milind Rane",200],["Rakesh Shirsat",300],["Riddhesh Thakur",250],["Swapnil Nanche",2000],["Mahesh V Mhatre",550],["Atul Nerkar",950],["Mayur Dighe",600],["Sukumar Pandi",200],["Sanjay Gurav",200],["Abhay Sawant",250],["Prashant Patil",200],["Nilesh Sahane",200]],"purse":16500},{"t":"Scorpion Kings","o":"Vinayak Kadam / Palak Shah","p":[["Vinayak Kadam",2500],["Tejas Desai",2300],["Suraj Gopakumar",6500],["Arjun Shetty",650],["Anand Rathinam (Andy)",1600],["Vivek Patil",550],["Vijay Kadam",200],["Keshav Mishra",300],["Parag Mahajan",250],["Jay Vasani",350],["Vikas Negi",200],["Prathamesh Haldankar",450],["Rahul Revlana",250],["Sagar Sarode",200],["Vishal A",200]],"purse":16500},{"t":"Killer Whale","o":"Brajesh Pandey / Navnath Shirkule","p":[["Pratik Shetty",7000],["Sudhir Yamgar",1500],["Gaurav",1300],["Amar V Bhave",1400],["Suresh mundel",1100],["Rushikesh Desai",400],["Rishikesh",1600],["Vibhu Malhotra",300],["Chetan Gaikwad",300],["Pradad Sawant",350],["Chetan Patel",250],["Rohit Jayawant",350],["Mayur More",250],["Basant",200],["Hitesh Mirchandani",200]],"purse":16500},{"t":"RAMS XI","o":"Shashikant / Piyush Salunkhe","p":[["Piyush Salunkhe",2500],["Dhananjay Patil",2400],["Dhananjay Yadav",600],["Rohan Rane",2500],["Rajesh Dubey",1500],["Rahul patange",1400],["Rupesh More",450],["Ketan Gaonkar",1100],["Aniket Ghate",300],["Suyog patil",500],["Mayuresh shirsat",200],["Vineet Pundpal",1700],["Pravin Gade",200],["Deep Thakkar",650],["Rupesh Gaikwad",350]],"purse":16500},{"t":"Anantam Rhinos","o":"Manish Masurkar","p":[["Manish Masurkar",2500],["Abhishek Parab",1000],["Yadnyesh Bhuwad",3000],["Paresh vichare",250],["Shreyas Bhamare",1900],["Shreyas Lanjekar",1900],["Prathmesh Rane",750],["Shubham khade",3000],["Manish Gowardipe",550],["Vijay Phade",350],["Priyank Kamat",250],["Rahul Pardeshi",350],["Vinoth Balasubramanian",300],["Paresh Ramesh More",200],["Pratik Parab",200]],"purse":16500},{"t":"Raging Bulls","o":"Sushil Jaiswal / Amit Fegade","p":[["Vishal Dikshit",6500],["Ninad Sarfare",550],["Uddhav Rao",700],["Kunal Gaonkar",3000],["Rupesh R Sukum",1600],["Anto George",400],["Ram Kadam",200],["Keyur Pandya",850],["Ankit Shanbhag",300],["Rahul Chavan",350],["Chetan Dunakhe",250],["Lekhraj Sonawani",400],["Nikhil Parab",200],["Prasad Salunke",500],["Mahesh Harmalkar",250]],"purse":16500},{"t":"Fiery Dragons","o":"Sagar Sugandhi / Akash Deshmukh","p":[["Sagar Sugandhi",2500],["Sisir Arun bose",4900],["Pawan Todankar",1800],["Ganesh Sawant",4100],["Satish Patil",200],["Mithilesh Nimkar",300],["Tanay Radiya",550],["Sanjay Machkar",250],["Mayur Narvekar",350],["Abhi",450],["Neel Patil",300],["Rohit(Fern)",200],["Rahul Deshmukh",200],["Nikhil Zunjjarrao",200],["Shubhanan Shitut",200]],"purse":16500},{"t":"Kingfisher XI","o":"Amol Chavan / Dnyanesh Chavan","p":[["Dnyanesh Chavan",2500],["Alphin Antony",4500],["Raghu",1300],["Ritesh Sharma",1800],["Bhausaheb mechkar",2900],["Nilesh Shinde",800],["Amol Dhamale",200],["Varad Vichare",200],["Arun Nair",450],["Datta Pagare",250],["Sharad Devidasan",250],["John Charvila",350],["Suraj thorat",450],["Vaibhav Redij",300],["Parin Khimsaria",250]],"purse":16500}],"s3":[{"t":"Anantam Lions","o":"Aditya Kuckian/ Devashree","p":[["Vinayak Mohan Kadam",6300],["Rohit Venkatesh Devadiga",2500],["Ashwin Billava",850],["Yogesh Vijay Potdar",650],["Sachin ubhare",400],["Omkar hariram vishwakrma",200],["Pratik shetty",600],["Rupesh Ravindra Ramane",2500],["Kishor Manjrekar",400],["Adarsh Tiwari",200],["Jay Vasani",300],["Raj Patankar",200],["Nilesh Shelar",250],["Amey Shirodkar",450],["Sandeep Shankar Bhalekar",400]],"purse":16500},{"t":"Anantam Foxes","o":"Nikhil Sohani / Abhi Parab","p":[["Sumedh Raje",3500],["Abhishek Sunil Chavan",1600],["Sanket Chandrashekar More",500],["Nikhil Sohani",2900],["Abhishek Parab",1400],["Jitendra Nevarekar",300],["Soumik Shetty",850],["Deepak Gurunath Naik",1800],["Sachin Kumar Shetty",500],["Rakesh Deepak Bhoir",1300],["Amrut Kinage",200],["Aniruddha Arekar",200],["Nagesh Bedekar",600],["Sandeep Bhau Shinde",300],["Prasad Salunke",250]],"purse":16500},{"t":"Dark Horse","o":"Lalitsingh B / Ameya","p":[["Lalitsingh Bisht",5000],["Yadnyesh Bhuwad",1900],["Sreejit Kurup",2300],["Ajay Yadav",1500],["Ronak Satish Mehta",1500],["Abhishek Tiwari",250],["Rushikesh Dattaram Desai",200],["Aditya Jadhav",350],["Manish Kameshwar Singh",2100],["Hiten shah",200],["Akshay Ashok Shinde",250],["Ronak Barbhaya",200],["Darshan Shridhar More",200],["Rohidas Koyande",300],["Ameya Lohogaonkar",200]],"purse":16500},{"t":"Trailblazing Eagles","o":"Vibhu M / Pawan S","p":[["Pratik Sohani",3600],["Anil Laxman Shetty",550],["Pratik Shetty",6400],["Ninad Sarfare",450],["Pawan Todankar",400],["Nitin M Dhumale",600],["Karthik Rao",400],["Rishikesh Mistry",1800],["Chetan Patel",200],["Abhishek vaidya",400],["Chandrashekhar Shivajirao Patil",400],["Abhijeet Satish Sable",200],["John charuvila",200],["Vijay chaurasia",200],["Vibhu Malhotra",200]],"purse":16500},{"t":"Paddle Sweep Pandas","o":"Sachin U / Saurabh N","p":[["Jigar bhanushali",650],["Keval Ganatra ( panda )",5600],["Bharat Karkera",1100],["Amar Vishvas Bhave",1800],["Shubham Singh",600],["Vineet Pundpal",1200],["Prashant Vidyasagar Singh",800],["Milind Manohar Kamble",250],["Tirath Momaya",500],["Sagar Nehete",2500],["Vinay Sakharam Gawli",200],["Saurabh Naik",200],["Anand Rathinam (Andy)",600],["Mithun Poojary",250],["Deepak Shingote",200]],"purse":16500},{"t":"Thunder Wolves","o":"Akshay / Uddhav","p":[["Krunal Mehta",3300],["Tanay Radiya",2000],["Siddhant Deole",3000],["Rohan Patil",1700],["Amit K Vaidya",500],["Pranav Rane",300],["Rakesh shirsat",350],["Peter Dsouza",800],["Kartik Iyerr",1100],["Tejas Desai",1100],["Uttam Heddurshetti",200],["Akshay Nagane",200],["Rhishikesh Patil",250],["Swapnil Hule",200],["Shireesh Divekar",200]],"purse":16500},{"t":"Albatross XI","o":"Aanand / Gopal","p":[["Vishal Dikshit",3600],["Sundar Ramakrishnan",2900],["Deepak Acharya",900],["Sagar Deepak Vaiude",3700],["Manoj Sontakke",2000],["Prathamesh D Desai",200],["Mahesh Bhatkhande",1000],["Siddhesh Bhosale",250],["Vivek Babu patil",250],["LEKHRAJ Hitendra Sonawani",250],["Shreyas Vijay Bhamare",650],["Vidhyadhar kalyan dikshit",200],["Chetan Dunakhe",200],["Asit Dhage",200],["Ajinkya Deshmukh",200]],"purse":16500},{"t":"Deadly Panthers","o":"Ravi Patil Bhuibhar / Mahendra","p":[["Amol B. Shiketode",5300],["Dnyanesh chavan",2100],["Swaroop Sameer Shinde",200],["Manish Masurkar",3700],["Amol Laxman Masurkar",500],["Swapnil nanche",550],["Rohan Rane",600],["Sandesh Suresh More",250],["Mahesh V Mhatre",300],["Bhausaheb Raghunath mechkar",850],["Parag Bhanudas Mahajan",250],["Mahendra Singh",200],["Swapnil Anant Manjrekar",500],["Ravi Bhuibhar",200],["Brajesh Pandey",200]],"purse":16500},{"t":"Marvellous Phoenix","o":"Bhupendra / Yogesh Potnis","p":[["Jitendra A Pednekar",13700],["Sagar Upasani",200],["Udayan Ajit Sathe",200],["Jay Gome",200],["Rushabh Makwana",200],["Tejas Parab",200],["Akshay Misal",200],["Rahul Deshmukh",200],["Satish Patil",200],["Bhupendra Mahajan",200],["Siddhesh Thakur",200],["Arun Kumar",200],["Shreejit Sunil Wadkar",200],["Suyog Sawlaram Salunke",200],["Sarthak purushottam rane",200]],"purse":16500},{"t":"Jaguar Kings","o":"Suresh M / Sudhir Y","p":[["Sisir Arun Bose",5000],["Chandra Ram Choudhary",5200],["Suresh Mundel",350],["Gaurav Dharme",800],["Aniket Mhatre",300],["Sudhir Yamgar",250],["Jay Meisheri",250],["Basantlal S Kanojia",250],["Sandip Gadekar",2600],["Sanjay machkar",200],["Prasad sawant",300],["Tanmay Gaonkar",350],["Bhupendra Bhadu",200],["Mahesh kumar",200],["Ketan Kurup",200]],"purse":16500},{"t":"Scorpion Warriors","o":"Shivaji Warule","p":[["Naresh.Gangurde",6200],["Kunal Jitendra Gaonkar",2000],["Sushil Bhagwat",3000],["Piyush Salunkhe",3000],["Ved Shetty",300],["Sandeep Vitthal Pawar",200],["Kunal Arun Mathkar",200],["Hitesh Narvekar",200],["Lathesh Salian",200],["Dhananjay Ramesh Patil",200],["Nivas Sambhaji Patil",200],["Shailesh vichare",200],["Pravin Nirgun",200],["Keshavkumar Mishra",200],["Rahul Padhy",200]],"purse":16500},{"t":"RAMS XI","o":"Shashikant / Pravin","p":[["Ganesh Prakash Shinde",4300],["Rushabh Anil Chordiya",1100],["Nikhil Umale",4600],["Rahul patange",2200],["Prathmesh PAWAR",350],["Rajesh",350],["Ganesh Dilip Parte",250],["Ayush Bisht",200],["Mandar S Mahale",950],["Rupesh More",200],["Mandar Sambhajirao Yadav",200],["Ashwin Vishwakarma",1100],["Dhananjay Yadav",200],["Prathamesh Halbe",200],["Pravin Gade",200]],"purse":16500},{"t":"Anantam Bulls","o":"Abhishek L / Aashish C","p":[["Abhay Sitaram Sawant",1900],["Pawan Shetty",7100],["Shreyas D Lanjekar",2500],["Chinmay Kajale",700],["Raj Arun Bharambe",350],["Varad Paresh Vichare",200],["Rahul Korgaonkar",200],["Krunal Ravindra Pawar",300],["Raj Somaiya",800],["Viraj Shamsundar vardekar",1100],["Sourasish Roy",250],["Abhishek Ramesh labde",200],["Paresh Maruti Narvekar",200],["Ashish Eknath Chakve",200],["Preetam Heddurshetti",200]],"purse":16500},{"t":"Anantam Cobras","o":"Bhushan / Rajesh","p":[["Arun Yadav",2400],["Vipul Shedge",6300],["Abhijit Patil",2900],["Harish Vookalega",2200],["Bhushan Borole",250],["Rahul kailas pardeshi",300],["Yagnesh Alva",250],["Mayur Arun Gaikwad",200],["Mahesh Arun Pawar",400],["Arun Nair",250],["Venkatesan Iyer",200],["Vinit Vikranth parab",250],["Anup Tiwari",200],["Mahesh Ramesh Buchake",200],["Jiger Khona",200]],"purse":16500},{"t":"Royal Tigers","o":"Sagar Sugandhi / Akash Deshmukh","p":[["Sagar Sugandhi",1600],["Akshay Gaonkar",3400],["Atul Mukund Nerkar",4300],["Abhishek Ajit Sarang",750],["Ganesh Ashok Sawant",4000],["Mayuresh Vijaykumar Shirsat",450],["Chinmay Chhatre.",250],["Mayur Eknath Narvekar",200],["Husain Khan",250],["Vishal Alishetty",200],["Rahul Hardad Hande",250],["Paras Shah",200],["Aakash Deshmukh",200],["Mithilesh Anand Nimkar",200],["Siddarth Nair",200]],"purse":16500},{"t":"Kingfisher XI","o":"Amol Chavan / Jeetu G","p":[["Ketan Gaonkar",1800],["Karan Nanda Tulshiram Manwar",6000],["Prashant Shantaram Talekar",1000],["Rupesh Sukum",1600],["Amol Dhamale",1500],["Amit Kunte",250],["Rahul Chavan",2300],["Niketan Dipak Kadam",250],["Nikhil Parab",250],["Aman Bhardwaj",250],["Ashish Parab",450],["Tridev Sharma",200],["Nilesh Ramchandra Shinde",200],["Punit Shrivastav",200],["Vinod Sakpal",200]],"purse":16500}],"s4":[{"t":"Anantam Grizzlies","o":"Abhishek Parab","p":[["Sandip Gadekar",3000],["Sumedh Hemant Raje",4600],["Abhishek Parab",550],["Rohit Devadiga",3100],["Ketan Kurup",500],["Rupesh Sukum",850],["Abhishek Sunil Chavan",250],["Pawan Vijay Todankar",500],["Ashish Eknath Chakve",1400],["Niraj PAWAR (Ninjaa)",350],["Amrut Kinage",200],["Sandeep Shinde",300],["Aditya Jadhav",450],["Venkatesan Iyer",200],["Vinoth Balsubramanian",250]],"purse":16500},{"t":"Anantam Cobras","o":"Bhushan Borole / Rajesh Dubey","p":[["Arun Yadav",2700],["Prashant Singh",1700],["Prathamesh Haldankar",550],["Abhijit Patil",3700],["Peter Dsouza",300],["Amol Dhamale",2100],["Manish Arun Kulkarni",300],["Vinit Vikrant Parab",1700],["Mayur Gaikwad",200],["Arun Nair",200],["Bhushan Borole",200],["Mahesh Ramesh Buchake (MB)",200],["Amey Subhashchandra Shirodkar",350],["Harish Vookalega",1200],["Sachin Shukla",1100]],"purse":16500},{"t":"Dark Horse","o":"Lalitsingh B / Raj B","p":[["Ajay Yadav",1600],["Lalitsingh Bisht",5600],["Muthu Nainar",200],["Chandra choudhary",3300],["Sandeep Bhalekar",400],["Manish Singh",1900],["Akshay Nagane",300],["Rohidas Koyande",200],["Abhishek Tiwari",200],["Rhishikesh (Rishi) Patil",450],["Sagar Vaiude",1400],["Riddhesh Thakur",200],["Mahesh Tatya Harmalkar",200],["Sourasish Roy",200],["Sagar Upasani",350]],"purse":16500},{"t":"Dynamic Panthers","o":"Sagar / paras","p":[["Sisir Arun Bose",4000],["Anil Laxman Shetty",6000],["Sagar C Sugandhi",700],["Akshay Gaonkar",950],["Siddhant deole",2700],["Prashant Talekar",350],["Jay Meisheri",200],["Prasad sawant",200],["Vishal Alishetty",200],["Milind Manohar Kamble",200],["Raghu Muralidharan",200],["Paras A Shah",200],["Haresh Patil",200],["Basantlal S Kanojia",200],["Suyog Sawlaram Salunke",200]],"purse":16500},{"t":"Lightning Tigers","o":"Ronak Mehta","p":[["Dnyanesh chavan",2300],["Vinayak Mohan Kadam",6400],["Mahesh Mahadev Salunke",700],["Ronak Mehta",650],["Vivek Patil",450],["Shreyas D Lanjekar",500],["Viraj Shamsundar vardekar",400],["Tirath Momaya",350],["Amol B Shiketode",2400],["Satish sahebrao Patil",250],["Abhishek Ajit Sarang",250],["Sahil masurkar",800],["Amit Ashok Mahajan",650],["Brajesh Pandey",200],["Vinod Kishor Sakpal",200]],"purse":16500},{"t":"Thunder Wolves","o":"Akshay / Swapnil","p":[["Keval Jayesh Ganatra",5000],["Mithun S. Poojary",250],["Vinay poojary",400],["Siddhesh Thakur",300],["Sagar Nehete",3200],["Abhijeet Paval",800],["Uttam Heddurshetti",1100],["Abhishek Naphade",750],["Akshay (Raj) Shinde",1800],["Ganesh Ashok Sawant",1500],["Swapnil Hule",600],["Chinmay Chhatre",200],["Nitin Mhamunkar",200],["Sagar Thokale",200],["Pranav Rane",200]],"purse":16500},{"t":"Mighty Bisons","o":"Tejas Desai / Siddhesh Rasal","p":[["Ganesh prakash shinde",4000],["Rahul Chavan",1200],["Shekhar suresh Dhotre",3100],["Tejas Desai",1000],["Manoj Mahadev Salunke",1700],["Swapnil Manjrekar (WAL)",1500],["Soumik Shetty",500],["Sankalp Prabhakar Kale",650],["Shubham Singh",250],["Varad Paresh Vichare",450],["Mayuresh Vijaykumar Shirsat",550],["Siddhesh Dattaram Rasal",200],["Sameer Vasant More",200],["Varun Vivek Shrotriya",200],["Manishkumar M Singh",1000]],"purse":16500},{"t":"Regency Rhinos","o":"Alpesh Shete / Mandar Yadav","p":[["Nikhil Umale",4500],["Rahul Patange",4500],["Nikhil Sohani",3200],["Mandar Sambhaji Yadav",250],["Mandar S Mahale",400],["Krunal Mehta",1600],["Rahul Padhy",200],["Ayush Mali",200],["Dhananjay Ramesh Patil",200],["Ayush Bisht",200],["Ronak Barbhaya",350],["Nikhil Laxman Parab",300],["Rahul Bihal",200],["Suraj Raghunath Gothankar",200],["Rakesh karkera",200]],"purse":16500},{"t":"Anantam Bulls","o":"Abhishek / Rahul","p":[["Jitu Pednekar",10000],["Chandrashekhar Shivajirao Patil",2200],["Ashish Gangadhar Patil",200],["Anirudh Nair",300],["Abhishek Labde",300],["Rahul Korgaonkar",300],["Aniket Mhatre",250],["Chinmay Kajale",200],["Shreyash Padmakar Desai",200],["Jitendra Nevarekar",450],["Nitin Manohar Dhumale",250],["Yash Keluskar",200],["Nivas patil (Bantya)",500],["Ayesh Halpeth",200],["Aniruddha Arekar",950]],"purse":16500},{"t":"Jaguar Kings","o":"Amey / Sudhir Y","p":[["Pratik Shetty",7200],["Pratik Sohani",2500],["Pushkar Athalekar",300],["Tanmay Gaonkar",400],["Sarthak Rane",300],["Rohan Patil",1200],["Prathmesh Kashinath Pawar",250],["Amar V Bhave",1000],["Amey Khedulkar",250],["Jigar Bhanushali",200],["Tejas Bagwe",200],["Omkar hariram Vishwakarma",550],["Suresh mundel",550],["Jay Tushar Gome",500],["Amit naik",1100]],"purse":16500},{"t":"Scorpion Warriors","o":"Shivaji Warule","p":[["Pawan Shetty",8100],["Raj Bharambe",350],["Yatin Shelar",200],["Rupesh Ravindra Ramane",1700],["Anand Rathinam (Andy)",900],["Akshay Ghaware (Aki)",300],["Yadnyesh Bhuwad",1300],["Chirayu Billava",200],["Siddhesh Dattatray Shinde",350],["Siddhesh Bhosale",300],["Lekhraj Hitendra Sonawani",200],["Paresh Maruti Narvekar",1200],["Shrikant Potty",950],["Yagnesh Alva",200],["Mayur Sunil jadhav",250]],"purse":16500},{"t":"RAMS XI","o":"Pravin","p":[["Ashwin Vishwakarma",4200],["Sreejit Kurup",3100],["Rushabh Anil Chordiya",750],["Rupesh Gaikwad",1500],["Bharat Karkera",750],["Rakesh Bhoir",1700],["Tanay Radiya",600],["Ketan Gaonkar",1700],["Rupesh More",200],["Ajay suresh kasare",1000],["Rushabh Barot",200],["Sarin Shetty",200],["Pravin Gade",200],["Dhananjay (DJ)",200],["Shrikant Narayan Kumthekar",200]],"purse":16500},{"t":"Cheetah Chargers","o":"Brajesh / Swapnil","p":[["Piyush Salunkhe",4000],["Vidhyadhar dixit",200],["Vipul Shedge",3300],["Vishal Nandakumar Arekar",1700],["Swapnil Nanche",350],["Alphin Antony",2300],["Ashwin T Billava",400],["Manish masurkar",2000],["Ashish Naik",250],["Bhausaheb mechkar",250],["Parag Bhanudas Mahajan",200],["Hitesh Mirchandani",200],["Sudhir Yamgar",700],["Siddarth Nair",200],["Paresh Pawar",450]],"purse":16500},{"t":"White Peacock","o":"Manoj S / Hiten S","p":[["Sushil Bhagwat",2500],["Naresh Gangurde",6900],["Sanjay Maruti Gurav",250],["Sachin Ramesh kadam",200],["Atharva Anil vichare",1800],["Ashish Parab",500],["Abhishek vaidya",650],["Ravi Bhuibhar",250],["Shireesh Divekar",200],["Shailesh vichare",250],["Ameya Lohogaonkar",400],["Nagesh Bedekar",1700],["Amarendra Prabhakar Haldavnekar",200],["Prasad Salunke",500],["Prashant Patil",200]],"purse":16500}],"s5m":[{"t":"Mighty Bisons","o":"Tejas Desai, Mayuresh Shirsat & Siddhesh Rasal","p":[["Sisir Bose",2700],["Ganesh Shinde",5200],["Shekhar Dhotre",2500],["Vipul Shedge",2300],["Sankalp Kale",1100],["Tejas Desai",400],["Shreyash Padmakar Desai",200],["Rakesh Unnithan",200],["Raviraj madane",200],["Varun Shrotriya",200],["Suraj Gothankar",200],["Nitin Shinde",200],["Kushal Sawant",200],["Rahul Golhe",200],["Atish Sawant",200]],"purse":16000},{"t":"Thunder Wolves","o":"Akshay Nagane and Swapnil Hule","p":[["Rohit Devadiga",5300],["Abhishek Naphade",3100],["Deepak Naik",1300],["Abhishek vaidya",400],["Aditya jadhav",500],["Sreejit Kurup",1800],["Uttam Heddurshetti",1200],["Akshay Nagane",400],["Amol",700],["Swapnil Hule",200],["Shireesh Divekar",200],["Nilesh Shirke",250],["Radra Parte",250],["Pranav Rane",200],["Manoj Patil",200]],"purse":16000},{"t":"Anantam Mongoose","o":"Sachin Kadam & Vishal Arekar","p":[["Rupesh Ramane",2100],["Sushil Bhagwat",2400],["Pawan Shetty",6200],["Soumik Shetty",1500],["Rajesh shinde",900],["Lekhraj Hitendra Sonawani",250],["Rushabh Chordiya",300],["Mahesh Salunke",250],["Hemant Shivaji Kolhe",350],["Amit Jain",250],["Sachin Ramesh Kadam",200],["Yatin More",400],["Sumit Prakash Mhatre",200],["Venkatesan Iyer",300],["Kshitij kelkar",400]],"purse":16000},{"t":"Anantam Grizzlies","o":"Abhi Parab","p":[["Sandip Gadekar",5600],["Ganesh Sawant",3000],["Rupesh Sukum",2200],["Manoj Salunke",1500],["Ketan Kurup",900],["Siddhesh Thakur",300],["Amrut Kinage",200],["Abhi Parab",350],["Dipesh Ramane",250],["Mayank Shirsat",200],["Rohit Sawant",200],["Pratik Band",700],["Milind Kamble",200],["Hardik Dattani",200],["Sachin Jogdand",200]],"purse":16000},{"t":"Scorpion Warriors","o":"Shivaji Warule","p":[["Siddhant Deole",2900],["Sumedh Hemant Raje",5000],["Varad Vichare",3000],["Mandar Mahale",1400],["Swapnil Manjrekar (Wal)",1500],["Jay Vasani",250],["Abhishek Ajit Sarang",350],["Neeraj Talele",200],["Rahul Deshmukh",200],["Arnav Parab",200],["Mahesh Pujari",200],["Akshay Yadav",200],["Trilochan Parab",200],["Vinod Dhasade",200],["Saurabh Sawant",200]],"purse":16000},{"t":"Dark Horse","o":"Ameya, Lalit & Manish","p":[["Lalitsingh Bisht",4400],["Piyush Salunkhe",3800],["Manish Singh",1700],["Anish Singh",800],["Yadnyesh Bhuwad",600],["Shubham Singh",500],["Ashish Laxman Naik",350],["Chinmay Kajale",650],["Jitendra Nevarekar",500],["Vishal Dikshit",350],["Sandeep Bhau Shinde",300],["Abhishek Tiwari",200],["Chandra Choudhary",1000],["Muthu Nainar",250],["Sushanth shetty",400]],"purse":16000},{"t":"RAMS XI","o":"Pravin Gade & Rupesh More","p":[["Vinayak Kadam",5000],["Vishal Arekar",3900],["Sumit Kadam",1600],["Prathamesh Ajit Haldankar",600],["Karan Nanda Tulshiram Manwar",1500],["Ketan Gaonkar",650],["Rupesh More",250],["Rakesh Bhoir",950],["Tridev Sharma",200],["Ashish Parab",350],["Nikhil Zunjarrao",200],["Pravin",200],["Vedant Lohote",200],["Pranav Kumbhar",200],["Shubham Mestri",200]],"purse":16000},{"t":"Anantam Tuskers","o":"Amol C, Pawan T, Sandeep B","p":[["Nikhil Sohani",2200],["Anil Laxman Shetty",5100],["Sundar Ramakrishnan",1900],["Manish Masurkar (Manya)",2600],["Amey Shirodkar",500],["Harish Vookalega",1300],["Rahul Chavan",400],["Tirath Momaya",200],["Pawan vijay Todankar",250],["Nikhil Parab",250],["Punit Shrivastav",250],["Shritesh Bawiskar",250],["Siddhesh D. Shinde",250],["Nivas patil ( BANTYA )",350],["Chetan Gaonkar",200]],"purse":16000},{"t":"Anantam Cobras","o":"Bhushan Borole & Rajesh Dubey","p":[["Prashant Singh",2200],["Ashwin Vishwakarma",3400],["Arun Yadav",2100],["Vinit Parab ( VP)",5000],["Shreyas D Lanjekar",500],["Arun Nair",250],["Rohan Rane",750],["Omkar Hariram Vishwakarma",250],["Omkar Patil",250],["Saurabh Patil",200],["Bhushan Borole",200],["Anup Tiwari",200],["Riddhesh Thakur",300],["Neel Thakker",200],["Dattaprasad Sawant",200]],"purse":16000},{"t":"Dynamic Panthers","o":"Paras Shah & Sagar Sugandhi","p":[["Pratik Shetty",8100],["Chandrashekhar Patil",2100],["Pratik Sohani",1400],["Krunal Mehta",1400],["Tanay Radiya",750],["Sağar c Sugandhi",400],["Anirudh Nair",250],["Tushar",200],["Karthik Rao",200],["Suyog Salunke",200],["Raghu Muralidharan",200],["Tejas Shelar ( Teja )",200],["Mayuresh Mani",200],["Amit Gori",200],["Niketan Kadam",200]],"purse":16000},{"t":"Lightning Tigers","o":"Amol Shiketode &Ravi Bhuibhar","p":[["Atharva vichare",3800],["Raj shinde",5100],["Amol B Shiketode",2000],["Nagesh Bedekar",1200],["Amarendra Haldavnekar",1200],["Sachin Chavan",750],["Parag Mahajan",200],["Aryan Gunjal",250],["Suraj Kamerkar",250],["Swapnil Nanche",250],["Amit Laxman Naik",200],["Mahesh Dhanawade",200],["Lalit Pant",200],["Pramod Redkar",200],["Vibhu Malhotra",200]],"purse":16000},{"t":"Anantam Eagles","o":"Amey Kuware and Aditya Kuckian","p":[["Jitu Pednekar",12600],["Bharat Karkera",350],["Anand Rathinam",300],["Abhishek",300],["Mayuresh Vijaykumar Shirsat",200],["Ganesh Parte",200],["Suresh mundel",250],["Atharva Ganesh Bhor",200],["Rahul kailas pardeshi",200],["Sourasish Roy",250],["Onkar Khude",350],["Mayur sunil jadhav",200],["Amey Kuware",200],["Kaustubh Vaidya",200],["Abhijeet Chavan",200]],"purse":16000},{"t":"White Peacock","o":"Nilesh Shelar & Manoj Sontakke","p":[["Sagar Nehete",4600],["Keval Ganatra",5400],["Rahul patange",2100],["Dnyanesh chavan",1200],["Sahil Masurkar",600],["Chirayu ashwin billava",300],["Yagnesh Jayaram Alva",200],["Kalpesh Kodate",200],["Mahesh Harmalkar",200],["Sagar Upasani",200],["Dhairya shelar",200],["Prashant Talekar",200],["Hitesh Narvekar",200],["Palak Shah",200],["Sainath Mahadkar",200]],"purse":16000},{"t":"Regency Rhinos","o":"Mandar Yadav & Alpesh Shete","p":[["Nikhil Umale",3700],["Naresh Gangurde",4700],["Shrikant Potty",3000],["Ajay Yadav",1000],["Rahul Korgaonkar",450],["Rupesh Gaikwad",800],["Rakesh Karkera",250],["Rahul Kumar S Padhy",350],["Roshan Nair",550],["Akshay Ghaware Aki",200],["Manish Singh",200],["Mandar Yadav",200],["Akshay Misal",200],["Devendra Bhoir",200],["Shekhar Patil",200]],"purse":16000}],"s5w":[{"t":"Flattering Butterflies","o":"Akshay Nagane and Swapnil Hule","p":[["Vedika Chavan",4500],["Snehal Gaware",800],["Pooja S Lanjekar",250],["Priyanka Manjrekar",1600],["Uma",350],["Saavi Vichare",750],["Anushka Chappar",550],["Priyanka Kothawale",1100],["Smarnika Gangurde",350],["Kajal Avinash Udyawar",3600],["Aakanksha Nagane",300],["Prajakta Sawate",350],["Dipali",550],["Avani Arjun Gaikwad",700],["Anjali Singh",200]],"purse":16000},{"t":"Sky Hawks","o":"Gaurav Dharme & Anup Gaykar","p":[["Sakshi Sawant",3000],["Snehal Kadam",4600],["Neeta hitendra Sonawani",1300],["Srushti Thakkar",550],["Nikita Tanawade",650],["Bharati B Mechkar",1400],["Akshata Choudhary",250],["Shivani Sonna",700],["Mallika Balaji",300],["Priyadarshani kumbhar",350],["Roshni Malvi",1100],["Monica Vikas Kulkarni",750],["Harshita Salvi",200],["Vibha Vyas",300],["Sanchita Kulkarni",300]],"purse":16000},{"t":"Scorpion Warriors","o":"Sheetal Warule, Suchita Singh and Amey Kunware","p":[["Smita Santosh Shinde",2800],["Suchita Singh",9500],["Sayali Limaye",1300],["Sarita Shetty",200],["Sujata Korde",200],["Khushboo deep",200],["Purbasha Chattopadhyay",200],["Sheetal Warule",200],["Vijayalakshmi R",200],["Purva korde",200],["Komal Bhushan Gaikwad",200],["Akys",200],["Trupti S. Rahate",200],["Yashvi Yatin More",200],["Poonam.S.Jaiswal",200]],"purse":16000},{"t":"Flipper Dolphins","o":"Amey Khedulkar & Anuradha Khedulkar","p":[["Sandhya Garde",2800],["Amulya Ganesh Nayak",2100],["Pooja Deepak Hadkar",5600],["Aparna Mane",1400],["Nisha Pandey",350],["Apeksha Raje",1000],["Varsha Shetty",250],["Neha Naik Ghavnalkar",200],["Parita wakade",250],["Aishwarya Surve",350],["Babita",400],["Justin",250],["Sona Rajesh Yadav.",200],["Maitreyee Pankaj Khade",650],["Dhanshree Ravindra Pawar",200]],"purse":16000},{"t":"Pink Panthers","o":"Sheetal Tayshete & Chetan Dunakhe","p":[["Rima Shetty",2400],["Preeti Vijay Shinde",8000],["Snehal Patwardhan",2000],["Anuja Dunakhe",300],["Shraddha",200],["Arya",250],["Leena Ahire",250],["Reena Devadiga",1000],["Prachi Mulik",250],["Priyanka Nandgaonkar",250],["Jyoti Raval",200],["Nayan Jagtap",250],["Ashvini Pagare",200],["Pragati Dattatray Korde",250],["Nupur Pradhan",200]],"purse":16000},{"t":"Flamingo XI","o":"Pravin Gade & Rupesh More","p":[["Khyati Mhatre",4200],["Chhaya Vaibhav Kolhe",1800],["Pooja More",2400],["Parnika Chavan",250],["Meena Bike",1200],["Aarti Bhuibhar",1200],["Nandhini Mudaliar",500],["Swati Mayuresh Shirsat",1000],["Shilpa Gade",350],["Sruthi Potty",250],["Aarya Gade",200],["Ashwini Tambe",300],["Vidhya Patil",200],["Pranali Ashish Parab",800],["Vaishnavi Singh",300]],"purse":16000}],"s5v":[{"t":"Anantam Tuskers","o":"Amol C, Datta, Vivek","p":[["Mahesh Buchake",3300],["Manish ( MAK)",3300],["Amol Chavan",350],["Devendra Parab",1800],["Mahesh Pawar",2500],["Ajit Kodkani",200],["Sandeep Bansode",200],["Vivek Patil",500],["Sumit Belel",350],["Datta Pagare",850],["Nilesh Kadam",450],["Kishor Manjrekar",1600],["Girish Borukar",200],["Amit Gupta",200],["Sanjiv Nair",200]],"purse":16000},{"t":"Crocodile Crushers","o":"Sandeep Bhalekar & Manoj & Hiten","p":[["Sachin ubhare",8100],["Manoj Sontakke",4800],["Vishal Gadhire",200],["Sweekar Arkade",200],["Anand Prajapati",200],["Hiten Shah",400],["Kedar Chavan",200],["Sandeep Bhalekar",500],["Deepak Shingothe",200],["Nilesh Shelar",200],["Anup Gaykar",200],["Vijay Chaurasia",200],["Ajit Nair",200],["Mahendra",200],["Vinayak Gawade",200]],"purse":16000},{"t":"Legendary Bulls","o":"Paras Shah & Sagar Sugandhi","p":[["Prasad Salunke",7500],["Ameya Lohogaonkar",3300],["Rajesh Bhadale",200],["Chandrakant Thigale",1900],["Sushil Rane",300],["Basantlal",500],["Swapnil Balla",450],["Tejas Patil",200],["Paras Shah",250],["Sudesh More",250],["Sandeep Ghunke",200],["Deepak Sarode",200],["Avinash Ghelani",350],["Manoj Gupta",200],["Paresh More",200]],"purse":16000},{"t":"Anantam Lions","o":"Aditya Kuckian & Vishal Dikshit","p":[["Shailesh Vichare",1900],["Ashwin Billava",3100],["Shrikant Kumthekar",250],["Sanjay Gurav",800],["Gaurav",250],["Rajesh Iyer",600],["Prathamesh Halbe",2800],["Sachin Kalnath",200],["Suhas Khatate",2800],["Amit Shetty",950],["Amit Vaidya",1400],["Suryakant Solaure",200],["Sandeep Sardesai",200],["Santosh Pawar",250],["Sunil Lohote",250]],"purse":16000},{"t":"Lightning Tigers","o":"Amol Shiketode & Satish Patil","p":[["Saurabh Naik",2200],["Niraj Pawar (Ninjaa)",4100],["Pravin Gade",2700],["Anil Kuware",200],["Sameer Lad",500],["Ravi Bhuibar",1100],["Satish Patil",250],["Rakesh Shirshat",600],["Raghunath Patil",200],["Abhay Lande",550],["Nitin Gunjal",200],["Aniket Mhatre",650],["Nilesh Manwatkar",200],["Harshad Kolhe",1600],["Ketan Khanvilkar",950]],"purse":16000},{"t":"Anantam Super Spiders","o":"Surendra Shilotri, Amol Gharat , Sarang Kulkarni","p":[["Rajesh Dubey",2100],["Bhausaheb Raghunath Mechkar",3000],["Nitin Dhumale",2000],["Peter",2200],["Balli Mallah",250],["Surendra Shilotri",850],["Vishal Alishetty",2100],["Kshiteej Hadawle",200],["Rohidas Koyande",750],["Hemant",250],["Nityanand Naik",200],["Amoal Gharat",350],["Prashant More",400],["Mangesh RK",350],["Alok Bagade",200]],"purse":16000},{"t":"Anantam Wolf","o":"Haresh Patil & Rahul Deshmukh","p":[["Haresh Patil",1400],["Nilesh Ramchandra Shinde",5000],["Mahesh V Mhatre",4200],["Prasad Sawant",1700],["Preetam Amberkar",250],["Milind Surve",850],["Sachin Patil",250],["Jay Meisheri",850],["Anil Malvankar",300],["Hemanshu",200],["Ashru Desai",200],["Nilesh Mandve",200],["Sandip Jadhav",200],["Rishikesh Singh",200],["Deepsk Nath",200]],"purse":16000},{"t":"Knight Panthers","o":"Prasad Kulkarni & Kiran Solanki","p":[["Sushil Jaiswal",2600],["Rohan Dighe",6900],["Sameer B Shah",250],["Nitin Dhame",350],["Vaibhav Redji",1300],["Nitin Mysorkar",750],["Dhananjay Shelke",750],["Dinesh Chaudhari",200],["Atmaram Parab",300],["Kiran Solanki",600],["Pravin Nirgun",500],["Dyaneshwar Vishe",600],["Kaustubh Gadre",300],["Prasad Kulkarni",300],["Sandeep Pawar",250]],"purse":16000}]}};
+
+// ===== Auction =====
+(function() {
+  if (typeof AUCTION === 'undefined') return;
+  var home = document.getElementById('home');
+  var det = document.getElementById('detail');
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function E(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function rs(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+  function tname(t) { return (typeof TNAME !== 'undefined' && TNAME[t]) || t; }
+  function monthOf(tid) {
+    var ms = (typeof ARCH !== 'undefined' && ARCH[tid]) || [];
+    if (!ms.length) return '';
+    var p = ms[0].d.split('-');
+    return MON[+p[1] - 1] + ' ' + p[0];
+  }
+  // Seasons, newest first. Each season has one or more categories.
+  var SEASONS = [
+    { k: 's5', tid: '1818270', label: 'Season 5', cats: [['s5m', "Men's Open"], ['s5w', "Women's Open"], ['s5v', "Men's 40+"]] },
+    { k: 's4', tid: '1237066', label: 'Season 4', cats: [['s4', "Men's Open"]] },
+    { k: 's3', tid: '873628', label: 'Season 3', cats: [['s3', "Men's Open"]] },
+    { k: 's2', tid: '582061', label: 'Season 2', cats: [['s2', "Men's Open"]] },
+    { k: 's1', tid: '411573', label: 'Season 1', cats: [['s1', "Men's Open"]] }
+  ];
+  var CATNAME = {};
+  SEASONS.forEach(function(s) { s.when = monthOf(s.tid); s.cats.forEach(function(c) { CATNAME[c[0]] = { season: s, name: c[1] }; }); });
+
+  var box = E('div', 'arch auc');
+  box.id = 'auction';
+  box.hidden = true;
+  det.parentNode.insertBefore(box, det.nextSibling);
+
+  // Home entry card, placed before the archives card
+  var entry = E('a', 'arch-entry auc-entry');
+  entry.href = '#auction';
+  var sold = 0, spent = 0;
+  Object.keys(AUCTION.s).forEach(function(k) { AUCTION.s[k].forEach(function(t) { sold += t.p.length; t.p.forEach(function(p) { spent += p[1]; }); }); });
+  entry.innerHTML = '<div><div class="arch-kicker">Auction Hub</div><div class="arch-entry-title">Every team. Every buy. Every rupee.</div><div class="arch-entry-sub">' + sold + ' players sold across 5 seasons · squads, purses, top buys &amp; rules</div></div><span class="arch-entry-go">View auction &rsaquo;</span>';
+  var firstEntry = document.querySelector('.arch-entry');
+  var menuEl = document.getElementById('menu');
+  if (firstEntry) firstEntry.parentNode.insertBefore(entry, firstEntry);
+  else menuEl.parentNode.insertBefore(entry, menuEl);
+
+  function chip(label, href, on) { var a = E('a', 'pship-tab' + (on ? ' on' : ''), label); a.href = href; return a; }
+  function section(title) { var s = E('div', 'auc-sec'); s.appendChild(E('h3', 'auc-h', title)); return s; }
+  function teamsOf(k) { return AUCTION.s[k] || []; }
+  function allBuys(k) {
+    var out = [];
+    teamsOf(k).forEach(function(t) { t.p.forEach(function(p) { out.push({ n: p[0], v: p[1], t: t.t, k: k }); }); });
+    return out;
+  }
+
+  function header() {
+    var h = E('div', 'arch-head');
+    var b = E('a', 'arch-back', '‹ Back'); b.href = '#';
+    h.appendChild(b);
+    h.appendChild(E('div', 'arch-kicker', 'AUCTION HUB'));
+    h.appendChild(E('h2', 'arch-title', 'RAPL Auction'));
+    h.appendChild(E('p', 'arch-sub', 'Purse limits, squad rules, format, top buys and every squad from every RAPL auction.'));
+    box.appendChild(h);
+    // Next auction banner
+    var d = new Date(2026, 11, 19); var today = new Date(); today.setHours(0, 0, 0, 0);
+    var days = Math.round((d - today) / 86400000);
+    if (days >= 0) {
+      var nb = E('div', 'auc-next');
+      nb.appendChild(E('span', 'news-tag', 'Next auction'));
+      nb.appendChild(E('span', 'auc-next-t', 'RAPL 2027 – Season 6 · Sat, 19 Dec 2026'));
+      nb.appendChild(E('span', 'news-when', days > 1 ? 'In ' + days + ' days' : days === 1 ? 'Tomorrow' : 'Today'));
+      box.appendChild(nb);
+    }
+  }
+
+  function seasonTabs(cur) {
+    var tabs = E('div', 'pship-tabs');
+    SEASONS.forEach(function(s) { tabs.appendChild(chip(s.label + (s.when ? ' · ' + s.when.split(' ')[1] : ''), '#auction/' + s.cats[0][0], cur && cur.season.k === s.k)); });
+    tabs.appendChild(chip('All-time records', '#auction/records', !cur));
+    box.appendChild(tabs);
+  }
+
+  function facts(list) {
+    var g = E('div', 'news-facts auc-facts');
+    list.forEach(function(f) { var x = E('div', 'news-fact'); x.appendChild(E('div', 'news-fact-k', f[0])); x.appendChild(E('div', 'news-fact-v', f[1])); g.appendChild(x); });
+    return g;
+  }
+
+  function buysTable(rows, showSeason) {
+    var card = E('div', 'table-card'); var sc = E('div', 'table-scroll'); var tb = E('table', 'arch-table auc-table');
+    var hr = E('tr');
+    ['#', 'Player', 'Price'].forEach(function(x, i) { hr.appendChild(E('th', i === 1 ? 'l' : '', x)); });
+    var th = E('thead'); th.appendChild(hr); tb.appendChild(th);
+    var body = E('tbody');
+    rows.forEach(function(r, i) {
+      var tr = E('tr');
+      var rk = E('td', ''); rk.appendChild(E('span', 'rk-pill' + (i < 3 ? ' rk-' + (i + 1) : ''), String(i + 1))); tr.appendChild(rk);
+      var pc = E('td', 'l'); pc.appendChild(E('div', 'arch-pname', r.n));
+      var c = CATNAME[r.k];
+      pc.appendChild(E('div', 'arch-how', r.t + (showSeason && c ? ' · ' + c.season.label + (c.season.cats.length > 1 ? ' ' + c.name : '') : '')));
+      tr.appendChild(pc);
+      tr.appendChild(E('td', 'auc-price', rs(r.v)));
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); sc.appendChild(tb); card.appendChild(sc);
+    return card;
+  }
+
+  function category(k) {
+    var c = CATNAME[k]; if (!c) return records();
+    seasonTabs(c);
+    if (c.season.cats.length > 1) {
+      var ct = E('div', 'pship-tabs auc-cats');
+      c.season.cats.forEach(function(x) { ct.appendChild(chip(x[1], '#auction/' + x[0], x[0] === k)); });
+      box.appendChild(ct);
+    }
+    var teams = teamsOf(k);
+    var buys = allBuys(k).sort(function(a, b) { return b.v - a.v; });
+    var purse = teams[0] && teams[0].purse;
+    var total = 0; buys.forEach(function(b) { total += b.v; });
+    var base = buys.length ? buys[buys.length - 1].v : 0;
+    var squad = teams[0] ? teams[0].p.length : 0;
+
+    box.appendChild(E('h2', 'auc-title', 'RAPL ' + c.season.label + ' – ' + c.name + (c.season.when ? ' · ' + c.season.when : '')));
+
+    // Purse limits, squad rules and format
+    var r = section('Purse limits, squad rules & format');
+    r.appendChild(facts([
+      ['Purse per team', purse ? rs(purse) : '–'],
+      ['Squad size', squad + ' players'],
+      ['Base price', rs(base)],
+      ['Teams', String(teams.length)],
+      ['Players sold', String(buys.length)],
+      ['Total spent', rs(total)]
+    ]));
+    var rules = E('ul', 'auc-rules');
+    [
+      'Every team gets the same purse of ' + (purse ? rs(purse) : '–') + ' and must buy exactly ' + squad + ' players.',
+      'The lowest price a player can go for is the base price of ' + rs(base) + '.',
+      'A team can only bid what keeps enough purse to fill the rest of its squad at the base price.',
+      'Highest bid wins the player; prices below are the final sold amounts.'
+    ].forEach(function(t) { rules.appendChild(E('li', '', t)); });
+    r.appendChild(rules);
+    var fmt = AUCTION.g && AUCTION.g[k];
+    if (fmt) {
+      var fl = E('div', 'auc-groups');
+      fmt.forEach(function(g) {
+        var gc = E('div', 'auc-group');
+        gc.appendChild(E('div', 'auc-group-h', g[0]));
+        g[1].forEach(function(t) { gc.appendChild(E('div', 'auc-group-t', t)); });
+        fl.appendChild(gc);
+      });
+      r.appendChild(E('div', 'auc-sub', 'Tournament groups'));
+      r.appendChild(fl);
+    }
+    box.appendChild(r);
+
+    // Top buys
+    var tbs = section('Top 10 buys');
+    tbs.appendChild(buysTable(buys.slice(0, 10), false));
+    box.appendChild(tbs);
+
+    // Purse used by team
+    var pu = section('Purse used by team');
+    var maxp = purse || 1;
+    var pl = E('div', 'auc-purses');
+    teams.slice().sort(function(a, b) { return sum(b) - sum(a); }).forEach(function(t) {
+      var s = sum(t);
+      var row = E('div', 'auc-purse');
+      var top = E('div', 'auc-purse-top');
+      top.appendChild(E('span', 'auc-purse-t', t.t));
+      top.appendChild(E('span', 'auc-purse-v', rs(s) + (purse && purse - s > 0 ? ' · ' + rs(purse - s) + ' left' : '')));
+      row.appendChild(top);
+      var bar = E('div', 'auc-bar'); var fill = E('div', 'auc-bar-f'); fill.style.width = Math.min(100, Math.round(s * 100 / maxp)) + '%'; bar.appendChild(fill); row.appendChild(bar);
+      pl.appendChild(row);
+    });
+    pu.appendChild(pl);
+    box.appendChild(pu);
+
+    // Squads
+    var sq = section('Squads');
+    var grid = E('div', 'auc-squads');
+    teams.forEach(function(t) {
+      var card = E('details', 'auc-team');
+      var sm = E('summary', '');
+      var l = E('div', '');
+      l.appendChild(E('div', 'auc-team-n', t.t));
+      if (t.o) l.appendChild(E('div', 'auc-team-o', 'Owners: ' + t.o));
+      sm.appendChild(l);
+      var top = t.p.slice().sort(function(a, b) { return b[1] - a[1]; })[0];
+      sm.appendChild(E('div', 'auc-team-s', rs(sum(t))));
+      card.appendChild(sm);
+      if (top) card.appendChild(E('div', 'auc-team-top', 'Top buy: ' + top[0] + ' – ' + rs(top[1])));
+      var ol = E('ol', 'auc-plist');
+      t.p.forEach(function(p) { var li = E('li', ''); li.appendChild(E('span', '', p[0])); li.appendChild(E('span', 'auc-price', rs(p[1]))); ol.appendChild(li); });
+      card.appendChild(ol);
+      grid.appendChild(card);
+    });
+    sq.appendChild(grid);
+    sq.appendChild(E('p', 'arch-note', 'Tap a team to see its full squad in auction order.'));
+    box.appendChild(sq);
+
+    // Schedule (Season 5 only)
+    if (c.season.k === 's5' && AUCTION.sch) {
+      var cat = { s5m: 'Open Mens', s5w: 'Open Womens', s5v: '40+Mens' }[k];
+      var rows = AUCTION.sch.filter(function(m) { return m[6] === cat; });
+      if (rows.length) {
+        var shd = section('Match schedule – ' + c.name);
+        var card = E('div', 'table-card'); var scr = E('div', 'table-scroll'); var tb = E('table', 'arch-table auc-table');
+        var hr = E('tr'); ['#', 'Match', 'When'].forEach(function(x, i) { hr.appendChild(E('th', i === 1 ? 'l' : '', x)); });
+        var th = E('thead'); th.appendChild(hr); tb.appendChild(th);
+        var body = E('tbody');
+        rows.forEach(function(m) {
+          var tr = E('tr');
+          tr.appendChild(E('td', '', String(m[0])));
+          var mc = E('td', 'l'); mc.appendChild(E('div', 'arch-pname', m[4] + (m[5] ? ' vs ' + m[5] : ''))); mc.appendChild(E('div', 'arch-how', m[7])); tr.appendChild(mc);
+          var wc = E('td', ''); wc.appendChild(E('div', 'auc-when', m[1].replace(/ - /, ', '))); wc.appendChild(E('div', 'arch-how', m[2] + ' – ' + m[3])); tr.appendChild(wc);
+          body.appendChild(tr);
+        });
+        tb.appendChild(body); scr.appendChild(tb); card.appendChild(scr); shd.appendChild(card);
+        box.appendChild(shd);
+      }
+    }
+  }
+
+  function sum(t) { var s = 0; t.p.forEach(function(p) { s += p[1]; }); return s; }
+
+  function records() {
+    seasonTabs(null);
+    box.appendChild(E('h2', 'auc-title', 'All-time auction records'));
+    var all = [];
+    Object.keys(AUCTION.s).forEach(function(k) { all = all.concat(allBuys(k)); });
+    all.sort(function(a, b) { return b.v - a.v; });
+
+    var sumr = section('Season by season');
+    var card = E('div', 'table-card'); var scr = E('div', 'table-scroll'); var tb = E('table', 'arch-table auc-table');
+    var hr = E('tr'); ['Season', 'Teams', 'Purse', 'Top buy'].forEach(function(x, i) { hr.appendChild(E('th', i === 0 || i === 3 ? 'l' : '', x)); });
+    var th = E('thead'); th.appendChild(hr); tb.appendChild(th);
+    var body = E('tbody');
+    SEASONS.forEach(function(s) {
+      s.cats.forEach(function(c) {
+        var ts = teamsOf(c[0]); var b = allBuys(c[0]).sort(function(x, y) { return y.v - x.v; })[0];
+        var tr = E('tr', 'pship-row');
+        tr.onclick = function() { location.hash = 'auction/' + c[0]; };
+        var sc = E('td', 'l'); sc.appendChild(E('div', 'arch-pname', s.label + (s.when ? ' · ' + s.when : ''))); sc.appendChild(E('div', 'arch-how', c[1])); tr.appendChild(sc);
+        tr.appendChild(E('td', '', String(ts.length)));
+        tr.appendChild(E('td', '', ts[0] && ts[0].purse ? rs(ts[0].purse) : '–'));
+        var bc = E('td', 'l'); if (b) { bc.appendChild(E('div', 'arch-pname', b.n)); bc.appendChild(E('div', 'arch-how', rs(b.v) + ' · ' + b.t)); } tr.appendChild(bc);
+        body.appendChild(tr);
+      });
+    });
+    tb.appendChild(body); scr.appendChild(tb); card.appendChild(scr); sumr.appendChild(card);
+    box.appendChild(sumr);
+
+    var top = section('Most expensive buys ever');
+    top.appendChild(buysTable(all.slice(0, 15), true));
+    box.appendChild(top);
+
+    var srch = section('Find a player');
+    var sw = E('div', 'search-box auc-search');
+    var inp = E('input'); inp.type = 'search'; inp.placeholder = 'Type a name to see every season he/she was bought'; inp.autocomplete = 'off';
+    sw.appendChild(inp); srch.appendChild(sw);
+    var res = E('div', ''); srch.appendChild(res);
+    inp.oninput = function() {
+      res.replaceChildren();
+      var q = inp.value.trim().toLowerCase(); if (q.length < 2) return;
+      var hits = all.filter(function(b) { return b.n.toLowerCase().indexOf(q) !== -1; }).sort(function(a, b) { return a.k < b.k ? 1 : a.k > b.k ? -1 : 0; });
+      if (!hits.length) { res.appendChild(E('p', 'arch-note', 'No auction buys match that name.')); return; }
+      res.appendChild(buysTable(hits.slice(0, 40), true));
+    };
+    box.appendChild(srch);
+    box.appendChild(E('p', 'arch-note', 'Names are shown as written in each season’s auction sheet.'));
+  }
+
+  function aRoute() {
+    var h = location.hash.slice(1);
+    if (h.indexOf('auction') !== 0) { box.hidden = true; return; }
+    home.hidden = true; det.hidden = true;
+    ['archive', 'pship'].forEach(function(id) { var e = document.getElementById(id); if (e) e.hidden = true; });
+    box.hidden = false;
+    box.replaceChildren();
+    header();
+    var k = h.split('/')[1] || 's5m';
+    if (k === 'records') records(); else category(k);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', aRoute);
+  aRoute();
 })();
 </script>
 </body>
