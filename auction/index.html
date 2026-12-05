@@ -148,6 +148,8 @@ const ROOT = 'rapl6';
 
 const CATS = [['men', "Men's Open"], ['women', "Women's Open"], ['legends', 'Legends 40+']];
 const DEF = { purse: 16000, squad: 15, base: 200 };
+// Season 5 teams and a sample of Season 5 players, for trying out the desk
+const SAMPLE = {"men": {"teams": [["Mighty Bisons", "Tejas Desai, Mayuresh Shirsat & Siddhesh Rasal"], ["Thunder Wolves", "Akshay Nagane and Swapnil Hule"], ["Anantam Mongoose", "Sachin Kadam & Vishal Arekar"], ["Anantam Grizzlies", "Abhi Parab"], ["Scorpion Warriors", "Shivaji Warule"], ["Dark Horse", "Ameya, Lalit & Manish"], ["RAMS XI", "Pravin Gade & Rupesh More"], ["Anantam Tuskers", "Amol C, Pawan T, Sandeep B"], ["Anantam Cobras", "Bhushan Borole & Rajesh Dubey"], ["Dynamic Panthers", "Paras Shah & Sagar Sugandhi"], ["Lightning Tigers", "Amol Shiketode &Ravi Bhuibhar"], ["Anantam Eagles", "Amey Kuware and Aditya Kuckian"], ["White Peacock", "Nilesh Shelar & Manoj Sontakke"], ["Regency Rhinos", "Mandar Yadav & Alpesh Shete"]], "players": [["Jitu Pednekar", "Marquee"], ["Pratik Shetty", "Marquee"], ["Pawan Shetty", "Marquee"], ["Sandip Gadekar", "Marquee"], ["Keval Ganatra", "Marquee"], ["Rohit Devadiga", "Marquee"], ["Ganesh Shinde", "Marquee"], ["Raj shinde", "Marquee"], ["Anil Laxman Shetty", "Marquee"], ["Vinit Parab ( VP)", "Marquee"], ["Vinayak Kadam", "Marquee"], ["Sumedh Hemant Raje", "Marquee"], ["Naresh Gangurde", "Marquee"], ["Sagar Nehete", "Marquee"], ["Lalitsingh Bisht", "Marquee"], ["Vishal Arekar", "Marquee"], ["Piyush Salunkhe", "Marquee"], ["Atharva vichare", "Marquee"], ["Nikhil Umale", "Marquee"], ["Ashwin Vishwakarma", "Marquee"], ["Abhishek Naphade", "Marquee"], ["Vipul Shedge", "Marquee"], ["Sundar Ramakrishnan", "Open"], ["Mandar Mahale", "Open"], ["Chandra Choudhary", "Open"], ["Rohan Rane", "Open"], ["Shubham Singh", "Open"], ["Sağar c Sugandhi", "Open"], ["Hemant Shivaji Kolhe", "Open"], ["Rushabh Chordiya", "Open"], ["Siddhesh D. Shinde", "Open"], ["Nilesh Shirke", "Open"], ["Anirudh Nair", "Open"], ["Tridev Sharma", "Open"], ["Shireesh Divekar", "Open"], ["Raviraj madane", "Open"], ["Pranav Kumbhar", "Open"], ["Milind Kamble", "Open"], ["Mahesh Harmalkar", "Open"], ["Ganesh Parte", "Open"]]}, "women": {"teams": [["Flattering Butterflies", "Akshay Nagane and Swapnil Hule"], ["Sky Hawks", "Gaurav Dharme & Anup Gaykar"], ["Scorpion Warriors", "Sheetal Warule, Suchita Singh and Amey Kunware"], ["Flipper Dolphins", "Amey Khedulkar & Anuradha Khedulkar"], ["Pink Panthers", "Sheetal Tayshete & Chetan Dunakhe"], ["Flamingo XI", "Pravin Gade & Rupesh More"]], "players": [["Suchita Singh", "Marquee"], ["Preeti Vijay Shinde", "Marquee"], ["Pooja Deepak Hadkar", "Marquee"], ["Snehal Kadam", "Marquee"], ["Vedika Chavan", "Marquee"], ["Khyati Mhatre", "Marquee"], ["Kajal Avinash Udyawar", "Marquee"], ["Sakshi Sawant", "Marquee"], ["Smita Santosh Shinde", "Marquee"], ["Sandhya Garde", "Marquee"], ["Rima Shetty", "Marquee"], ["Pooja More", "Marquee"], ["Amulya Ganesh Nayak", "Marquee"], ["Snehal Patwardhan", "Marquee"], ["Chhaya Vaibhav Kolhe", "Open"], ["Priyanka Manjrekar", "Open"], ["Meena Bike", "Open"], ["Reena Devadiga", "Open"], ["Monica Vikas Kulkarni", "Open"], ["Srushti Thakkar", "Open"], ["Uma", "Open"], ["Nisha Pandey", "Open"], ["Mallika Balaji", "Open"], ["Sruthi Potty", "Open"], ["Parnika Chavan", "Open"], ["Arya", "Open"], ["Trupti S. Rahate", "Open"], ["Sarita Shetty", "Open"], ["Neha Naik Ghavnalkar", "Open"], ["Dhanshree Ravindra Pawar", "Open"]]}, "legends": {"teams": [["Anantam Tuskers", "Amol C, Datta, Vivek"], ["Crocodile Crushers", "Sandeep Bhalekar & Manoj & Hiten"], ["Legendary Bulls", "Paras Shah & Sagar Sugandhi"], ["Anantam Lions", "Aditya Kuckian & Vishal Dikshit"], ["Lightning Tigers", "Amol Shiketode & Satish Patil"], ["Anantam Super Spiders", "Surendra Shilotri, Amol Gharat , Sarang Kulkarni"], ["Anantam Wolf", "Haresh Patil & Rahul Deshmukh"], ["Knight Panthers", "Prasad Kulkarni & Kiran Solanki"]], "players": [["Sachin ubhare", "Marquee"], ["Prasad Salunke", "Marquee"], ["Rohan Dighe", "Marquee"], ["Nilesh Ramchandra Shinde", "Marquee"], ["Manoj Sontakke", "Marquee"], ["Mahesh V Mhatre", "Marquee"], ["Niraj Pawar (Ninjaa)", "Marquee"], ["Manish ( MAK)", "Marquee"], ["Mahesh Buchake", "Marquee"], ["Ameya Lohogaonkar", "Marquee"], ["Ashwin Billava", "Marquee"], ["Bhausaheb Raghunath Mechkar", "Marquee"], ["Suhas Khatate", "Marquee"], ["Prathamesh Halbe", "Marquee"], ["Pravin Gade", "Marquee"], ["Sushil Jaiswal", "Marquee"], ["Shailesh Vichare", "Open"], ["Amit Vaidya", "Open"], ["Jay Meisheri", "Open"], ["Rakesh Shirshat", "Open"], ["Sameer Lad", "Open"], ["Sumit Belel", "Open"], ["Prasad Kulkarni", "Open"], ["Satish Patil", "Open"], ["Hemant", "Open"], ["Sweekar Arkade", "Open"], ["Sachin Kalnath", "Open"], ["Nilesh Shelar", "Open"], ["Hemanshu", "Open"], ["Anup Gaykar", "Open"]]}};
 const isAdminUrl = new URLSearchParams(location.search).has('admin');
 
 let S = {};            // whole auction state
@@ -459,7 +461,7 @@ function renderAdmin() {
 
   // Setup
   const su = E('details', 'setup'); su.appendChild(E('summary', '', 'Setup · teams, players, purse rules (' + CATS.find(c => c[0] === cat)[1] + ')'));
-  if (setupOpen) su.open = true;
+  if (setupOpen || (!teams.length && !playersOf(cat).length)) su.open = true;
   su.ontoggle = () => { setupOpen = su.open; };
 
   // rules
@@ -473,11 +475,15 @@ function renderAdmin() {
 
   // teams
   su.appendChild(E('h3', 'sec', 'Teams'));
-  const ta = E('div', 'row');
-  const tn = E('div', 'fld'); tn.appendChild(E('label', '', 'Team name')); const tni = E('input'); tn.appendChild(tni);
-  const to = E('div', 'fld'); to.appendChild(E('label', '', 'Owner (optional)')); const toi = E('input'); to.appendChild(toi);
-  const tb = E('button', 'btn go', 'Add team'); tb.onclick = () => { if (!tni.value.trim()) return; api.update({ ['teams/' + uid()]: { cat, name: tni.value.trim(), owner: toi.value.trim() || null } }); };
-  ta.append(tn, to, tb); su.appendChild(ta);
+  su.appendChild(E('div', 'sub', 'One team per line. Add the owner after a | if you like, e.g. "Dark Horse | Rohit".'));
+  const tta = E('textarea'); tta.placeholder = 'Team name | Owner'; tta.style.minHeight = '70px'; su.appendChild(tta);
+  const tb = E('button', 'btn go', 'Add teams'); tb.style.margin = '8px 0';
+  tb.onclick = () => {
+    const have = new Set(teams.map(t => t.name.toLowerCase())); const up = {}; let n = 0;
+    tta.value.split('\n').forEach(line => { const [nm, ...ow] = line.split('|'); const name = (nm || '').trim(); if (!name || have.has(name.toLowerCase())) return; have.add(name.toLowerCase()); up['teams/' + uid() + n] = { cat, name, owner: ow.join('|').trim() || null }; n++; });
+    if (n) api.update(up); tta.value = '';
+  };
+  su.appendChild(tb);
   const tl = E('ul', 'list');
   teams.forEach(t => { const li = E('li'); li.appendChild(E('span', '', t.name + (t.owner ? ' · ' + t.owner : '') + ' · ' + t.squad.length + ' players'));
     const del = E('button', 'btn sm del', 'Remove'); del.disabled = t.squad.length > 0; del.title = t.squad.length ? 'Undo this team\'s sales first' : '';
@@ -503,6 +509,19 @@ function renderAdmin() {
   pool.forEach(p => { const li = E('li'); li.appendChild(E('span', '', p.name + (p.role ? ' · ' + p.role : '')));
     const del = E('button', 'btn sm del', 'Remove'); del.onclick = () => api.update({ ['players/' + p.id]: null }); li.appendChild(del); pl.appendChild(li); });
   su.appendChild(pl);
+  const tools = E('div', 'row'); tools.style.marginTop = '14px';
+  const allPs = playersOf(cat);
+  if (!teams.length && !allPs.length && SAMPLE[cat]) {
+    const sb = E('button', 'btn', 'Load Season 5 sample (for testing)');
+    sb.onclick = () => { const up = {}; SAMPLE[cat].teams.forEach(([name, owner], i) => { up['teams/' + uid() + 't' + i] = { cat, name, owner: owner || null }; }); SAMPLE[cat].players.forEach(([name, role], i) => { up['players/' + uid() + 'p' + i] = { cat, name, role, status: 'pool' }; }); api.update(up); };
+    tools.appendChild(sb);
+  }
+  if (teams.length || allPs.length) {
+    const cb = E('button', 'btn del', 'Clear everything in ' + CATS.find(c => c[0] === cat)[1]);
+    cb.onclick = () => { const t = prompt('This deletes all teams, players and sales in ' + CATS.find(c => c[0] === cat)[1] + '. Type CLEAR to confirm.'); if (t !== 'CLEAR') return; const up = {}; teams.forEach(x => up['teams/' + x.id] = null); allPs.forEach(x => up['players/' + x.id] = null); up['current/' + cat] = null; api.update(up); };
+    tools.appendChild(cb);
+  }
+  su.appendChild(tools);
   a.appendChild(su);
 }
 
