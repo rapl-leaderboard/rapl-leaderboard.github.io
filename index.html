@@ -2271,8 +2271,8 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
   det.parentNode.insertBefore(box, det.nextSibling);
 
   var entry = E('a', 'arch-entry live-entry');
-  entry.href = '#live';
-  entry.innerHTML = '<div><div class="arch-kicker"><span class="live-dot"></span>Auction Day · Live</div><div class="arch-entry-title">Every bid, every purse, as it happens.</div><div class="arch-entry-sub">' + LIVEAUC.title + ' · Men\'s Open, Women\'s Open &amp; Legends 40+</div></div><span class="arch-entry-go">Open live board &rsaquo;</span>';
+  entry.href = '/auction/';
+  entry.innerHTML = '<div><div class="arch-kicker"><span class="live-dot"></span>Auction Day · Live</div><div class="arch-entry-title">Live auction: every bid, every purse, as it happens.</div><div class="arch-entry-sub">' + LIVEAUC.title + ' · Men\'s Open, Women\'s Open &amp; Legends 40+</div></div><span class="arch-entry-go">Open live board &rsaquo;</span>';
   var firstEntry = document.querySelector('.arch-entry');
   if (firstEntry) firstEntry.parentNode.insertBefore(entry, firstEntry);
 
@@ -2496,6 +2496,7 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
     var hs = location.hash;
     var on = /^#live(\/|$)/.test(hs);
     if (!on) { if (!box.hidden) { box.hidden = true; if (timer) { clearInterval(timer); timer = null; } } return; }
+    { var cc = hs.split('/')[1]; location.replace('/auction/' + (cc && cc !== 'demo' ? '#' + cc : (/\/women/.test(location.pathname) ? '#women' : ''))); return; }
     var c = hs.split('/')[1];
     if (c && CATS.some(function(x) { return x[0] === c; })) ST.cat = c;
     home.hidden = true; det.hidden = true;
