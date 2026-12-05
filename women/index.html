@@ -2275,7 +2275,7 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
   var timer = null;
 
   // ---- Demo mode (?demo=1): sample auction that plays out live ----
-  var DEMO = /[?&]demo=1/.test(location.search) ? buildDemo() : null;
+  var DEMO = null;
   function buildDemo() {
     var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
     var A = (typeof AUCTION !== 'undefined' && AUCTION.s) || {};
@@ -2393,7 +2393,6 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
       var w = E('div', 'live-wait');
       w.appendChild(E('div', 'live-wait-t', ST.err === 'net' ? 'Reconnecting to the auction table…' : 'The live board opens on auction day'));
       w.appendChild(E('div', 'live-wait-s', ST.err === 'net' ? 'Could not reach the auction sheet. Retrying automatically.' : LIVEAUC.date + ' · Teams, purses and every sold player will appear here live.'));
-      if (ST.err !== 'net') { var dl = E('a', 'live-demo-link', 'See a demo of the live board ›'); dl.href = location.pathname + '?demo=1#live'; w.appendChild(dl); }
       box.appendChild(w);
       return;
     }
