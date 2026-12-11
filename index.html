@@ -2731,5 +2731,23 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
   rRoute();
 })();
 </script>
+<script>
+// ===== Scorecard back button returns to the page you came from =====
+(function BACKFIX_INIT() {
+  var ret = '';
+  function isMatch(h) { return /^#archive\/[^\/]+\/[^\/]+/.test(h); }
+  function fix() {
+    if (!ret || !isMatch(location.hash)) return;
+    var a = document.querySelector('#archive .arch-back');
+    if (a) { a.setAttribute('href', ret); a.textContent = ret.indexOf('#teamrecords') === 0 || ret.indexOf('#partnerships') === 0 || ret === '#records' ? '‹ Back to records' : '‹ Back'; }
+  }
+  window.addEventListener('hashchange', function(e) {
+    var oldH = '#' + (String(e.oldURL).split('#')[1] || '');
+    if (isMatch(location.hash)) { if (!isMatch(oldH) && oldH !== '#archive' && oldH.indexOf('#archive/') !== 0) ret = oldH; }
+    else ret = '';
+    setTimeout(fix, 0); setTimeout(fix, 150);
+  });
+})();
+</script>
 </body>
 </html><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b0ed921be1269a9b794b153" data-netlify-site-id="dc402caf-0294-4d5b-82c6-afa2c1dca84d" data-agent-runner-id="6b0ed65fa287017f5b526970"></script>
