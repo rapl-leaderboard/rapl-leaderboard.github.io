@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RA CricHub – Live Auction</title>
+<title>KridaGo – Live Auction</title>
 <meta name="description" content="RAPL live player auction: teams, purses, squads and every sale as it happens.">
 <style>
   :root { --bg:#070d0b; --surface:#0f1a16; --surface2:#13221c; --border:rgba(255,255,255,0.09); --fg:#eef7f2; --muted:#9fb3aa; --subtle:#6f847b; --acc:#34c98a; --gold:#fbbf24; --red:#f87171; }
@@ -126,7 +126,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="/"><div class="badge">RA</div><h1>RA Cric<span>Hub</span></h1></a>
+    <a class="brand" href="/" title="KridaGo"><img src="kridago-logo.png" alt="KridaGo" style="height:52px;width:auto;display:block;border-radius:10px"></a>
     <div class="top-r" id="topr"></div>
   </header>
   <div class="kicker"><span class="dot" id="livedot"></span><span id="livetxt">AUCTION · LIVE</span></div>
@@ -232,7 +232,7 @@ function teamState(c) {
 function render() {
   $('title').textContent = (S.meta && S.meta.title) || 'RAPL 2027 · Season 6 Auction';
   renderTop(); renderTabs(); renderAdmin(); renderView();
-  const ft = $('foot'); ft.innerHTML = ''; ft.appendChild(document.createTextNode(api && api.test ? 'Test mode – data stays in this browser only. ' : 'RA CricHub · Live auction · ')); if (!user) { const al = E('a', '', 'Admin login'); al.href = '#'; al.onclick = ev => { ev.preventDefault(); showLogin(); }; ft.appendChild(al); }
+  const ft = $('foot'); ft.innerHTML = ''; ft.appendChild(document.createTextNode(api && api.test ? 'Test mode – data stays in this browser only. ' : 'KridaGo · Live auction · ')); if (!user) { const al = E('a', '', 'Admin login'); al.href = '#'; al.onclick = ev => { ev.preventDefault(); showLogin(); }; ft.appendChild(al); }
   if (api && api.test && !$('notes').childElementCount) note('test', 'Test mode: the database is not connected yet, so entries are saved only in this browser and nobody else can see them.');
 }
 
