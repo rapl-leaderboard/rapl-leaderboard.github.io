@@ -2507,5 +2507,138 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
   route();
 })();
 </script>
+<script>
+// ===== Team Records: highest successful chases / lowest totals defended =====
+(function TEAMREC_INIT() {
+  if (typeof ARCH === 'undefined') return;
+  var home = document.getElementById('home');
+  var det = document.getElementById('detail');
+  var arch = document.getElementById('archive');
+  var ORDER = Object.keys(ARCH);
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function E(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function dfmt(d) { if (!d) return ''; var p = d.split('-'); return (+p[2]) + ' ' + MON[+p[1] - 1] + ' ' + p[0]; }
+  function tname(t) { return (typeof TNAME !== 'undefined' && TNAME[t]) || t; }
+  function runs(s) { var m = /^(\d+)/.exec(s || ''); return m ? +m[1] : null; }
+  var R = { chase: [], defend: [] };
+  ORDER.forEach(function(tid) {
+    (ARCH[tid] || []).forEach(function(m) {
+      var res = (m.res || '').toLowerCase();
+      if (!m.inns || m.inns.length < 2) return;
+      if (/tie|super|abandon|no result|dls|d\/l|walkover|conceded|forfeit/.test(res)) return;
+      var a = m.inns[0], b = m.inns[1], A = runs(a.s), B = runs(b.s);
+      if (A == null || B == null) return;
+      var base = { tid: tid, mid: m.id, d: m.d, rd: m.rd, ov: m.ov };
+      if (/won by \d+ wicket/.test(res) && B > A && res.indexOf(b.t.toLowerCase()) === 0) {
+        var wk = (/won by (\d+) wicket/.exec(res) || [])[1];
+        R.chase.push(Object.assign({ v: B, team: b.t, s: b.s, o: b.o, opp: a.t, os: a.s, how: 'won by ' + wk + ' wkt' + (wk === '1' ? '' : 's') }, base));
+      } else if (/won by \d+ run/.test(res) && A > B && res.indexOf(a.t.toLowerCase()) === 0) {
+        R.defend.push(Object.assign({ v: A, team: a.t, s: a.s, o: a.o, opp: b.t, os: b.s, how: 'won by ' + (A - B) + ' run' + (A - B === 1 ? '' : 's') }, base));
+      }
+    });
+  });
+  R.chase.sort(function(x, y) { return y.v - x.v || (x.d < y.d ? -1 : 1); });
+  R.defend.sort(function(x, y) { return x.v - y.v || (x.d < y.d ? -1 : 1); });
+  var box = E('div', 'arch pship teamrec');
+  box.id = 'teamrec';
+  box.hidden = true;
+  (arch || det).parentNode.insertBefore(box, (arch || det).nextSibling);
+  var top = R.chase[0], low = R.defend[0];
+  var entry = E('a', 'arch-entry');
+  entry.href = '#teamrecords';
+  entry.innerHTML = '<div><div class="arch-kicker">Team Records</div><div class="arch-entry-title">Highest successful chases &amp; lowest totals defended.</div><div class="arch-entry-sub">' +
+    (top ? 'Best chase: ' + top.v + ' by ' + top.team : '') + (low ? ' · Lowest defended: ' + low.v + ' by ' + low.team : '') + '</div></div><span class="arch-entry-go">View records &rsaquo;</span>';
+  var entries = document.querySelectorAll('.arch-entry');
+  var last = entries.length ? entries[entries.length - 1] : null;
+  var menuEl = document.getElementById('menu');
+  if (last) last.parentNode.insertBefore(entry, last.nextSibling);
+  else menuEl.parentNode.insertBefore(entry, menuEl);
+  var S = { k: 'chase', t: 'All', n: 25 };
+  var TXT = {
+    chase: ['Highest successful chases', 'Biggest totals made batting second by a team that went on to win (won by wickets).'],
+    defend: ['Lowest totals defended', 'Smallest first-innings totals that were enough to win (won by runs).']
+  };
+  function render() {
+    box.replaceChildren();
+    var h = E('div', 'arch-head');
+    var back = E('a', 'arch-back', '‹ Back'); back.href = '#';
+    h.appendChild(back);
+    h.appendChild(E('div', 'arch-kicker', 'TEAM RECORDS'));
+    h.appendChild(E('h2', 'arch-title', TXT[S.k][0]));
+    h.appendChild(E('p', 'arch-sub', TXT[S.k][1] + ' Tied matches, super overs and no-results are not included. Ov = overs per side for that match.'));
+    box.appendChild(h);
+    var tabs = E('div', 'pship-tabs');
+    [['chase', 'Highest chases'], ['defend', 'Lowest defended']].forEach(function(x) {
+      var tb = E('a', 'pship-tab' + (S.k === x[0] ? ' on' : ''), x[1]);
+      tb.href = '#teamrecords/' + x[0];
+      tabs.appendChild(tb);
+    });
+    box.appendChild(tabs);
+    var sw = E('div', 'select-wrap pship-sel');
+    var sel = E('select');
+    var o0 = E('option', '', 'All Tournaments'); o0.value = 'All'; sel.appendChild(o0);
+    ORDER.forEach(function(t) { var o = E('option', '', tname(t)); o.value = t; sel.appendChild(o); });
+    sel.value = S.t;
+    sel.onchange = function() { S.t = sel.value; S.n = 25; render(); };
+    sw.appendChild(sel);
+    box.appendChild(sw);
+    var list = R[S.k].filter(function(p) { return S.t === 'All' || p.tid === S.t; });
+    var card = E('div', 'table-card');
+    var sc = E('div', 'table-scroll');
+    var tbl = E('table', 'arch-table pship-table');
+    var hr = E('tr');
+    ['#', 'Score', 'Ov', 'Team', 'Opponent', 'Match'].forEach(function(x, i) { hr.appendChild(E('th', i >= 3 ? 'l' : '', x)); });
+    var th = E('thead'); th.appendChild(hr); tbl.appendChild(th);
+    var body = E('tbody');
+    list.slice(0, S.n).forEach(function(p, i) {
+      var tr = E('tr', 'pship-row');
+      tr.onclick = function() { location.hash = 'archive/' + p.tid + '/' + p.mid; };
+      var rk = E('td', '');
+      rk.appendChild(E('span', 'rk-pill' + (i < 3 ? ' rk-' + (i + 1) : ''), String(i + 1)));
+      tr.appendChild(rk);
+      var sc2 = E('td', '');
+      sc2.appendChild(E('div', 'pship-runs', p.s));
+      sc2.appendChild(E('div', 'arch-how', '(' + p.o + ' ov)'));
+      tr.appendChild(sc2);
+      tr.appendChild(E('td', '', p.ov || ''));
+      var tc = E('td', 'l');
+      tc.appendChild(E('div', 'arch-pname', p.team));
+      tc.appendChild(E('div', 'arch-how', p.how));
+      tr.appendChild(tc);
+      var oc = E('td', 'l');
+      oc.appendChild(E('div', 'pship-vs', 'v ' + p.opp));
+      oc.appendChild(E('div', 'arch-how', (S.k === 'chase' ? 'set ' : 'made ') + p.os));
+      tr.appendChild(oc);
+      var mc = E('td', 'l');
+      mc.appendChild(E('div', '', tname(p.tid)));
+      mc.appendChild(E('div', 'arch-how', dfmt(p.d) + (p.rd ? ' · ' + p.rd : '')));
+      tr.appendChild(mc);
+      body.appendChild(tr);
+    });
+    if (!list.length) { var er = E('tr'); var ec = E('td', 'l', 'No matches for this tournament.'); ec.colSpan = 6; er.appendChild(ec); body.appendChild(er); }
+    tbl.appendChild(body); sc.appendChild(tbl); card.appendChild(sc); box.appendChild(card);
+    if (list.length > S.n) {
+      var mb = E('button', 'load-more', 'Show more (' + (list.length - S.n) + ' remaining)');
+      mb.onclick = function() { S.n += 25; render(); };
+      box.appendChild(mb);
+    }
+    box.appendChild(E('p', 'arch-note', 'Tap a row to open that match’s scorecard.'));
+  }
+  function tRoute() {
+    var h = location.hash.slice(1);
+    if (h.indexOf('teamrecords') !== 0) { box.hidden = true; return; }
+    home.hidden = true; det.hidden = true; if (arch) arch.hidden = true;
+    var ps = document.getElementById('pship'); if (ps) ps.hidden = true;
+    box.hidden = false;
+    var k = h.split('/')[1] === 'defend' ? 'defend' : 'chase';
+    if (k !== S.k) S.n = 25;
+    S.k = k;
+    render();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', tRoute);
+  tRoute();
+})();
+</script>
 </body>
 </html><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b0ed921be1269a9b794b153" data-netlify-site-id="dc402caf-0294-4d5b-82c6-afa2c1dca84d" data-agent-runner-id="6b0ed65fa287017f5b526970"></script>
