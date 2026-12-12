@@ -2764,7 +2764,10 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
       ['28854810', 'lavender-eagles-vs-bonica-trojans', 'Lavender Eagles', 'Bonica Trojans'],
       ['28854831', 'united-cornelians-vs-rosemary-fighters', 'United Cornelians', 'Rosemary Fighters'],
       ['28854854', 'aster-striker-anantam-vs-bluebell-strikers', 'Aster Striker Anantam', 'Bluebell Strikers'],
-      ['28855032', 'primrose-elites-vs-cress-mavalas', 'Primrose Elites', 'Cress Mavalas']
+      ['28855032', 'primrose-elites-vs-cress-mavalas', 'Primrose Elites', 'Cress Mavalas'],
+      ['28867067', 'begonia-beamers-vs-marigold-marvels', 'Begonia Beamers', 'Marigold Marvels'],
+      ['28870457', 'aspen-warriors-vs-zinnia-yoddhas', 'Aspen Warriors', 'Zinnia Yoddhas'],
+      ['28870515', 'gloria-greyhounds-vs-alpine-titans', 'Gloria Greyhounds', 'Alpine Titans']
     ]
   };
   if (new Date() > new Date(T.until + 'T23:59:59+05:30')) return;
@@ -2777,20 +2780,21 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
     '.lt-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}' +
     '.lt-m{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--border-strong);text-decoration:none;color:inherit}' +
     '.lt-m:hover{border-color:var(--acc)}.lt-n{font-weight:700;font-size:14px;line-height:1.35}.lt-n small{display:block;font-weight:500;color:var(--fg-muted);font-size:12px}' +
-    '.lt-go{font-size:13px;font-weight:800;color:var(--acc);white-space:nowrap}' +
+    '.lt-r{color:var(--acc)!important;font-weight:700!important;margin-top:2px}.lt-go{font-size:13px;font-weight:800;color:var(--acc);white-space:nowrap}' +
     '.lt-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.lt-b a{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--border-strong);color:inherit;text-decoration:none}.lt-b a:hover{border-color:var(--acc)}';
   document.head.appendChild(st);
   var box = document.createElement('section'); box.className = 'lt';
   var h = '<div class="lt-k"><span class="lt-dot"></span>Live today</div><div class="lt-t">' + T.name + '</div>' +
-    '<div class="lt-s">8 league matches · 4 overs a side · Adavali, Dombivli. Tap a match for the ball-by-ball live score.</div><div class="lt-g">';
+    '<div class="lt-s">' + T.m.length + ' league matches so far · 4 overs a side · Adavali, Dombivli. Finished matches open the KridaGo scorecard; live ones open CricHeroes.</div><div class="lt-g">';
   T.m.forEach(function(x, i) {
-    h += '<a class="lt-m" target="_blank" rel="noopener noreferrer" href="https://cricheroes.com/scorecard/' + x[0] + '/anantam-overarm-trophy-2026/' + x[1] + '/live">' +
+    h += '<a class="lt-m" data-id="' + x[0] + '" target="_blank" rel="noopener noreferrer" href="https://cricheroes.com/scorecard/' + x[0] + '/anantam-overarm-trophy-2026/' + x[1] + '/live">' +
       '<span class="lt-n">' + x[2] + ' <small>vs ' + x[3] + '</small></span><span class="lt-go">Live score ›</span></a>';
   });
   h += '</div><div class="lt-b"><a target="_blank" rel="noopener noreferrer" href="' + T.base + '/matches/live-matches">● All live matches</a>' +
     '<a target="_blank" rel="noopener noreferrer" href="' + T.base + '/points-table">Points table</a>' +
     '<a target="_blank" rel="noopener noreferrer" href="' + T.base + '/leaderboard">Leaderboard</a></div>';
   box.innerHTML = h;
+  fetch('/overarm/data.json?v=' + Date.now(), {cache:'no-store'}).then(function(r){return r.json();}).then(function(d){var R={};(d.arch['2313147']||[]).forEach(function(m){R[m.id]=m.res;});var g=box.querySelector('.lt-g');var done=[];[].slice.call(g.children).forEach(function(a){var id=a.getAttribute('data-id');if(!R[id])return;a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('href','/overarm/#m/2313147/'+id);a.querySelector('.lt-go').textContent='Scorecard ›';var s=document.createElement('small');s.className='lt-r';s.textContent=R[id];a.querySelector('.lt-n').appendChild(s);done.push(a);});done.forEach(function(a){g.appendChild(a);});}).catch(function(){});
   var first = home.querySelector('.cricket-hero') || home.querySelector('.arch-entry');
   if (first) first.parentNode.insertBefore(box, first); else home.insertBefore(box, home.firstChild);
 })();
