@@ -18,6 +18,7 @@ a{color:inherit}
 .topbar p{margin:0;color:var(--fg-muted);font-size:13px}
 .gswitch{display:flex;gap:8px;justify-content:center;margin:16px 0 6px;flex-wrap:wrap}
 .gswitch a{padding:8px 18px;border-radius:999px;border:1px solid var(--border-strong);text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em}
+.gswitch.sub2{margin-top:0}.gswitch.sub2 a{padding:6px 14px;font-size:12px}.gswitch.sub2 a.on{background:var(--or);border-color:var(--or);color:#1a0d00}
 .gswitch a.on{background:var(--acc);color:#04130c;border-color:var(--acc)}
 .hero{margin:18px 0;padding:26px;border-radius:20px;background:linear-gradient(135deg,#0f1d18,#13261f 60%,#1b2a17);border:1px solid var(--border-strong)}
 .kick{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
@@ -66,6 +67,11 @@ tr:last-child td{border-bottom:0}
 .tcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer}
 .tcard:hover{border-color:var(--acc)}
 .tcard b{display:block;font-size:15px}
+/* menu */.sech{font-size:20px;font-weight:900;margin:22px 0 10px}.sech small,.mt2 small{font-size:11px;color:var(--fg-muted);font-weight:700;letter-spacing:.06em}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mitem{display:grid;grid-template-columns:1fr auto;gap:4px 10px;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 15px}
+.mitem:hover{border-color:var(--acc)}.mt2{grid-column:1/3;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.ml{display:block}.mv{font-size:22px;font-weight:900;align-self:center}
 footer{margin-top:40px;color:var(--fg-muted);font-size:12px;text-align:center}
 @media(max-width:600px){.hero h1{font-size:30px}select{min-width:0;width:100%}.grid{grid-template-columns:1fr}}
 </style>
@@ -73,9 +79,10 @@ footer{margin-top:40px;color:var(--fg-muted);font-size:12px;text-align:center}
 <body>
 <div class="wrap">
   <header class="topbar"><a href="/"><img src="/auction/kridago-logo.png" alt="KridaGo"></a><p>Stats. Scores. Stories. One home for RA cricket.</p></header>
-  <nav class="gswitch"><a href="/">MEN</a><a href="/women/">WOMEN</a><a class="on" href="/overarm/">OVERARM</a></nav>
+  <nav class="gswitch"><a class="on" href="/">MEN</a><a href="/women/">WOMEN</a></nav>
+  <nav class="gswitch sub2"><a href="/">CIRCLE / 360</a><a class="on" href="/overarm/">OVERARM</a></nav>
   <section class="hero">
-    <div class="kick">RA Overarm Cricket</div>
+    <div class="kick">Men · Overarm cricket</div>
     <h1>Overarm. <span>Full pace.</span></h1>
     <p id="heroSub">Every overarm match, scorecard and record from Regency Anantam.</p>
   </section>
@@ -127,8 +134,8 @@ function compute(){
         tot.six+=b[5];tot.four+=b[4];
         var no=/^(not out|retired)/i.test(b[1])||!b[1]; if(no)o.no=(o.no||0)+1;
         if(o.hs==null||b[2]>o.hs||(b[2]===o.hs&&no)){o.hs=b[2];o.hsno=no;o.hsm=m.id;o.hst=m._t;o.hsb=b[3];}
-        if(b[2]>=30)o.t=(o.t||0)+1;});
-      i.bowl.forEach(function(b,k){var p=i.wp[k],o=g(A.bowl,p);o.inn=(o.inn||0)+1;o.balls=(o.balls||0)+b[7];o.runs=(o.runs||0)+b[3];o.w=(o.w||0)+b[4];o.dots=(o.dots||0)+b[6];
+        if(b[2]>=50)o.f=(o.f||0)+1; else if(b[2]>=30)o.t=(o.t||0)+1;});
+      i.bowl.forEach(function(b,k){var p=i.wp[k],o=g(A.bowl,p);o.inn=(o.inn||0)+1;o.balls=(o.balls||0)+b[7];o.runs=(o.runs||0)+b[3];o.w=(o.w||0)+b[4];o.dots=(o.dots||0)+b[6];if(b[4]>=3)o.hl=(o.hl||0)+1;
         if(o.bw==null||b[4]>o.bw||(b[4]===o.bw&&b[3]<o.br)){o.bw=b[4];o.br=b[3];o.bm=m.id;o.bt=m._t;}});
       var fieldSide=(m.a[0]===i.t?m.b[0]:m.a[0]), roster={};
       inns.forEach(function(j){if(j.t===fieldSide){j.bat.forEach(function(b,k){roster[key(b[0])]=j.bp[k];});j.dnb.forEach(function(b,k){roster[key(b)]=j.dp[k];});}});
@@ -146,39 +153,82 @@ function compute(){
   return {P:P,A:A,tot:tot,ms:ms};
 }
 function list(obj,fn,filter,sort){return Object.keys(obj).map(function(p){return fn(p,obj[p]);}).filter(filter||function(){return true;}).sort(sort);}
-function statCard(title,hint,cols,rows,id){
-  var n=S['n_'+id]||8;
-  var h='<div class="card"><h3>'+esc(title)+(hint?' <small>'+esc(hint)+'</small>':'')+'</h3><table><thead><tr><th class="l">#</th><th class="l">Player</th>';
-  cols.forEach(function(c){h+='<th>'+c+'</th>';}); h+='</tr></thead><tbody>';
-  if(!rows.length)h+='<tr><td class="l" colspan="'+(cols.length+2)+'">No data yet</td></tr>';
-  rows.slice(0,n).forEach(function(r,i){
-    h+='<tr><td class="l"><span class="rk'+(i<3?' rk'+(i+1):'')+'">'+(i+1)+'</span></td><td class="l"><span class="nm">'+esc(r.name)+'</span><span class="sub">'+esc(r.sub||'')+'</span></td>';
-    r.v.forEach(function(v,k){h+='<td'+(k===0?' class="big"':'')+'>'+v+'</td>';});h+='</tr>';});
-  h+='</tbody></table>';
-  if(rows.length>n)h+='<button class="more" data-more="'+id+'">Show more ('+(rows.length-n)+')</button>';
-  return h+'</div>';
+function catalog(){
+  var C=compute(),P=C.P,A=C.A;
+  function mrow(p){return {p:p,name:P[p],m:A.app[p]||0};}
+  var bat=Object.keys(A.bat).map(function(p){var o=A.bat[p],r=mrow(p),out=o.inn-(o.no||0);r.o=o;r.avg=out?o.runs/out:null;r.sr=o.balls?o.runs*100/o.balls:0;return r;});
+  var bowl=Object.keys(A.bowl).map(function(p){var o=A.bowl[p],r=mrow(p);r.o=o;r.eco=o.balls?o.runs*6/o.balls:99;r.bsr=o.w?o.balls/o.w:null;r.bavg=o.w?o.runs/o.w:null;return r;});
+  var fld=Object.keys(A.fld).map(function(p){var o=A.fld[p],r=mrow(p);r.c=o.c||0;r.ro=o.ro||0;r.st=o.st||0;r.d=r.c+r.ro+r.st;return r;});
+  // KridaGo points
+  var pts={};function g(p){return pts[p]||(pts[p]={p:p,name:P[p],m:A.app[p]||0,bat:0,bowl:0,fld:0,pom:0});}
+  bat.forEach(function(r){var o=r.o;g(r.p).bat=o.runs+(o.f4||0)+2*(o.s6||0)+10*(o.t||0)+20*(o.f||0);});
+  bowl.forEach(function(r){var o=r.o;g(r.p).bowl=25*o.w+(o.dots||0)+10*(o.hl||0);});
+  fld.forEach(function(r){g(r.p).fld=10*r.d;});
+  Object.keys(A.mom).forEach(function(p){g(p).pom=A.mom[p].n;});
+  var pl=Object.keys(pts).map(function(k){var x=pts[k];x.ar=(x.bat>=40&&x.bowl>=40)?x.bat+x.bowl:0;x.mvp=x.bat+x.bowl+x.fld+15*x.pom;return x;});
+  function S(arr,f,s){return arr.filter(f).sort(s);}
+  var r2f=function(x){return x==null?'–':r2(x);};
+  return [
+   {sec:'Batting Records',items:[
+    {id:'runs',t:'Most Runs',cols:['Runs','Inn','Avg','SR','HS'],rows:S(bat,function(r){return r.o.runs>0;},function(a,b){return b.o.runs-a.o.runs||b.sr-a.sr;}),v:function(r){return [r.o.runs,r.o.inn,r2f(r.avg),r2(r.sr),r.o.hs+(r.o.hsno?'*':'')];}},
+    {id:'hs',t:'Highest Scores',cols:['Score','Balls','Tournament'],rows:S(bat,function(r){return r.o.hs>0;},function(a,b){return b.o.hs-a.o.hs||a.o.hsb-b.o.hsb;}),v:function(r){return [r.o.hs+(r.o.hsno?'*':''),r.o.hsb,'<a href="#m/'+r.o.hst+'/'+r.o.hsm+'">'+esc(tname(r.o.hst))+'</a>'];}},
+    {id:'avg',t:'Best Batting Average',hint:'min 5 innings',cols:['Avg','Runs','Inn','NO'],rows:S(bat,function(r){return r.o.inn>=5&&r.avg!=null;},function(a,b){return b.avg-a.avg;}),v:function(r){return [r2(r.avg),r.o.runs,r.o.inn,r.o.no||0];}},
+    {id:'sr',t:'Best Strike Rate',hint:'min 30 balls',cols:['SR','Runs','Balls'],rows:S(bat,function(r){return r.o.balls>=30;},function(a,b){return b.sr-a.sr;}),v:function(r){return [r2(r.sr),r.o.runs,r.o.balls];}},
+    {id:'f4',t:'Most Fours',cols:['4s','Runs','Inn'],rows:S(bat,function(r){return r.o.f4>0;},function(a,b){return b.o.f4-a.o.f4||b.o.runs-a.o.runs;}),v:function(r){return [r.o.f4,r.o.runs,r.o.inn];}},
+    {id:'s6',t:'Most Sixes',cols:['6s','Runs','Inn'],rows:S(bat,function(r){return r.o.s6>0;},function(a,b){return b.o.s6-a.o.s6||b.o.runs-a.o.runs;}),v:function(r){return [r.o.s6,r.o.runs,r.o.inn];}},
+    {id:'f50',t:'Most Fifties',cols:['50s','Runs','HS'],rows:S(bat,function(r){return r.o.f>0;},function(a,b){return b.o.f-a.o.f||b.o.runs-a.o.runs;}),v:function(r){return [r.o.f,r.o.runs,r.o.hs+(r.o.hsno?'*':'')];}},
+    {id:'t30',t:'Most 30s',hint:'30–49',cols:['30s','Runs','Inn'],rows:S(bat,function(r){return r.o.t>0;},function(a,b){return b.o.t-a.o.t||b.o.runs-a.o.runs;}),v:function(r){return [r.o.t,r.o.runs,r.o.inn];}}
+   ]},
+   {sec:'Bowling Records',items:[
+    {id:'wk',t:'Most Wickets',cols:['Wkts','Overs','Econ','Best'],rows:S(bowl,function(r){return r.o.w>0;},function(a,b){return b.o.w-a.o.w||a.eco-b.eco;}),v:function(r){return [r.o.w,ov(r.o.balls),r2(r.eco),r.o.bw+'/'+r.o.br];}},
+    {id:'bavg',t:'Best Bowling Average',hint:'min 5 wickets',cols:['Avg','Wkts','Runs'],rows:S(bowl,function(r){return r.o.w>=5;},function(a,b){return a.bavg-b.bavg;}),v:function(r){return [r2(r.bavg),r.o.w,r.o.runs];}},
+    {id:'bb',t:'Best Match Figures',cols:['Best','Wkts','Tournament'],rows:S(bowl,function(r){return r.o.bw>0;},function(a,b){return b.o.bw-a.o.bw||a.o.br-b.o.br;}),v:function(r){return [r.o.bw+'/'+r.o.br,r.o.w,'<a href="#m/'+r.o.bt+'/'+r.o.bm+'">'+esc(tname(r.o.bt))+'</a>'];}},
+    {id:'eco',t:'Best Economy',hint:'min 5 overs',cols:['Econ','Overs','Wkts'],rows:S(bowl,function(r){return r.o.balls>=30;},function(a,b){return a.eco-b.eco;}),v:function(r){return [r2(r.eco),ov(r.o.balls),r.o.w];}},
+    {id:'bsr',t:'Best Bowling Strike Rate',hint:'min 5 wickets · balls per wicket',cols:['SR','Wkts','Balls'],rows:S(bowl,function(r){return r.o.w>=5;},function(a,b){return a.bsr-b.bsr;}),v:function(r){return [r2(r.bsr),r.o.w,r.o.balls];}},
+    {id:'hl',t:'Most 3-Wicket Hauls',cols:['3W','Wkts','Best'],rows:S(bowl,function(r){return r.o.hl>0;},function(a,b){return b.o.hl-a.o.hl||b.o.w-a.o.w;}),v:function(r){return [r.o.hl,r.o.w,r.o.bw+'/'+r.o.br];}},
+    {id:'dots',t:'Most Dot Balls',cols:['Dots','Overs','Wkts'],rows:S(bowl,function(r){return r.o.dots>0;},function(a,b){return b.o.dots-a.o.dots;}),v:function(r){return [r.o.dots,ov(r.o.balls),r.o.w];}}
+   ]},
+   {sec:'Fielding Records',items:[
+    {id:'dis',t:'Most Dismissals',hint:'catches + run outs + stumpings',cols:['Dis','Ct','RO','St'],rows:S(fld,function(r){return r.d>0;},function(a,b){return b.d-a.d;}),v:function(r){return [r.d,r.c,r.ro,r.st];}},
+    {id:'ct',t:'Most Catches',cols:['Ct','Dis'],rows:S(fld,function(r){return r.c>0;},function(a,b){return b.c-a.c||b.d-a.d;}),v:function(r){return [r.c,r.d];}},
+    {id:'ro',t:'Most Run Outs',cols:['RO','Dis'],rows:S(fld,function(r){return r.ro>0;},function(a,b){return b.ro-a.ro||b.d-a.d;}),v:function(r){return [r.ro,r.d];}},
+    {id:'st',t:'Most Stumpings',cols:['St','Dis'],rows:S(fld,function(r){return r.st>0;},function(a,b){return b.st-a.st;}),v:function(r){return [r.st,r.d];}}
+   ]},
+   {sec:'Player of the Match',items:[
+    {id:'pom',t:'Most Player of the Match Awards',cols:['Awards','Matches'],rows:S(pl,function(r){return r.pom>0;},function(a,b){return b.pom-a.pom||b.mvp-a.mvp;}),v:function(r){return [r.pom,r.m];}}
+   ]},
+   {sec:'MVP Rankings',note:'KridaGo points. Batting: 1 per run, +1 per four, +2 per six, +10 per 30, +20 per 50. Bowling: 25 per wicket, +1 per dot ball, +10 per 3-wicket haul. Fielding: 10 per catch, run out or stumping. MVP adds all three plus 15 per Player of the Match award. All-rounders need at least 40 batting and 40 bowling points.',items:[
+    {id:'rbat',t:'Batting Rankings',cols:['Pts','Runs'],rows:S(pl,function(r){return r.bat>0;},function(a,b){return b.bat-a.bat;}),v:function(r){return [r.bat,(A.bat[r.p]||{}).runs||0];}},
+    {id:'rbowl',t:'Bowling Rankings',cols:['Pts','Wkts'],rows:S(pl,function(r){return r.bowl>0;},function(a,b){return b.bowl-a.bowl;}),v:function(r){return [r.bowl,(A.bowl[r.p]||{}).w||0];}},
+    {id:'rar',t:'All-Rounder Rankings',cols:['Pts','Bat','Bowl'],rows:S(pl,function(r){return r.ar>0;},function(a,b){return b.ar-a.ar;}),v:function(r){return [r.ar,r.bat,r.bowl];}},
+    {id:'mvp',t:'Most Valuable Player',cols:['Pts','Bat','Bowl','Fld','PoM'],rows:S(pl,function(r){return r.mvp>0;},function(a,b){return b.mvp-a.mvp;}),v:function(r){return [r.mvp,r.bat,r.bowl,r.fld,r.pom];}}
+   ]}
+  ];
 }
 function renderStats(){
-  var C=compute(),P=C.P,A=C.A,T=C.tot;
-  var players=Object.keys(A.app).length;
+  var C=compute(),T=C.tot,players=Object.keys(C.A.app).length;
   var h='<div class="kpis">'+[[T.m,'Matches'],[Object.keys(T.teams).length,'Teams'],[players,'Players'],[T.runs.toLocaleString('en-IN'),'Runs'],[T.wk,'Wickets'],[T.six,'Sixes'],[T.four,'Fours']].map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>';}).join('')+'</div>';
-  if(!T.m){view.innerHTML=h+'<div class="empty">No completed matches yet for this tournament. Scores appear here once matches finish.</div>';return;}
-  var sub=function(p){return A.app[p]+' match'+(A.app[p]===1?'':'es');};
-  var bat=function(f,s){return list(A.bat,function(p,o){var avgD=o.inn-(o.no||0);return {p:p,name:P[p],sub:sub(p),o:o,avg:avgD?o.runs/avgD:null,sr:o.balls?o.runs*100/o.balls:0};},f,s);};
-  var bowl=function(f,s){return list(A.bowl,function(p,o){return {p:p,name:P[p],sub:sub(p),o:o,eco:o.balls?o.runs*6/o.balls:99,sr:o.w?o.balls/o.w:999,avg:o.w?o.runs/o.w:999};},f,s);};
-  h+='<div class="grid">';
-  h+=statCard('Most runs','',['Runs','Inn','SR'],bat(null,function(a,b){return b.o.runs-a.o.runs||b.sr-a.sr;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.runs,r.o.inn,r2(r.sr)]};}),'runs');
-  h+=statCard('Highest scores','',['Score','Balls'],bat(null,function(a,b){return b.o.hs-a.o.hs||a.o.hsb-b.o.hsb;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.hs+(r.o.hsno?'*':''),r.o.hsb]};}),'hs');
-  h+=statCard('Best strike rate','min 15 balls',['SR','Runs','Balls'],bat(function(r){return r.o.balls>=15;},function(a,b){return b.sr-a.sr;}).map(function(r){return {name:r.name,sub:r.sub,v:[r2(r.sr),r.o.runs,r.o.balls]};}),'sr');
-  h+=statCard('Most sixes','',['6s','4s','Runs'],bat(function(r){return r.o.s6>0;},function(a,b){return b.o.s6-a.o.s6||b.o.runs-a.o.runs;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.s6,r.o.f4,r.o.runs]};}),'six');
-  h+=statCard('Most wickets','',['Wkts','Overs','Econ'],bowl(function(r){return r.o.w>0;},function(a,b){return b.o.w-a.o.w||a.eco-b.eco;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.w,ov(r.o.balls),r2(r.eco)]};}),'wk');
-  h+=statCard('Best bowling figures','',['Best','Wkts'],bowl(function(r){return r.o.bw>0;},function(a,b){return b.o.bw-a.o.bw||a.o.br-b.o.br;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.bw+'/'+r.o.br,r.o.w]};}),'bb');
-  h+=statCard('Best economy','min 2 overs',['Econ','Overs','Wkts'],bowl(function(r){return r.o.balls>=12;},function(a,b){return a.eco-b.eco;}).map(function(r){return {name:r.name,sub:r.sub,v:[r2(r.eco),ov(r.o.balls),r.o.w]};}),'eco');
-  h+=statCard('Most dot balls','',['Dots','Overs'],bowl(function(r){return r.o.dots>0;},function(a,b){return b.o.dots-a.o.dots;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.dots,ov(r.o.balls)]};}),'dots');
-  h+=statCard('Most catches','',['Ct','RO','St'],list(A.fld,function(p,o){return {name:P[p],sub:sub(p),o:o};},function(r){return r.o.c;},function(a,b){return b.o.c-a.o.c;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.c||0,r.o.ro||0,r.o.st||0]};}),'ct');
-  h+=statCard('Player of the match','',['Awards'],list(A.mom,function(p,o){return {name:P[p],sub:sub(p),n:o.n};},null,function(a,b){return b.n-a.n;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.n]};}),'pom');
-  h+='</div><p class="note">Worked out from every completed scorecard'+(S.t==='All'?' across all overarm tournaments':'')+'. Super-over innings are not counted.</p>';
+  if(!T.m){view.innerHTML=h+'<div class="empty">No completed matches yet for this tournament.</div>';return;}
+  catalog().forEach(function(sec){
+    h+='<h2 class="sech">'+sec.sec+'</h2><div class="mgrid">';
+    sec.items.forEach(function(it){var top=it.rows[0];
+      h+='<a class="mitem" href="#s/'+it.id+'"><span class="mt2">'+it.t+(it.hint?' <small>'+it.hint+'</small>':'')+'</span>'+
+        (top?'<span class="ml"><span class="nm">'+esc(top.name)+'</span><span class="sub">'+top.m+' matches</span></span><span class="mv">'+it.v(top)[0]+'</span>':'<span class="sub">No data yet</span>')+'</a>';});
+    h+='</div>'+(sec.note?'<p class="note">'+sec.note+'</p>':'');
+  });
   view.innerHTML=h;
+}
+function renderStat(id){
+  var it=null;catalog().forEach(function(s){s.items.forEach(function(x){if(x.id===id)it=x;});});
+  if(!it){location.hash='stats';return;}
+  var n=S['n_'+id]||25;
+  var h='<a class="back" href="#stats">‹ All stats</a><h2 class="sech" style="margin-top:4px">'+it.t+(it.hint?' <small>'+it.hint+'</small>':'')+'</h2><div class="card"><table><thead><tr><th class="l">#</th><th class="l">Player</th>';
+  it.cols.forEach(function(c){h+='<th>'+c+'</th>';});h+='</tr></thead><tbody>';
+  if(!it.rows.length)h+='<tr><td class="l" colspan="'+(it.cols.length+2)+'">No data yet</td></tr>';
+  it.rows.slice(0,n).forEach(function(r,i){h+='<tr><td class="l"><span class="rk'+(i<3?' rk'+(i+1):'')+'">'+(i+1)+'</span></td><td class="l"><span class="nm">'+esc(r.name)+'</span><span class="sub">'+r.m+' matches</span></td>';
+    it.v(r).forEach(function(v,k){h+='<td'+(k===0?' class="big"':'')+'>'+v+'</td>';});h+='</tr>';});
+  h+='</tbody></table>'+(it.rows.length>n?'<button class="more" data-more="'+id+'">Show more ('+(it.rows.length-n)+')</button>':'')+'</div>';
+  view.innerHTML=h;window.scrollTo(0,0);
 }
 // ---------- matches ----------
 function scoreLine(m,team){var i=m.inns.filter(function(x){return x.t===team&&x.n<3;})[0];return i?(i.s+' <span class="how">('+i.o+' ov)</span>'):(m.a[0]===team?m.a[1]:m.b[1]);}
@@ -230,7 +280,16 @@ function renderRecords(){
     arr.slice(0,n).forEach(function(r,i){h+='<tr><td class="l"><span class="rk'+(i<3?' rk'+(i+1):'')+'">'+(i+1)+'</span></td><td class="l"><span class="nm">'+esc(r.team)+'</span><span class="sub">v '+esc(r.opp)+' · '+esc(tname(r.m._t))+' · <a href="#m/'+r.m._t+'/'+r.m.id+'">Go to match ›</a></span></td><td class="big">'+big(r)+'</td></tr>';});
     h+='</tbody></table>'+(arr.length>n?'<button class="more" data-more="'+id+'">Show more ('+(arr.length-n)+')</button>':'')+'</div>';return h;}
   var sc=function(r){return esc(r.s)+'<span class="sub">'+esc(r.o)+' ov</span>';};
-  view.innerHTML='<div class="grid">'+card('Highest team totals',R.high,sc,'rh')+card('Lowest team totals',R.low,sc,'rl')+card('Highest successful chases',R.chase,sc,'rc')+card('Lowest totals defended',R.defend,sc,'rd')+card('Biggest wins by runs',R.runs,function(r){return r.v+' runs';},'rr')+card('Biggest wins by wickets',R.wkts,function(r){return r.v+' wkts<span class="sub">'+r.v2+' balls left</span>';},'rw')+'</div><p class="note">Ties and super overs are left out of chases, defended totals and margins.</p>';
+  var PS=[];
+  ms.forEach(function(m){m.inns.forEach(function(inn){if(inn.n>=3)return;
+    var order=inn.bat.map(function(b){return b[0];}),total=runsOf(inn.s)||0,opp=(m.a[0]===inn.t?m.b[0]:m.a[0]);
+    var re=/(\d+)-(\d+) \((.+?), ([\d.]+) ov\)/g,f,prev=0,cr=[0,1],nx=2,w=0;
+    function add(wk,r,un){if(order[cr[0]]===undefined||order[cr[1]]===undefined||r<0)return;PS.push({v:r,un:un,w:wk,team:clean(order[cr[0]])+' & '+clean(order[cr[1]]),opp:opp,bat:inn.t,m:m});}
+    while((f=re.exec(inn.fow||''))){w=+f[2];add(w,+f[1]-prev,false);prev=+f[1];var i=key(order[cr[0]])===key(f[3])?0:1;cr[i]=nx++;}
+    if(total>prev)add(w+1,total-prev,true);});});
+  PS.sort(function(x,y){return y.v-x.v||(y.un?1:0)-(x.un?1:0);});
+  var ord=function(n){return n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');};
+  view.innerHTML='<div class="grid">'+card('Highest partnerships',PS,function(r){return r.v+(r.un?'*':'')+'<span class="sub">'+ord(r.w)+' wkt</span>';},'rp')+card('Highest team totals',R.high,sc,'rh')+card('Lowest team totals',R.low,sc,'rl')+card('Highest successful chases',R.chase,sc,'rc')+card('Lowest totals defended',R.defend,sc,'rd')+card('Biggest wins by runs',R.runs,function(r){return r.v+' runs';},'rr')+card('Biggest wins by wickets',R.wkts,function(r){return r.v+' wkts<span class="sub">'+r.v2+' balls left</span>';},'rw')+'</div><p class="note">Ties and super overs are left out of chases, defended totals and margins.</p>';
 }
 function renderTours(){
   var h='<div class="tlist">';
@@ -241,15 +300,16 @@ function renderTours(){
 var TABS=[['stats','Stats'],['matches','Matches & scorecards'],['records','Records'],['tournaments','Tournaments']];
 function route(){
   var h=location.hash.slice(1)||'stats', parts=h.split('/');
-  var cur=parts[0]==='m'?'matches':parts[0];
+  var cur=parts[0]==='m'?'matches':(parts[0]==='s'?'stats':parts[0]);
   tabsEl.innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'"'+(t[0]===cur?' class="on"':'')+'>'+t[1]+'</a>';}).join('');
   if(parts[0]==='m'){renderScorecard(parts[1],parts[2]);return;}
+  if(parts[0]==='s'){renderStat(parts[1]);return;}
   S.ret='#'+h;
   if(cur==='matches')renderMatches(); else if(cur==='records')renderRecords(); else if(cur==='tournaments')renderTours(); else renderStats();
 }
 window.addEventListener('hashchange',function(e){var o='#'+(String(e.oldURL).split('#')[1]||'stats');if(location.hash.indexOf('#m/')===0&&o.indexOf('#m/')!==0)S.ret=o;route();});
 view.addEventListener('click',function(e){
-  var b=e.target.closest('[data-more]'); if(b){S['n_'+b.getAttribute('data-more')]=(S['n_'+b.getAttribute('data-more')]||8)+20;route();return;}
+  var b=e.target.closest('[data-more]'); if(b){var k='n_'+b.getAttribute('data-more');S[k]=(S[k]||25)+25;route();return;}
   var t=e.target.closest('[data-t]'); if(t){S.t=t.getAttribute('data-t');tsel.value=S.t;location.hash='stats';route();}
 });
 tsel.addEventListener('change',function(){S.t=tsel.value;Object.keys(S).forEach(function(k){if(k.indexOf('n_')===0)delete S[k];});route();});
