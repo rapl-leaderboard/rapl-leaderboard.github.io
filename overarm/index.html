@@ -162,7 +162,7 @@ function renderStats(){
   var players=Object.keys(A.app).length;
   var h='<div class="kpis">'+[[T.m,'Matches'],[Object.keys(T.teams).length,'Teams'],[players,'Players'],[T.runs.toLocaleString('en-IN'),'Runs'],[T.wk,'Wickets'],[T.six,'Sixes'],[T.four,'Fours']].map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>';}).join('')+'</div>';
   if(!T.m){view.innerHTML=h+'<div class="empty">No completed matches yet for this tournament. Scores appear here once matches finish.</div>';return;}
-  var sub=function(p){return (A.team[p]||'')+' · '+A.app[p]+' m';};
+  var sub=function(p){return A.app[p]+' match'+(A.app[p]===1?'':'es');};
   var bat=function(f,s){return list(A.bat,function(p,o){var avgD=o.inn-(o.no||0);return {p:p,name:P[p],sub:sub(p),o:o,avg:avgD?o.runs/avgD:null,sr:o.balls?o.runs*100/o.balls:0};},f,s);};
   var bowl=function(f,s){return list(A.bowl,function(p,o){return {p:p,name:P[p],sub:sub(p),o:o,eco:o.balls?o.runs*6/o.balls:99,sr:o.w?o.balls/o.w:999,avg:o.w?o.runs/o.w:999};},f,s);};
   h+='<div class="grid">';
