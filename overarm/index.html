@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KridaGo – Overarm Cricket Stats, Scores & Records</title>
+<meta name="description" content="Overarm cricket in Regency Anantam: every match, every scorecard, every record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d0b;--surface:#0f1815;--surface2:#13201c;--border:#1d2b26;--border-strong:#26392f;--fg:#eef5f1;--fg-muted:#93a69d;--acc:#34d399;--or:#f7892b;--teal:#1fc0b4;--red:#ff5a5a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 60px}
+.topbar{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--border)}
+.topbar img{height:48px;border-radius:10px;display:block}
+.topbar p{margin:0;color:var(--fg-muted);font-size:13px}
+.gswitch{display:flex;gap:8px;justify-content:center;margin:16px 0 6px;flex-wrap:wrap}
+.gswitch a{padding:8px 18px;border-radius:999px;border:1px solid var(--border-strong);text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em}
+.gswitch a.on{background:var(--acc);color:#04130c;border-color:var(--acc)}
+.hero{margin:18px 0;padding:26px;border-radius:20px;background:linear-gradient(135deg,#0f1d18,#13261f 60%,#1b2a17);border:1px solid var(--border-strong)}
+.kick{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.hero h1{margin:8px 0 6px;font-size:40px;font-weight:900;line-height:1.05}
+.hero h1 span{color:var(--or)}
+.hero p{margin:0;color:var(--fg-muted)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}
+select{background:var(--surface);color:var(--fg);border:1px solid var(--border-strong);border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;min-width:260px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs a{padding:9px 16px;border-radius:999px;border:1px solid var(--border-strong);text-decoration:none;font-weight:700;font-size:14px}
+.tabs a.on{background:var(--acc);color:#04130c;border-color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:26px;font-weight:900}
+.kpi span{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--fg-muted);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px}
+.card h3{margin:0 0 10px;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{font-size:11px;color:var(--fg-muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-muted);font-weight:800;text-align:right;padding:6px 6px;border-bottom:1px solid var(--border)}
+td{padding:7px 6px;border-bottom:1px solid var(--border);text-align:right;vertical-align:top}
+th.l,td.l{text-align:left}
+tr:last-child td{border-bottom:0}
+.rk{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--surface2)}
+.rk1{background:#f5c542;color:#1a1300}.rk2{background:#c9d3da;color:#121619}.rk3{background:#d08a4f;color:#1d0f03}
+.nm{font-weight:700}.sub{display:block;font-size:12px;color:var(--fg-muted);font-weight:500}
+.big{font-weight:900;font-size:16px}
+.more{display:block;text-align:center;margin-top:8px;font-size:13px;font-weight:800;color:var(--acc);text-decoration:none;cursor:pointer;background:none;border:0;width:100%}
+.mlist{display:grid;gap:10px}
+.match{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.match:hover{border-color:var(--acc)}
+.mt{font-size:12px;color:var(--fg-muted);font-weight:700;margin-bottom:6px}
+.tm{display:flex;justify-content:space-between;font-weight:800;margin:3px 0}
+.tm span:last-child{font-variant-numeric:tabular-nums}
+.res{margin-top:6px;font-size:13px;font-weight:700;color:var(--acc)}
+.res.tie{color:var(--or)}
+.back{display:inline-block;margin:14px 0 6px;font-weight:800;text-decoration:none;color:var(--fg-muted)}
+.sc h2{margin:6px 0 4px;font-size:26px;font-weight:900}
+.inn{margin-top:16px}
+.inn h4{display:flex;justify-content:space-between;margin:0 0 8px;font-size:16px}
+.how{font-size:12px;color:var(--fg-muted)}
+.note{font-size:12px;color:var(--fg-muted);margin-top:8px}
+.empty{padding:30px;text-align:center;color:var(--fg-muted);background:var(--surface);border-radius:16px;border:1px dashed var(--border-strong)}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
+.tcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer}
+.tcard:hover{border-color:var(--acc)}
+.tcard b{display:block;font-size:15px}
+footer{margin-top:40px;color:var(--fg-muted);font-size:12px;text-align:center}
+@media(max-width:600px){.hero h1{font-size:30px}select{min-width:0;width:100%}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar"><a href="/"><img src="/auction/kridago-logo.png" alt="KridaGo"></a><p>Stats. Scores. Stories. One home for RA cricket.</p></header>
+  <nav class="gswitch"><a href="/">MEN</a><a href="/women/">WOMEN</a><a class="on" href="/overarm/">OVERARM</a></nav>
+  <section class="hero">
+    <div class="kick">RA Overarm Cricket</div>
+    <h1>Hard ball. <span>Full pace.</span></h1>
+    <p id="heroSub">Every overarm match, scorecard and record from Regency Anantam.</p>
+  </section>
+  <div class="controls">
+    <select id="tsel"></select>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <main id="view"></main>
+  <footer id="foot"></footer>
+</div>
+<script>
+(function(){
+var D=null, S={t:'All'};
+var view=document.getElementById('view'), tsel=document.getElementById('tsel'), tabsEl=document.getElementById('tabs');
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function dfmt(d){if(!d)return'';var p=d.split('-');return (+p[2])+' '+MON[+p[1]-1]+' '+p[0];}
+function clean(s){return String(s||'').replace(/\((c|wk|c\s*&\s*wk|wk\s*&\s*c)\)/ig,'').replace(/†/g,'').replace(/\s+/g,' ').trim();}
+function key(s){return clean(s).toLowerCase().replace(/[^a-z0-9]/g,'');}
+function runsOf(s){var m=/^(\d+)/.exec(s||'');return m?+m[1]:null;}
+function ballsOf(o){var p=String(o||'0').split('.');return (+p[0]||0)*6+(+p[1]||0);}
+function ov(b){return Math.floor(b/6)+(b%6?'.'+(b%6):'');}
+function r2(x){return Math.round(x*100)/100;}
+function tname(t){var x=D.tournaments.filter(function(z){return z.id===t;})[0];return x?x.name:t;}
+function matches(){var out=[];D.tournaments.forEach(function(T){if(S.t!=='All'&&S.t!==T.id)return;(D.arch[T.id]||[]).forEach(function(m){m._t=T.id;out.push(m);});});return out.sort(function(a,b){return (b.d+b.id).localeCompare(a.d+a.id);});}
+
+// ---------- stats ----------
+function compute(){
+  var ms=matches(), P={}, A={bat:{},bowl:{},fld:{},mom:{},app:{},team:{}};
+  function g(o,p){return o[p]||(o[p]={});}
+  var tot={m:ms.length,runs:0,wk:0,six:0,four:0,teams:{}};
+  ms.forEach(function(m){
+    tot.teams[m.a[0]]=1;tot.teams[m.b[0]]=1;
+    var inns=m.inns.filter(function(i){return i.n<3;});
+    inns.forEach(function(i){
+      i.bat.forEach(function(b,k){P[i.bp[k]]=clean(b[0]);A.team[i.bp[k]]=i.t;});
+      i.dnb.forEach(function(b,k){if(!P[i.dp[k]])P[i.dp[k]]=clean(b);A.team[i.dp[k]]=A.team[i.dp[k]]||i.t;});
+      var bt=(m.a[0]===i.t?m.b[0]:m.a[0]);
+      i.bowl.forEach(function(b,k){if(!P[i.wp[k]])P[i.wp[k]]=clean(b[0]);A.team[i.wp[k]]=A.team[i.wp[k]]||bt;});
+      tot.runs+=runsOf(i.s)||0; var w=/\/(\d+)/.exec(i.s||''); tot.wk+=w?+w[1]:0;
+    });
+    if(m.potm){if(!P[m.potm[0]])P[m.potm[0]]=clean(m.potm[1]);var o=g(A.mom,m.potm[0]);o.n=(o.n||0)+1;}
+    var seen={};
+    inns.forEach(function(i){i.bp.concat(i.dp,i.wp).forEach(function(p){seen[p]=1;});});
+    Object.keys(seen).forEach(function(p){A.app[p]=(A.app[p]||0)+1;});
+    inns.forEach(function(i){
+      i.bat.forEach(function(b,k){var p=i.bp[k],o=g(A.bat,p);o.inn=(o.inn||0)+1;o.runs=(o.runs||0)+b[2];o.balls=(o.balls||0)+b[3];o.f4=(o.f4||0)+b[4];o.s6=(o.s6||0)+b[5];
+        tot.six+=b[5];tot.four+=b[4];
+        var no=/^(not out|retired)/i.test(b[1])||!b[1]; if(no)o.no=(o.no||0)+1;
+        if(o.hs==null||b[2]>o.hs||(b[2]===o.hs&&no)){o.hs=b[2];o.hsno=no;o.hsm=m.id;o.hst=m._t;o.hsb=b[3];}
+        if(b[2]>=30)o.t=(o.t||0)+1;});
+      i.bowl.forEach(function(b,k){var p=i.wp[k],o=g(A.bowl,p);o.inn=(o.inn||0)+1;o.balls=(o.balls||0)+b[7];o.runs=(o.runs||0)+b[3];o.w=(o.w||0)+b[4];o.dots=(o.dots||0)+b[6];
+        if(o.bw==null||b[4]>o.bw||(b[4]===o.bw&&b[3]<o.br)){o.bw=b[4];o.br=b[3];o.bm=m.id;o.bt=m._t;}});
+      var fieldSide=(m.a[0]===i.t?m.b[0]:m.a[0]), roster={};
+      inns.forEach(function(j){if(j.t===fieldSide){j.bat.forEach(function(b,k){roster[key(b[0])]=j.bp[k];});j.dnb.forEach(function(b,k){roster[key(b)]=j.dp[k];});}});
+      i.bowl.forEach(function(b,k){roster[key(b[0])]=i.wp[k];});
+      var rk=Object.keys(roster);
+      function find(nm){var k=key(nm);if(!k)return null;if(roster[k])return roster[k];var c=rk.filter(function(x){return x.indexOf(k)===0||k.indexOf(x)===0;});return c.length===1?roster[c[0]]:null;}
+      i.bat.forEach(function(b){var h=b[1],mm,p;
+        if((mm=h.match(/^c\s*(&|and)\s*b\s+(.+)$/i))){p=find(mm[2]);if(p){var o=g(A.fld,p);o.c=(o.c||0)+1;}}
+        else if((mm=h.match(/^c\s+†?\s*(.+?)\s+b\s+.+$/i))){p=find(mm[1]);if(p){var o2=g(A.fld,p);o2.c=(o2.c||0)+1;}}
+        else if((mm=h.match(/^st\s+†?\s*(.+?)\s+b\s+.+$/i))){p=find(mm[1]);if(p){var o3=g(A.fld,p);o3.st=(o3.st||0)+1;}}
+        else if((mm=h.match(/^run out\s*\(?\s*†?\s*([^/)]+?)\s*(\/\s*†?\s*([^)]+?))?\s*\)?$/i))){p=find(mm[1]);if(p){var o4=g(A.fld,p);o4.ro=(o4.ro||0)+1;}}
+      });
+    });
+  });
+  return {P:P,A:A,tot:tot,ms:ms};
+}
+function list(obj,fn,filter,sort){return Object.keys(obj).map(function(p){return fn(p,obj[p]);}).filter(filter||function(){return true;}).sort(sort);}
+function statCard(title,hint,cols,rows,id){
+  var n=S['n_'+id]||8;
+  var h='<div class="card"><h3>'+esc(title)+(hint?' <small>'+esc(hint)+'</small>':'')+'</h3><table><thead><tr><th class="l">#</th><th class="l">Player</th>';
+  cols.forEach(function(c){h+='<th>'+c+'</th>';}); h+='</tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td class="l" colspan="'+(cols.length+2)+'">No data yet</td></tr>';
+  rows.slice(0,n).forEach(function(r,i){
+    h+='<tr><td class="l"><span class="rk'+(i<3?' rk'+(i+1):'')+'">'+(i+1)+'</span></td><td class="l"><span class="nm">'+esc(r.name)+'</span><span class="sub">'+esc(r.sub||'')+'</span></td>';
+    r.v.forEach(function(v,k){h+='<td'+(k===0?' class="big"':'')+'>'+v+'</td>';});h+='</tr>';});
+  h+='</tbody></table>';
+  if(rows.length>n)h+='<button class="more" data-more="'+id+'">Show more ('+(rows.length-n)+')</button>';
+  return h+'</div>';
+}
+function renderStats(){
+  var C=compute(),P=C.P,A=C.A,T=C.tot;
+  var players=Object.keys(A.app).length;
+  var h='<div class="kpis">'+[[T.m,'Matches'],[Object.keys(T.teams).length,'Teams'],[players,'Players'],[T.runs.toLocaleString('en-IN'),'Runs'],[T.wk,'Wickets'],[T.six,'Sixes'],[T.four,'Fours']].map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>';}).join('')+'</div>';
+  if(!T.m){view.innerHTML=h+'<div class="empty">No completed matches yet for this tournament. Scores appear here once matches finish.</div>';return;}
+  var sub=function(p){return (A.team[p]||'')+' · '+A.app[p]+' m';};
+  var bat=function(f,s){return list(A.bat,function(p,o){var avgD=o.inn-(o.no||0);return {p:p,name:P[p],sub:sub(p),o:o,avg:avgD?o.runs/avgD:null,sr:o.balls?o.runs*100/o.balls:0};},f,s);};
+  var bowl=function(f,s){return list(A.bowl,function(p,o){return {p:p,name:P[p],sub:sub(p),o:o,eco:o.balls?o.runs*6/o.balls:99,sr:o.w?o.balls/o.w:999,avg:o.w?o.runs/o.w:999};},f,s);};
+  h+='<div class="grid">';
+  h+=statCard('Most runs','',['Runs','Inn','SR'],bat(null,function(a,b){return b.o.runs-a.o.runs||b.sr-a.sr;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.runs,r.o.inn,r2(r.sr)]};}),'runs');
+  h+=statCard('Highest scores','',['Score','Balls'],bat(null,function(a,b){return b.o.hs-a.o.hs||a.o.hsb-b.o.hsb;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.hs+(r.o.hsno?'*':''),r.o.hsb]};}),'hs');
+  h+=statCard('Best strike rate','min 15 balls',['SR','Runs','Balls'],bat(function(r){return r.o.balls>=15;},function(a,b){return b.sr-a.sr;}).map(function(r){return {name:r.name,sub:r.sub,v:[r2(r.sr),r.o.runs,r.o.balls]};}),'sr');
+  h+=statCard('Most sixes','',['6s','4s','Runs'],bat(function(r){return r.o.s6>0;},function(a,b){return b.o.s6-a.o.s6||b.o.runs-a.o.runs;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.s6,r.o.f4,r.o.runs]};}),'six');
+  h+=statCard('Most wickets','',['Wkts','Overs','Econ'],bowl(function(r){return r.o.w>0;},function(a,b){return b.o.w-a.o.w||a.eco-b.eco;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.w,ov(r.o.balls),r2(r.eco)]};}),'wk');
+  h+=statCard('Best bowling figures','',['Best','Wkts'],bowl(function(r){return r.o.bw>0;},function(a,b){return b.o.bw-a.o.bw||a.o.br-b.o.br;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.bw+'/'+r.o.br,r.o.w]};}),'bb');
+  h+=statCard('Best economy','min 2 overs',['Econ','Overs','Wkts'],bowl(function(r){return r.o.balls>=12;},function(a,b){return a.eco-b.eco;}).map(function(r){return {name:r.name,sub:r.sub,v:[r2(r.eco),ov(r.o.balls),r.o.w]};}),'eco');
+  h+=statCard('Most dot balls','',['Dots','Overs'],bowl(function(r){return r.o.dots>0;},function(a,b){return b.o.dots-a.o.dots;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.dots,ov(r.o.balls)]};}),'dots');
+  h+=statCard('Most catches','',['Ct','RO','St'],list(A.fld,function(p,o){return {name:P[p],sub:sub(p),o:o};},function(r){return r.o.c;},function(a,b){return b.o.c-a.o.c;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.o.c||0,r.o.ro||0,r.o.st||0]};}),'ct');
+  h+=statCard('Player of the match','',['Awards'],list(A.mom,function(p,o){return {name:P[p],sub:sub(p),n:o.n};},null,function(a,b){return b.n-a.n;}).map(function(r){return {name:r.name,sub:r.sub,v:[r.n]};}),'pom');
+  h+='</div><p class="note">Worked out from every completed scorecard'+(S.t==='All'?' across all overarm tournaments':'')+'. Super-over innings are not counted.</p>';
+  view.innerHTML=h;
+}
+// ---------- matches ----------
+function scoreLine(m,team){var i=m.inns.filter(function(x){return x.t===team&&x.n<3;})[0];return i?(i.s+' <span class="how">('+i.o+' ov)</span>'):(m.a[0]===team?m.a[1]:m.b[1]);}
+function renderMatches(){
+  var ms=matches();
+  if(!ms.length){view.innerHTML='<div class="empty">No completed matches yet.</div>';return;}
+  var h='<div class="mlist">';
+  ms.forEach(function(m){var tie=/tie/i.test(m.res);
+    h+='<a class="match" href="#m/'+m._t+'/'+m.id+'"><div class="mt">'+esc(tname(m._t))+' · '+esc(m.rd||'')+' · '+dfmt(m.d)+' · '+esc(m.ov)+' ov</div>'+
+      '<div class="tm"><span>'+esc(m.a[0])+'</span><span>'+scoreLine(m,m.a[0])+'</span></div><div class="tm"><span>'+esc(m.b[0])+'</span><span>'+scoreLine(m,m.b[0])+'</span></div>'+
+      '<div class="res'+(tie?' tie':'')+'">'+esc(m.res||'')+'</div></a>';});
+  view.innerHTML=h+'</div>';
+}
+function renderScorecard(tid,mid){
+  var m=(D.arch[tid]||[]).filter(function(x){return x.id===mid;})[0];
+  if(!m){view.innerHTML='<div class="empty">Match not found.</div>';return;}
+  var back=S.ret||'#matches';
+  var h='<a class="back" href="'+back+'">‹ Back</a><div class="sc"><div class="kick">'+esc(tname(tid))+' · '+esc(m.rd||'')+'</div><h2>'+esc(m.a[0])+' vs '+esc(m.b[0])+'</h2>'+
+    '<div class="mt">'+dfmt(m.d)+' · '+esc(m.g||'')+' · '+esc(m.ov)+' overs a side</div><div class="res'+(/tie/i.test(m.res)?' tie':'')+'" style="font-size:16px">'+esc(m.res)+'</div>'+
+    (m.potm?'<div class="note">Player of the match: <b>'+esc(clean(m.potm[1]))+'</b></div>':'');
+  m.inns.forEach(function(i){
+    h+='<div class="card inn"><h4><span>'+esc(i.t)+(i.n>2?' <small class="how">(super over)</small>':'')+'</span><span>'+esc(i.s)+' <span class="how">('+esc(i.o)+' ov)</span></span></h4>';
+    h+='<table><thead><tr><th class="l">Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>';
+    i.bat.forEach(function(b){h+='<tr><td class="l"><span class="nm">'+esc(clean(b[0]))+'</span><span class="sub">'+esc(b[1]||'not out')+'</span></td><td class="big">'+b[2]+'</td><td>'+b[3]+'</td><td>'+b[4]+'</td><td>'+b[5]+'</td><td>'+esc(b[6])+'</td></tr>';});
+    h+='</tbody></table><div class="note">Extras: '+esc(i.xt)+(i.x?' '+esc(i.x):'')+(i.dnb.length?' · Did not bat: '+esc(i.dnb.map(clean).join(', ')):'')+(i.fow?'<br>Fall of wickets: '+esc(i.fow):'')+'</div>';
+    h+='<table style="margin-top:10px"><thead><tr><th class="l">Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th><th>0s</th></tr></thead><tbody>';
+    i.bowl.forEach(function(b){h+='<tr><td class="l nm">'+esc(clean(b[0]))+'</td><td>'+b[1]+'</td><td>'+b[2]+'</td><td>'+b[3]+'</td><td class="big">'+b[4]+'</td><td>'+esc(b[5])+'</td><td>'+b[6]+'</td></tr>';});
+    h+='</tbody></table></div>';
+  });
+  h+='<p class="note"><a href="https://cricheroes.com/scorecard/'+mid+'/x/y/scorecard" target="_blank" rel="noopener noreferrer">View on CricHeroes ›</a></p></div>';
+  view.innerHTML=h; window.scrollTo(0,0);
+}
+// ---------- records ----------
+function renderRecords(){
+  var ms=matches(), R={high:[],low:[],chase:[],defend:[],runs:[],wkts:[]};
+  ms.forEach(function(m){
+    var res=(m.res||'').toLowerCase(); if(!m.inns||m.inns.length<2)return;
+    var a=m.inns[0],b=m.inns[1],A=runsOf(a.s),B=runsOf(b.s); if(A==null||B==null)return;
+    var base={m:m}; var tie=/tie|super|abandon|no result/.test(res);
+    R.high.push({v:A,team:a.t,s:a.s,o:a.o,opp:b.t,m:m});R.high.push({v:B,team:b.t,s:b.s,o:b.o,opp:a.t,m:m});
+    if(tie)return;
+    var wm=/won by (\d+) wicket/.exec(res), rm=/won by (\d+) run/.exec(res);
+    if(wm&&B>A){R.chase.push({v:B,team:b.t,s:b.s,o:b.o,opp:a.t,how:'won by '+wm[1]+' wkts',m:m});R.wkts.push({v:+wm[1],v2:(+m.ov||0)*6-ballsOf(b.o),team:b.t,s:b.s,o:b.o,opp:a.t,m:m});R.low.push({v:A,team:a.t,s:a.s,o:a.o,opp:b.t,m:m});}
+    else if(rm&&A>B){R.defend.push({v:A,team:a.t,s:a.s,o:a.o,opp:b.t,how:'won by '+rm[1]+' runs',m:m});R.runs.push({v:+rm[1],team:a.t,s:a.s,o:a.o,opp:b.t,m:m});R.low.push({v:B,team:b.t,s:b.s,o:b.o,opp:a.t,m:m});R.low.push({v:A,team:a.t,s:a.s,o:a.o,opp:b.t,m:m});}
+  });
+  R.high.sort(function(x,y){return y.v-x.v;});R.low.sort(function(x,y){return x.v-y.v;});R.chase.sort(function(x,y){return y.v-x.v;});R.defend.sort(function(x,y){return x.v-y.v;});R.runs.sort(function(x,y){return y.v-x.v;});R.wkts.sort(function(x,y){return y.v-x.v||y.v2-x.v2;});
+  function card(title,arr,big,id){var n=S['n_'+id]||6;var h='<div class="card"><h3>'+title+'</h3><table><tbody>';
+    if(!arr.length)h+='<tr><td class="l">No data yet</td></tr>';
+    arr.slice(0,n).forEach(function(r,i){h+='<tr><td class="l"><span class="rk'+(i<3?' rk'+(i+1):'')+'">'+(i+1)+'</span></td><td class="l"><span class="nm">'+esc(r.team)+'</span><span class="sub">v '+esc(r.opp)+' · '+esc(tname(r.m._t))+' · <a href="#m/'+r.m._t+'/'+r.m.id+'">Go to match ›</a></span></td><td class="big">'+big(r)+'</td></tr>';});
+    h+='</tbody></table>'+(arr.length>n?'<button class="more" data-more="'+id+'">Show more ('+(arr.length-n)+')</button>':'')+'</div>';return h;}
+  var sc=function(r){return esc(r.s)+'<span class="sub">'+esc(r.o)+' ov</span>';};
+  view.innerHTML='<div class="grid">'+card('Highest team totals',R.high,sc,'rh')+card('Lowest team totals',R.low,sc,'rl')+card('Highest successful chases',R.chase,sc,'rc')+card('Lowest totals defended',R.defend,sc,'rd')+card('Biggest wins by runs',R.runs,function(r){return r.v+' runs';},'rr')+card('Biggest wins by wickets',R.wkts,function(r){return r.v+' wkts<span class="sub">'+r.v2+' balls left</span>';},'rw')+'</div><p class="note">Ties and super overs are left out of chases, defended totals and margins.</p>';
+}
+function renderTours(){
+  var h='<div class="tlist">';
+  D.tournaments.forEach(function(T){var n=(D.arch[T.id]||[]).length;h+='<div class="tcard" data-t="'+T.id+'"><b>'+esc(T.name)+'</b><span class="sub">'+esc(T.dates||'')+' · '+n+' match'+(n===1?'':'es')+(T.live?' · <span style="color:var(--red)">● in progress</span>':'')+'</span></div>';});
+  view.innerHTML=h+'</div>';
+}
+// ---------- routing ----------
+var TABS=[['stats','Stats'],['matches','Matches & scorecards'],['records','Records'],['tournaments','Tournaments']];
+function route(){
+  var h=location.hash.slice(1)||'stats', parts=h.split('/');
+  var cur=parts[0]==='m'?'matches':parts[0];
+  tabsEl.innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'"'+(t[0]===cur?' class="on"':'')+'>'+t[1]+'</a>';}).join('');
+  if(parts[0]==='m'){renderScorecard(parts[1],parts[2]);return;}
+  S.ret='#'+h;
+  if(cur==='matches')renderMatches(); else if(cur==='records')renderRecords(); else if(cur==='tournaments')renderTours(); else renderStats();
+}
+window.addEventListener('hashchange',function(e){var o='#'+(String(e.oldURL).split('#')[1]||'stats');if(location.hash.indexOf('#m/')===0&&o.indexOf('#m/')!==0)S.ret=o;route();});
+view.addEventListener('click',function(e){
+  var b=e.target.closest('[data-more]'); if(b){S['n_'+b.getAttribute('data-more')]=(S['n_'+b.getAttribute('data-more')]||8)+20;route();return;}
+  var t=e.target.closest('[data-t]'); if(t){S.t=t.getAttribute('data-t');tsel.value=S.t;location.hash='stats';route();}
+});
+tsel.addEventListener('change',function(){S.t=tsel.value;Object.keys(S).forEach(function(k){if(k.indexOf('n_')===0)delete S[k];});route();});
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+  D=d;
+  tsel.innerHTML='<option value="All">All overarm tournaments</option>'+D.tournaments.map(function(T){return '<option value="'+T.id+'">'+esc(T.name)+'</option>';}).join('');
+  var tm=0;D.tournaments.forEach(function(T){tm+=(D.arch[T.id]||[]).length;});
+  document.getElementById('heroSub').textContent=D.tournaments.length+' tournaments · '+tm+' matches · every scorecard and record from Regency Anantam overarm cricket.';
+  document.getElementById('foot').textContent='KridaGo · Source: CricHeroes scorecards · Updated '+dfmt(D.updated);
+  route();
+}).catch(function(){view.innerHTML='<div class="empty">Could not load overarm data.</div>';});
+})();
+</script>
+</body>
+</html>
