@@ -93,7 +93,8 @@ var view=document.getElementById('view'), tsel=document.getElementById('tsel'), 
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function dfmt(d){if(!d)return'';var p=d.split('-');return (+p[2])+' '+MON[+p[1]-1]+' '+p[0];}
-function clean(s){return String(s||'').replace(/\((c|wk|c\s*&\s*wk|wk\s*&\s*c)\)/ig,'').replace(/†/g,'').replace(/\s+/g,' ').trim();}
+var BLDG=/(^|\s)(regency|anantam|begonia|elymus|aspen|alpine|lavender|papyrus|garget|marigold|zinnia|bluebell|primrose|rosemary|rosalyn|cress|cornel|fern|gloria|bonica|caesar|molinia|daffodil|angelica|aster|dahlia|catalina|kingfisher|bldg|wing|tower)(?=\s|$)/ig;
+function clean(s){var x=String(s||'').replace(/\((c|wk|c\s*&\s*wk|wk\s*&\s*c)\)/ig,'').replace(/†/g,'').replace(/\s+/g,' ').trim();var y=x.replace(BLDG,' ').replace(BLDG,' ').replace(/(^|\s)[a-z]?-?\d{3,4}(?=\s|$)/ig,' ').replace(/\s+/g,' ').trim();return y||x;}
 function key(s){return clean(s).toLowerCase().replace(/[^a-z0-9]/g,'');}
 function runsOf(s){var m=/^(\d+)/.exec(s||'');return m?+m[1]:null;}
 function ballsOf(o){var p=String(o||'0').split('.');return (+p[0]||0)*6+(+p[1]||0);}
