@@ -2783,14 +2783,14 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
   var h = '<div class="lt-k"><span class="lt-dot"></span>Live today</div><div class="lt-t">' + T.name + '</div>' +
     '<div class="lt-s">8 league matches · 4 overs a side · Adavali, Dombivli. Tap a match for the ball-by-ball live score.</div><div class="lt-g">';
   T.m.forEach(function(x, i) {
-    h += '<a class="lt-m" target="_blank" rel="noopener" href="https://cricheroes.com/scorecard/' + x[0] + '/anantam-overarm-trophy-2026/' + x[1] + '/live">' +
+    h += '<a class="lt-m" target="_blank" rel="noopener noreferrer" href="https://cricheroes.com/scorecard/' + x[0] + '/anantam-overarm-trophy-2026/' + x[1] + '/live">' +
       '<span class="lt-n">' + x[2] + ' <small>vs ' + x[3] + '</small></span><span class="lt-go">Live score ›</span></a>';
   });
-  h += '</div><div class="lt-b"><a target="_blank" rel="noopener" href="' + T.base + '/matches/live-matches">● All live matches</a>' +
-    '<a target="_blank" rel="noopener" href="' + T.base + '/points-table">Points table</a>' +
-    '<a target="_blank" rel="noopener" href="' + T.base + '/leaderboard">Leaderboard</a></div>';
+  h += '</div><div class="lt-b"><a target="_blank" rel="noopener noreferrer" href="' + T.base + '/matches/live-matches">● All live matches</a>' +
+    '<a target="_blank" rel="noopener noreferrer" href="' + T.base + '/points-table">Points table</a>' +
+    '<a target="_blank" rel="noopener noreferrer" href="' + T.base + '/leaderboard">Leaderboard</a></div>';
   box.innerHTML = h;
-  var first = home.querySelector('.arch-entry');
+  var first = home.querySelector('.cricket-hero') || home.querySelector('.arch-entry');
   if (first) first.parentNode.insertBefore(box, first); else home.insertBefore(box, home.firstChild);
 })();
 </script>
