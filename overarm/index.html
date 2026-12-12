@@ -64,6 +64,7 @@ tr:last-child td{border-bottom:0}
 .note{font-size:12px;color:var(--fg-muted);margin-top:8px}
 .empty{padding:30px;text-align:center;color:var(--fg-muted);background:var(--surface);border-radius:16px;border:1px dashed var(--border-strong)}
 .tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
+.yhead{font-size:22px;font-weight:800;color:var(--or);margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}.yhead:first-child{margin-top:4px}.yhead span{font-size:13px;font-weight:600;color:var(--fg-muted)}.thead{font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 -2px}
 .tcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer}
 .tcard:hover{border-color:var(--acc)}
 .tcard b{display:block;font-size:15px}
@@ -107,6 +108,7 @@ function runsOf(s){var m=/^(\d+)/.exec(s||'');return m?+m[1]:null;}
 function ballsOf(o){var p=String(o||'0').split('.');return (+p[0]||0)*6+(+p[1]||0);}
 function ov(b){return Math.floor(b/6)+(b%6?'.'+(b%6):'');}
 function r2(x){return Math.round(x*100)/100;}
+function tyear(T){var m=String(T.dates||'').match(/(\d{4})\s*$/);return m?m[1]:'';}
 function tname(t){var x=D.tournaments.filter(function(z){return z.id===t;})[0];return x?x.name:t;}
 function matches(){var out=[];D.tournaments.forEach(function(T){if(S.t!=='All'&&S.t!==T.id)return;(D.arch[T.id]||[]).forEach(function(m){m._t=T.id;out.push(m);});});return out.sort(function(a,b){return (b.d+b.id).localeCompare(a.d+a.id);});}
 
@@ -235,8 +237,10 @@ function scoreLine(m,team){var i=m.inns.filter(function(x){return x.t===team&&x.
 function renderMatches(){
   var ms=matches();
   if(!ms.length){view.innerHTML='<div class="empty">No completed matches yet.</div>';return;}
-  var h='<div class="mlist">';
-  ms.forEach(function(m){var tie=/tie/i.test(m.res);
+  var h='',yr='',tt='';
+  ms.forEach(function(m){var tie=/tie/i.test(m.res);var y=(m.d||'').slice(0,4);
+    if(y!==yr){if(yr)h+='</div>';yr=y;tt='';h+='<h3 class="yhead">'+y+'</h3><div class="mlist">';}
+    if(m._t!==tt){tt=m._t;h+='<div class="thead">'+esc(tname(m._t))+'</div>';}
     h+='<a class="match" href="#m/'+m._t+'/'+m.id+'"><div class="mt">'+esc(tname(m._t))+' · '+esc(m.rd||'')+' · '+dfmt(m.d)+' · '+esc(m.ov)+' ov</div>'+
       '<div class="tm"><span>'+esc(m.a[0])+'</span><span>'+scoreLine(m,m.a[0])+'</span></div><div class="tm"><span>'+esc(m.b[0])+'</span><span>'+scoreLine(m,m.b[0])+'</span></div>'+
       '<div class="res'+(tie?' tie':'')+'">'+esc(m.res||'')+'</div></a>';});
@@ -292,9 +296,11 @@ function renderRecords(){
   view.innerHTML='<div class="grid">'+card('Highest partnerships',PS,function(r){return r.v+(r.un?'*':'')+'<span class="sub">'+ord(r.w)+' wkt</span>';},'rp')+card('Highest team totals',R.high,sc,'rh')+card('Lowest team totals',R.low,sc,'rl')+card('Highest successful chases',R.chase,sc,'rc')+card('Lowest totals defended',R.defend,sc,'rd')+card('Biggest wins by runs',R.runs,function(r){return r.v+' runs';},'rr')+card('Biggest wins by wickets',R.wkts,function(r){return r.v+' wkts<span class="sub">'+r.v2+' balls left</span>';},'rw')+'</div><p class="note">Ties and super overs are left out of chases, defended totals and margins.</p>';
 }
 function renderTours(){
-  var h='<div class="tlist">';
-  D.tournaments.forEach(function(T){var n=(D.arch[T.id]||[]).length;h+='<div class="tcard" data-t="'+T.id+'"><b>'+esc(T.name)+'</b><span class="sub">'+esc(T.dates||'')+' · '+n+' match'+(n===1?'':'es')+(T.live?' · <span style="color:var(--red)">● in progress</span>':'')+'</span></div>';});
-  view.innerHTML=h+'</div>';
+  var h='',yr='';
+  D.tournaments.forEach(function(T){var y=tyear(T);if(y!==yr){if(yr)h+='</div>';yr=y;var c=D.tournaments.filter(function(z){return tyear(z)===y;}).length;h+='<h3 class="yhead">'+y+'<span>'+c+' tournament'+(c===1?'':'s')+'</span></h3><div class="tlist">';}
+    var n=(D.arch[T.id]||[]).length;h+='<div class="tcard" data-t="'+T.id+'"><b>'+esc(T.name)+'</b><span class="sub">'+esc(T.dates||'')+' · '+n+' match'+(n===1?'':'es')+(T.live?' · <span style="color:var(--red)">● in progress</span>':'')+'</span></div>';});
+  h+='</div>';
+  view.innerHTML=h;
 }
 // ---------- routing ----------
 var TABS=[['stats','Stats'],['matches','Matches & scorecards'],['records','Records'],['tournaments','Tournaments']];
@@ -315,7 +321,7 @@ view.addEventListener('click',function(e){
 tsel.addEventListener('change',function(){S.t=tsel.value;Object.keys(S).forEach(function(k){if(k.indexOf('n_')===0)delete S[k];});route();});
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
   D=d;
-  tsel.innerHTML='<option value="All">All overarm tournaments</option>'+D.tournaments.map(function(T){return '<option value="'+T.id+'">'+esc(T.name)+'</option>';}).join('');
+  (function(){var o='<option value="All">All overarm tournaments</option>',yr='';D.tournaments.forEach(function(T){var y=tyear(T);if(y!==yr){if(yr)o+='</optgroup>';yr=y;o+='<optgroup label="'+y+'">';}o+='<option value="'+T.id+'">'+esc(T.name)+'</option>';});tsel.innerHTML=o+'</optgroup>';})();
   var tm=0;D.tournaments.forEach(function(T){tm+=(D.arch[T.id]||[]).length;});
   document.getElementById('heroSub').textContent=D.tournaments.length+' tournaments · '+tm+' matches · every scorecard and record from Regency Anantam overarm cricket.';
   document.getElementById('foot').textContent='KridaGo · Source: CricHeroes scorecards · Updated '+dfmt(D.updated);
